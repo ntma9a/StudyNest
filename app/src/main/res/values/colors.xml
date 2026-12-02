@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tông màu chủ đạo StudyNest -->
+    <color name="pink_pastel_dark">#F4A8C4</color>
+    <color name="pink_pastel_main">#F8C8DC</color>
+    <color name="pink_pastel_light">#FADADD</color>
+    <color name="yellow_pastel_light">#FFF5D6</color>
+    <color name="yellow_pastel_warm">#FCE4B8</color>
+
+    <!-- Màu nền và chữ -->
+    <color name="bg_app">#FFFDF9</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_primary">#333333</color>
+    <color name="text_secondary">#757575</color>
+
+    <!-- Màu nhãn ưu tiên -->
+    <color name="priority_high_bg">#FADADD</color>
+    <color name="priority_high_text">#D32F2F</color>
+    <color name="priority_medium_bg">#FCE4B8</color>
+    <color name="priority_medium_text">#E65100</color>
+    <color name="priority_low_bg">#E3F2FD</color>
+    <color name="priority_low_text">#1976D2</color>
+</resources>
