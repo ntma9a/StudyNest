@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header: Lời chào + Đồng hồ (Tập trung) + Thông báo -->
+            <!-- Header -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -58,7 +58,6 @@
                         android:background="@drawable/bg_circle_yellow"
                         android:contentDescription="Tập trung"
                         android:padding="8dp"
-                        android:scaleType="fitCenter"
                         android:src="@drawable/dongho"
                         app:tint="@color/text_primary" />
 
@@ -69,13 +68,12 @@
                         android:background="@drawable/bg_circle_pink"
                         android:contentDescription="Thông báo"
                         android:padding="8dp"
-                        android:scaleType="fitCenter"
                         android:src="@android:drawable/ic_popup_reminder"
                         app:tint="@color/text_primary" />
                 </LinearLayout>
             </RelativeLayout>
 
-            <!-- Thẻ Tiến độ tuần -->
+            <!-- Tiến độ tuần -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -107,7 +105,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Mục Hôm nay -->
+            <!-- Hôm nay -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -131,7 +129,7 @@
                     android:textStyle="bold" />
             </RelativeLayout>
 
-            <!-- Danh sách việc mẫu hôm nay -->
+            <!-- Việc mẫu -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -183,7 +181,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Thời khóa biểu hôm nay -->
+            <!-- Thời khóa biểu -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -216,7 +214,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Thanh điều hướng dưới cùng -->
+    <!-- Thanh điều hướng dưới -->
     <LinearLayout
         android:id="@+id/bottom_nav_container"
         android:layout_width="match_parent"
@@ -232,7 +230,6 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:drawableTop="@drawable/ngoinha"
-            android:drawablePadding="2dp"
             android:drawableTint="@color/bottom_nav_color"
             android:gravity="center"
             android:maxLines="1"
@@ -246,7 +243,6 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:drawableTop="@drawable/lich"
-            android:drawablePadding="2dp"
             android:drawableTint="@color/bottom_nav_color"
             android:gravity="center"
             android:maxLines="1"
@@ -270,7 +266,6 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:drawableTop="@drawable/thongke"
-            android:drawablePadding="2dp"
             android:drawableTint="@color/bottom_nav_color"
             android:gravity="center"
             android:maxLines="1"
@@ -284,7 +279,6 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:drawableTop="@drawable/caidat"
-            android:drawablePadding="2dp"
             android:drawableTint="@color/bottom_nav_color"
             android:gravity="center"
             android:maxLines="1"
