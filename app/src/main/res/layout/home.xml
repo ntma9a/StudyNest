@@ -48,25 +48,28 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:orientation="horizontal">
+                    android:layout_centerVertical="true">
 
                     <ImageButton
                         android:id="@+id/btn_focus_clock"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_marginEnd="8dp"
                         android:background="@drawable/bg_circle_yellow"
                         android:contentDescription="Tập trung"
-                        android:src="@android:drawable/ic_menu_recent_history"
+                        android:padding="8dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/dongho"
                         app:tint="@color/text_primary" />
 
                     <ImageButton
                         android:id="@+id/btn_notification"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/bg_circle_pink"
                         android:contentDescription="Thông báo"
+                        android:padding="8dp"
+                        android:scaleType="fitCenter"
                         android:src="@android:drawable/ic_popup_reminder"
                         app:tint="@color/text_primary" />
                 </LinearLayout>
@@ -96,7 +99,6 @@
                         android:textStyle="bold" />
 
                     <ProgressBar
-                        style="?android:attr/progressBarStyleHorizontal"
                         android:layout_width="match_parent"
                         android:layout_height="10dp"
                         android:layout_marginTop="12dp"
@@ -142,7 +144,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
                     android:padding="12dp">
 
                     <CheckBox
@@ -177,7 +178,7 @@
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
                         android:text="Quan trọng"
-                        android:textColor="@color/priority_high_text"
+                        android:textColor="#8C0505"
                         android:textSize="12sp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -219,60 +220,76 @@
     <LinearLayout
         android:id="@+id/bottom_nav_container"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="68dp"
         android:layout_alignParentBottom="true"
         android:background="@color/white"
         android:elevation="8dp"
-        android:gravity="center"
-        android:orientation="horizontal">
+        android:gravity="center_vertical">
 
-        <Button
+        <TextView
             android:id="@+id/nav_home"
-            style="?android:attr/borderlessButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:drawableTop="@drawable/ngoinha"
+            android:drawablePadding="2dp"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="Trang chủ"
-            android:textColor="@color/pink_pastel_dark"
-            android:textSize="11sp" />
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
 
-        <Button
+        <TextView
             android:id="@+id/nav_schedule"
-            style="?android:attr/borderlessButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:drawableTop="@drawable/lich"
+            android:drawablePadding="2dp"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="Lịch"
-            android:textColor="@color/text_secondary"
-            android:textSize="11sp" />
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
 
         <ImageButton
             android:id="@+id/nav_add_task"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:background="@drawable/bg_circle_pink"
             android:backgroundTint="@color/pink_pastel_dark"
             android:contentDescription="Thêm việc"
             android:src="@android:drawable/ic_input_add"
             app:tint="@color/white" />
 
-        <Button
+        <TextView
             android:id="@+id/nav_stats"
-            style="?android:attr/borderlessButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:drawableTop="@drawable/thongke"
+            android:drawablePadding="2dp"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="Thống kê"
-            android:textColor="@color/text_secondary"
-            android:textSize="11sp" />
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
 
-        <Button
+        <TextView
             android:id="@+id/nav_settings"
-            style="?android:attr/borderlessButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:drawableTop="@drawable/caidat"
+            android:drawablePadding="2dp"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="Cài đặt"
-            android:textColor="@color/text_secondary"
-            android:textSize="11sp" />
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
     </LinearLayout>
 </RelativeLayout>
