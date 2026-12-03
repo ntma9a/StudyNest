@@ -112,15 +112,6 @@
                 android:id="@+id/preview_day_mon"
                 layout="@layout/item_thungay" />
 
-            <!-- Mẫu preview Thứ 3 (1 môn) -->
-            <include
-                android:id="@+id/preview_day_tue"
-                layout="@layout/item_thungay" />
-
-            <!-- Mẫu preview Thứ 4 (1 môn) -->
-            <include
-                android:id="@+id/preview_day_wed"
-                layout="@layout/item_thungay" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

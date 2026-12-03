@@ -1,51 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/yellow_pastel_bg">
 
-    <!-- Vùng chứa nội dung các Fragment (Trang chủ, Lịch học, Deadline, Cá nhân) -->
+    <!-- Vùng chứa nội dung các Fragment -->
     <FrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="72dp" />
+        android:layout_above="@id/bottom_nav_container" />
 
-    <!-- Thanh đáy bọc ngoài BottomNavigationView -->
-    <com.google.android.material.bottomappbar.BottomAppBar
-        android:id="@+id/bottomAppBar"
+    <!-- Thanh điều hướng dưới chuyển từ home.xml -->
+    <LinearLayout
+        android:id="@+id/bottom_nav_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:backgroundTint="@color/white"
-        app:fabCradleMargin="8dp"
-        app:fabCradleRoundedCornerRadius="16dp"
-        app:fabCradleVerticalOffset="4dp">
+        android:layout_height="68dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical">
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNavigationView"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:background="@android:color/transparent"
-            app:elevation="0dp"
-            app:itemIconTint="@color/bottom_nav_color"
-            app:itemTextColor="@color/bottom_nav_color"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_nav_menu" />
+            android:layout_weight="1"
+            android:drawableTop="@drawable/ngoinha"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="Trang chủ"
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
 
-    </com.google.android.material.bottomappbar.BottomAppBar>
+        <TextView
+            android:id="@+id/nav_schedule"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/lich"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="Lịch"
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
 
-    <!-- Nút dấu (+) nổi ở giữa để Thêm nhanh công việc / lịch học -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddTask"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="Thêm công việc hoặc lịch học"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="@color/pink_pastel_primary"
-        app:layout_anchor="@id/bottomAppBar"
-        app:tint="@color/text_primary" />
+        <ImageButton
+            android:id="@+id/nav_add_task"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_circle_pink"
+            android:backgroundTint="@color/pink_pastel_dark"
+            android:contentDescription="Thêm việc"
+            android:src="@android:drawable/ic_input_add"
+            app:tint="@color/white" />
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <TextView
+            android:id="@+id/nav_stats"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/danhsach"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="Danh sách"
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/nav_settings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/caidat"
+            android:drawableTint="@color/bottom_nav_color"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="Cài đặt"
+            android:textColor="@color/bottom_nav_color"
+            android:textSize="10sp" />
+    </LinearLayout>
+</RelativeLayout>
