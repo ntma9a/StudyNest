@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.sudynest"
+    namespace = "com.example.studynest"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.sudynest"
+        applicationId = "com.example.studynest"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "sudyNest"
+rootProject.name = "StudyNest"
 include(":app")
  
