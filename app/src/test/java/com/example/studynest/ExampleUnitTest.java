@@ -1,4 +1,4 @@
-package com.example.sudynest;
+package com.example.studynest;
 
 import org.junit.Test;
 

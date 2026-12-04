@@ -1,4 +1,4 @@
-package com.example.sudynest;
+package com.example.studynest;
 
 import android.content.Context;
 
@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("com.example.sudynest", appContext.getPackageName());
+        assertEquals("com.example.studynest", appContext.getPackageName());
     }
 }
