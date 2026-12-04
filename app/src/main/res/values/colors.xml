@@ -6,6 +6,7 @@
     <color name="pink_pastel_light">#FADADD</color>
     <color name="yellow_pastel_light">#FFF5D6</color>
     <color name="yellow_pastel_warm">#FCE4B8</color>
+    <color name="yellow_pastel_bg">#FDFAF3</color>
 
     <!-- Màu nền và chữ -->
     <color name="bg_app">#FFFDF9</color>
