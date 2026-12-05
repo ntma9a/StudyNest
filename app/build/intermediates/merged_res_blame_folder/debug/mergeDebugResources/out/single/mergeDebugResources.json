@@ -1,0 +1,206 @@
+[
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_bg_circle_pink.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\bg_circle_pink.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_activity_main.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_dangnhap.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\dangnhap.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-xhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-hdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_item_thungay.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\item_thungay.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_listcv.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\listcv.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\xml_data_extraction_rules.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_item_monhoc.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\item_monhoc.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_bg_priority_badge.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\bg_priority_badge.xml"
+    },
+    {
+        "merged": "com.example.studynest.app-debug-40:/layout_thoikhoabieu.xml.flat",
+        "source": "com.example.studynest.app-main-42:/layout/thoikhoabieu.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_danhsach.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\danhsach.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-xxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_home.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\home.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_bg_card_pink_gradient.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\bg_card_pink_gradient.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_dxuat.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\dxuat.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_tieptheo.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\tieptheo.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_bg_input_pastel.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\bg_input_pastel.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_dangky.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\dangky.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_thungrac.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\thungrac.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-hdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_bg_circle_pomodoro_ring.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\bg_circle_pomodoro_ring.xml"
+    },
+    {
+        "merged": "com.example.studynest.app-debug-40:/layout_dialog_add_subject.xml.flat",
+        "source": "com.example.studynest.app-main-42:/layout/dialog_add_subject.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_lich.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\lich.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_thongbao.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\thongbao.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_dongho.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\dongho.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_thoikhoabieu.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\thoikhoabieu.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_item_thongbao.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\item_thongbao.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_quaylai.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\quaylai.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_caidat.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\caidat.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_caidat.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\caidat.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_bg_circle_yellow.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\bg_circle_yellow.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\color_bottom_nav_color.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\color\\bottom_nav_color.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_taptrung.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\taptrung.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_ic_launcher_background.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.studynest.app-debug-40:/layout_dialog_calendar.xml.flat",
+        "source": "com.example.studynest.app-main-42:/layout/dialog_calendar.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\xml_backup_rules.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_ngoinha.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\ngoinha.xml"
+    },
+    {
+        "merged": "com.example.studynest.app-debug-40:/layout_item_monhoc_single.xml.flat",
+        "source": "com.example.studynest.app-main-42:/layout/item_monhoc_single.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_mattrang.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\mattrang.xml"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\drawable_logo.png.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\drawable\\logo.png"
+    },
+    {
+        "merged": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-debug-40:\\layout_item_task.xml.flat",
+        "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\daemon\\9.5.0\\com.example.studynest.app-main-42:\\layout\\item_task.xml"
+    }
+]
