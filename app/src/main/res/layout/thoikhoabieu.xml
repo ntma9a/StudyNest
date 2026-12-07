@@ -95,10 +95,13 @@
             app:tint="@color/text_primary" />
     </LinearLayout>
 
-    <!-- Danh sách lịch các ngày trong tuần (Java sẽ xóa và nạp lại bằng item_schedule_day + item_schedule_subject) -->
+    <!-- Vùng cuộn danh sách lịch các ngày trong tuần -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"
         android:scrollbars="none">
 
         <LinearLayout
@@ -107,11 +110,23 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Mẫu preview Thứ 2 (2 môn) -->
+            <!-- Mẫu preview Thứ 2 -->
             <include
                 android:id="@+id/preview_day_mon"
                 layout="@layout/item_thungay" />
-
         </LinearLayout>
     </ScrollView>
+
+    <!-- Nút + Thêm cố định ở cuối màn hình -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_add_schedule"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        android:text="+ Thêm"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        app:backgroundTint="#F3B5C8"
+        app:cornerRadius="26dp" />
 </LinearLayout>
