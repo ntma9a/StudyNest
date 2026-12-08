@@ -1,0 +1,5 @@
+com.example.studynest.test.app-updated_navigation_xml-0 D:\Du_an_PTPM\StudyNest\app\build\generated\updated_navigation_xml\debugAndroidTest
+com.example.studynest.test.app-packageDebugAndroidTestResources-1 D:\Du_an_PTPM\StudyNest\app\build\intermediates\incremental\debugAndroidTest\packageDebugAndroidTestResources\merged.dir
+com.example.studynest.test.app-packageDebugAndroidTestResources-2 D:\Du_an_PTPM\StudyNest\app\build\intermediates\incremental\debugAndroidTest\packageDebugAndroidTestResources\stripped.dir
+com.example.studynest.test.app-debugAndroidTest-3 D:\Du_an_PTPM\StudyNest\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources
+gradleHome-0 C:\Users\DELL\.gradle

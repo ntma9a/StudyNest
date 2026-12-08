@@ -1,0 +1,189 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-08T17:37:20.668433500Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 3
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "ExampleInstrumentedTest"
+    test_package: "com.example.studynest"
+    test_method: "useAppContext"
+    start_time {
+      seconds: 1796751439
+      nanos: 219000000
+    }
+    end_time {
+      seconds: 1796751439
+      nanos: 256000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.ExampleInstrumentedTest-useAppContext.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ScheduleDatabaseTest"
+    test_package: "com.example.studynest"
+    test_method: "insertQueryUpdateDeleteSchedule_worksCorrectly"
+    start_time {
+      seconds: 1796751439
+      nanos: 273000000
+    }
+    end_time {
+      seconds: 1796751439
+      nanos: 277000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.ScheduleDatabaseTest-insertQueryUpdateDeleteSchedule_worksCorrectly.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ScheduleDatabaseTest"
+    test_package: "com.example.studynest"
+    test_method: "deleteSubjectAllWeeks_andReopenApp_doesNotReappear"
+    start_time {
+      seconds: 1796751439
+      nanos: 279000000
+    }
+    end_time {
+      seconds: 1796751439
+      nanos: 281000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.ScheduleDatabaseTest-deleteSubjectAllWeeks_andReopenApp_doesNotReappear.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\testlog\\test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

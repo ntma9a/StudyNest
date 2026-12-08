@@ -1,0 +1,2 @@
+12-09 00:37:19.138 17526 17554 I TestRunner: started: deleteSubjectAllWeeks_andReopenApp_doesNotReappear(com.example.studynest.ScheduleDatabaseTest)
+12-09 00:37:19.159 17526 17554 I TestRunner: finished: deleteSubjectAllWeeks_andReopenApp_doesNotReappear(com.example.studynest.ScheduleDatabaseTest)
