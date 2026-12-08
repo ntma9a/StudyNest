@@ -89,18 +89,22 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:id="@+id/tv_weekly_progress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Bạn đã hoàn thành 70% kế hoạch tuần này!"
+                        android:text="Bạn đã hoàn thành 0% kế hoạch tuần này!"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <ProgressBar
+                        android:id="@+id/progress_weekly"
+                        style="?android:attr/progressBarStyleHorizontal"
                         android:layout_width="match_parent"
                         android:layout_height="10dp"
                         android:layout_marginTop="12dp"
-                        android:progress="70"
+                        android:max="100"
+                        android:progress="0"
                         android:progressTint="@color/yellow_pastel_warm" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -124,12 +128,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
+                    android:paddingVertical="2dp"
                     android:text="Xem tất cả >"
                     android:textColor="@color/pink_pastel_dark"
                     android:textStyle="bold" />
             </RelativeLayout>
 
-            <!-- Việc mẫu -->
+            <!-- Danh sách nhiệm vụ hôm nay -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -141,51 +146,36 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:padding="12dp">
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp">
 
-                    <CheckBox
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_today_tasks"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Ôn bài Phát triển phần mềm DD"
-                            android:textColor="@color/text_primary"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="15:00"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
+                        android:nestedScrollingEnabled="false" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tv_empty_tasks"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@color/priority_high_bg"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="4dp"
-                        android:text="Quan trọng"
-                        android:textColor="#8C0505"
-                        android:textSize="12sp" />
+                        android:gravity="center"
+                        android:paddingVertical="18dp"
+                        android:text="Hôm nay chưa có nhiệm vụ nào. Bấm + để thêm mới!"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <!-- Thời khóa biểu -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/card_today_schedule"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="@color/yellow_pastel_light"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="1dp">
@@ -197,17 +187,20 @@
                     android:padding="14dp">
 
                     <TextView
+                        android:id="@+id/tv_schedule_header"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Thời khóa biểu hôm nay (3 tiết học)"
+                        android:text="Thời khóa biểu hôm nay (0 tiết học)"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tv_today_schedule_list"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="08:00 - 10:00 | Lý thuyết dạy học"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Hôm nay bạn không có lịch học nào."
                         android:textColor="@color/text_secondary" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
