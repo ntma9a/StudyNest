@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="1.292" timestamp="2026-12-08T17:37:20" hostname="localhost">
+  <testsuite name="com.example.studynest.ExampleInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="0.019" timestamp="2026-12-08T17:37:20" hostname="localhost">
+    <properties>
+      <property name="device" value="May_ao(AVD) - 9" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="useAppContext" classname="com.example.studynest.ExampleInstrumentedTest" time="0.019" />
+  </testsuite>
+  <testsuite name="com.example.studynest.ScheduleDatabaseTest" tests="2" failures="0" errors="0" skipped="0" time="0.004" timestamp="2026-12-08T17:37:20" hostname="localhost">
+    <properties>
+      <property name="device" value="May_ao(AVD) - 9" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="insertQueryUpdateDeleteSchedule_worksCorrectly" classname="com.example.studynest.ScheduleDatabaseTest" time="0.002" />
+    <testcase name="deleteSubjectAllWeeks_andReopenApp_doesNotReappear" classname="com.example.studynest.ScheduleDatabaseTest" time="0.002" />
+  </testsuite>
+</testsuites>

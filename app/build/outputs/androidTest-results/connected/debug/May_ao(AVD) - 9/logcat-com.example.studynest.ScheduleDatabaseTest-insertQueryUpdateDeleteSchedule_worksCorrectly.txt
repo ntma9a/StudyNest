@@ -1,0 +1,2 @@
+12-09 00:37:19.119 17526 17554 I TestRunner: started: insertQueryUpdateDeleteSchedule_worksCorrectly(com.example.studynest.ScheduleDatabaseTest)
+12-09 00:37:19.135 17526 17554 I TestRunner: finished: insertQueryUpdateDeleteSchedule_worksCorrectly(com.example.studynest.ScheduleDatabaseTest)
