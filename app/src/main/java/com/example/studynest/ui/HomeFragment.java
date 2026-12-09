@@ -96,6 +96,7 @@ public class HomeFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (dbHelper != null) {
+            setupUserHeader();
             refreshDashboard();
         }
     }
@@ -113,15 +114,26 @@ public class HomeFragment extends Fragment {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         String display = "StudyNest";
         if (user != null) {
-            String name = user.getDisplayName();
-            String email = user.getEmail();
-            if (name != null && !name.trim().isEmpty()) {
-                display = name.trim();
-            } else if (email != null && email.contains("@")) {
-                display = email.substring(0, email.indexOf('@'));
+            String uid = user.getUid();
+            if (getContext() != null) {
+                android.content.SharedPreferences prefs = requireContext().getSharedPreferences("user_prefs", android.content.Context.MODE_PRIVATE);
+                String savedName = prefs.getString("user_name_" + uid, null);
+                if (savedName != null && !savedName.trim().isEmpty()) {
+                    display = savedName.trim();
+                } else {
+                    String name = user.getDisplayName();
+                    String email = user.getEmail();
+                    if (name != null && !name.trim().isEmpty()) {
+                        display = name.trim();
+                    } else if (email != null && email.contains("@")) {
+                        display = email.substring(0, email.indexOf('@'));
+                    }
+                }
             }
         }
-        tvUserName.setText(display + " 👋");
+        if (tvUserName != null) {
+            tvUserName.setText(display + " 👋");
+        }
     }
 
     private void setupRecyclerView() {
