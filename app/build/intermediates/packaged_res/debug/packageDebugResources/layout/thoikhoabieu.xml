@@ -5,13 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FDFBF5">
+    android:background="#FDFBF5"
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_above="@id/btn_finish_edit"
+        android:orientation="vertical">
 
         <!-- Thanh tiêu đề -->
         <RelativeLayout
@@ -49,15 +50,31 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_circle_pink"
-                android:contentDescription="Xem lịch"
+                android:contentDescription="Chọn nhanh ngày"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/lich"
                 app:tint="@color/text_primary" />
         </RelativeLayout>
 
+        <!-- Thông báo khoảng thời gian khi đang ở chế độ thiết lập tuần mẫu -->
+        <TextView
+            android:id="@+id/tv_semester_range_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@color/yellow_pastel_light"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="Tuần mẫu áp dụng: 01/09/2026 - 30/11/2026"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <!-- Bộ chọn tuần -->
         <LinearLayout
+            android:id="@+id/layout_week_nav"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginBottom="16dp"
@@ -111,8 +128,10 @@
                 android:id="@+id/container_schedule_days"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingBottom="72dp">
 
+                <!-- Mẫu preview Thứ 2 -->
                 <include
                     android:id="@+id/preview_day_mon"
                     layout="@layout/item_thungay" />
@@ -121,17 +140,33 @@
         </ScrollView>
     </LinearLayout>
 
-    <!-- FloatingActionButton ở dưới góc để thêm môn học -->
+    <!-- Nút nổi (+) góc dưới phải ở màn hình xem chính -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_schedule"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_margin="20dp"
-        android:contentDescription="Thêm môn học"
-        android:src="@android:drawable/ic_input_add"
+        android:layout_margin="16dp"
+        android:contentDescription="Thiết lập thời khóa biểu mới"
         app:backgroundTint="@color/pink_pastel_dark"
-        app:tint="@color/text_primary" />
+        app:fabSize="normal"
+        app:srcCompat="@drawable/ic_add"
+        app:tint="@color/white" />
 
+    <!-- Nút Hoàn thiện ở dưới cùng trong chế độ thiết lập tuần mẫu -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_finish_edit"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="@color/pink_pastel_dark"
+        android:text="Hoàn thiện"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:cornerRadius="26dp" />
 </RelativeLayout>

@@ -17,6 +17,12 @@
     <color name="yellow_pastel_light">#FFF5D6</color>
     <color name="yellow_pastel_warm">#FCE4B8</color>
     <string name="app_name">studyNest</string>
+    <string name="gcm_defaultSenderId" translatable="false">866781474553</string>
+    <string name="google_api_key" translatable="false">AIzaSyD8DfLbUmuvNzlLnR88HY58RSC5fdOWhMM</string>
+    <string name="google_app_id" translatable="false">1:866781474553:android:9810829f19d63089b73c28</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyD8DfLbUmuvNzlLnR88HY58RSC5fdOWhMM</string>
+    <string name="google_storage_bucket" translatable="false">studynest-45de3.firebasestorage.app</string>
+    <string name="project_id" translatable="false">studynest-45de3</string>
     <style name="Base.Theme.StudyNest" parent="Theme.Material3.DayNight.NoActionBar">
         
         

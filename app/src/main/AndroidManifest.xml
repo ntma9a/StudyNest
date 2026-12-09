@@ -24,9 +24,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
 
         <activity
             android:name=".RegisterActivity"
@@ -47,8 +44,16 @@
             android:exported="false" />
 
         <activity
+            android:name=".ThongBaoActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".AddTaskActivity"
             android:exported="false" />
+        <activity
+            android:name=".CaiDatActivity"
+            android:exported="false" />
     </application>
+
 
 </manifest>
