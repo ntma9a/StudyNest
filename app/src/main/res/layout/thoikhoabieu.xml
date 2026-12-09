@@ -5,23 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-<<<<<<< Updated upstream
-    android:background="#FDFBF5">
-=======
     android:background="#FDFBF5"
     android:padding="16dp">
->>>>>>> Stashed changes
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-<<<<<<< Updated upstream
-        android:orientation="vertical"
-        android:padding="16dp">
-=======
         android:layout_above="@id/btn_finish_edit"
         android:orientation="vertical">
->>>>>>> Stashed changes
 
         <!-- Thanh tiêu đề -->
         <RelativeLayout
@@ -59,21 +50,13 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_circle_pink"
-<<<<<<< Updated upstream
-                android:contentDescription="Xem lịch"
-=======
                 android:contentDescription="Chọn nhanh ngày"
->>>>>>> Stashed changes
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/lich"
                 app:tint="@color/text_primary" />
         </RelativeLayout>
 
-<<<<<<< Updated upstream
-        <!-- Bộ chọn tuần -->
-        <LinearLayout
-=======
         <!-- Thông báo khoảng thời gian khi đang ở chế độ thiết lập tuần mẫu -->
         <TextView
             android:id="@+id/tv_semester_range_banner"
@@ -92,7 +75,6 @@
         <!-- Bộ chọn tuần -->
         <LinearLayout
             android:id="@+id/layout_week_nav"
->>>>>>> Stashed changes
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginBottom="16dp"
@@ -137,10 +119,7 @@
 
         <!-- Danh sách lịch các ngày trong tuần -->
         <ScrollView
-<<<<<<< Updated upstream
             android:id="@+id/scroll_view_schedule"
-=======
->>>>>>> Stashed changes
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scrollbars="none">
@@ -149,14 +128,6 @@
                 android:id="@+id/container_schedule_days"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-<<<<<<< Updated upstream
-                android:orientation="vertical">
-
-                <include
-                    android:id="@+id/preview_day_mon"
-                    layout="@layout/item_thungay" />
-
-=======
                 android:orientation="vertical"
                 android:paddingBottom="72dp">
 
@@ -164,32 +135,19 @@
                 <include
                     android:id="@+id/preview_day_mon"
                     layout="@layout/item_thungay" />
->>>>>>> Stashed changes
+
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
 
-<<<<<<< Updated upstream
-    <!-- FloatingActionButton ở dưới góc để thêm môn học -->
-=======
     <!-- Nút nổi (+) góc dưới phải ở màn hình xem chính -->
->>>>>>> Stashed changes
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_schedule"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-<<<<<<< Updated upstream
-        android:layout_margin="20dp"
-        android:contentDescription="Thêm môn học"
-        android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="@color/pink_pastel_dark"
-        app:tint="@color/text_primary" />
-
-</RelativeLayout>
-=======
-        android:layout_margin="8dp"
+        android:layout_margin="16dp"
         android:contentDescription="Thiết lập thời khóa biểu mới"
         app:backgroundTint="@color/pink_pastel_dark"
         app:fabSize="normal"
@@ -212,4 +170,3 @@
         android:visibility="gone"
         app:cornerRadius="26dp" />
 </RelativeLayout>
->>>>>>> Stashed changes
