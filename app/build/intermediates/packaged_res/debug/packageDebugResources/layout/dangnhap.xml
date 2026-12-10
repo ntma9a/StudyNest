@@ -67,7 +67,7 @@
                 android:orientation="vertical"
                 android:padding="22dp">
 
-                <!-- Tiêu đề động -->
+                <!-- Tiêu đề -->
                 <TextView
                     android:id="@+id/tvAuthTitle"
                     android:layout_width="wrap_content"
@@ -86,34 +86,13 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
-                <!-- 1. Họ và tên (Chỉ hiện khi Đăng ký) -->
+                <!-- 1. Email -->
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/layoutFullName"
+                    android:id="@+id/layoutEmail"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="Họ và tên"
-                    android:visibility="gone"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusTopStart="12dp">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtFullName"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPersonName" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- 2. Email hoặc Số điện thoại (Dùng cho cả 3 chế độ) -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/layoutEmailOrPhone"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
                     android:hint="Email"
                     app:boxCornerRadiusBottomEnd="12dp"
                     app:boxCornerRadiusBottomStart="12dp"
@@ -121,13 +100,13 @@
                     app:boxCornerRadiusTopStart="12dp">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtEmailOrPhone"
+                        android:id="@+id/edtEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textEmailAddress" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- 3. Mật khẩu (Hiện khi Đăng nhập hoặc Đăng ký) -->
+                <!-- 2. Mật khẩu (có nút ẩn/hiện) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -148,46 +127,25 @@
                         android:inputType="textPassword" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- 4. Mật khẩu mới (Chỉ hiện khi Quên mật khẩu) -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/layoutNewPassword"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:hint="Mật khẩu mới"
-                    android:visibility="gone"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:endIconMode="password_toggle">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtNewPassword"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPassword" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Nút Quên mật khẩu? (Chỉ hiện khi ở chế độ Đăng nhập) -->
+                <!-- Nút Quên mật khẩu? -->
                 <TextView
                     android:id="@+id/tvForgotPassword"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
                     android:layout_marginTop="10dp"
+                    android:paddingVertical="4dp"
                     android:text="Quên mật khẩu?"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-                <!-- Nút hành động chính -->
+                <!-- Nút Đăng nhập -->
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSubmitAuth"
+                    android:id="@+id/btnLogin"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="16dp"
                     android:backgroundTint="@color/pink_pastel_light"
                     android:text="Đăng nhập →"
                     android:textAllCaps="false"
@@ -196,7 +154,7 @@
                     android:textStyle="bold"
                     app:cornerRadius="14dp" />
 
-                <!-- Dòng chuyển đổi chế độ -->
+                <!-- Chuyển sang màn hình Đăng ký -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -213,9 +171,10 @@
                         android:textSize="13sp" />
 
                     <TextView
-                        android:id="@+id/tvSwitchAction"
+                        android:id="@+id/tvRegisterNow"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:paddingVertical="4dp"
                         android:text="Đăng ký ngay"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"

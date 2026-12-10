@@ -12,9 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.studynest.ui.DanhSachViecCanLam;
 import com.example.studynest.ui.HomeFragment;
 import com.example.studynest.ui.SettingsFragment;
-import com.example.studynest.ui.TaskListFragment;
 import com.example.studynest.ui.ThoiKhoaBieu;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -117,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
         if (tabId == TAB_SCHEDULE) {
             target = new ThoiKhoaBieu();
         } else if (tabId == TAB_TASKS) {
-            target = new TaskListFragment();
+            target = new DanhSachViecCanLam();
         } else if (tabId == TAB_SETTINGS) {
             target = new SettingsFragment();
         } else {

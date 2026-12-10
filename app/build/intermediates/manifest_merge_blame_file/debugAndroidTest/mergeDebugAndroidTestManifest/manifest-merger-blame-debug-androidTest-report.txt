@@ -3,24 +3,24 @@
 3    package="com.example.studynest.test" >
 4
 5    <uses-sdk
-5-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:5:5-74
+5-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:5:5-74
 6        android:minSdkVersion="24"
-6-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:5:15-41
+6-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:5:15-41
 7        android:targetSdkVersion="37" />
-7-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:5:42-71
+7-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:5:42-71
 8
 9    <instrumentation
-9-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:7:5-11:71
+9-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:7:5-11:71
 10        android:name="androidx.test.runner.AndroidJUnitRunner"
-10-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:7:22-76
+10-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:7:22-76
 11        android:functionalTest="false"
-11-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:10:22-52
+11-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:10:22-52
 12        android:handleProfiling="false"
-12-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:9:22-53
+12-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:9:22-53
 13        android:label="Tests for com.example.studynest"
-13-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:11:22-69
+13-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:11:22-69
 14        android:targetPackage="com.example.studynest" />
-14-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest1047056730306985622.xml:8:22-67
+14-->D:\Du_an_PTPM\StudyNest\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6987178904373892908.xml:8:22-67
 15
 16    <uses-permission android:name="android.permission.REORDER_TASKS" />
 16-->[androidx.test:core:1.7.0] C:\Users\DELL\.gradle\caches\9.5.0\transforms\dff10cfd96f5fd94f612ac9fec626e4b\transformed\core-1.7.0\AndroidManifest.xml:24:5-72

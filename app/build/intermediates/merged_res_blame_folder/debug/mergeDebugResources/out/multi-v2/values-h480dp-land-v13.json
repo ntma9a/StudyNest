@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.studynest.app-mergeDebugResources-38:/values-h480dp-land-v13/values-h480dp-land-v13.xml",
+            "outputFile": "com.example.studynest.app-mergeDebugResources-53:/values-h480dp-land-v13/values-h480dp-land-v13.xml",
             "map": [
                 {
-                    "source": "D:\\CHUYEN NGANH\\PTPM\\BT\\caches\\9.5.0\\transforms\\f8ff762a00a5f99c7a8e37cfdb9e5c16\\transformed\\material-1.14.0\\res\\values-h480dp-land-v13\\values-h480dp-land-v13.xml",
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\023c1742baf3ebdc54ef9c5f084949a9\\transformed\\material-1.14.0\\res\\values-h480dp-land-v13\\values-h480dp-land-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10",
                         "startColumns": "4,4,4,4,4,4,4,4,4",

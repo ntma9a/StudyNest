@@ -1,7 +1,7 @@
 EXECUTING: C:\Users\DELL\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt.exe dump badging D:\Du_an_PTPM\StudyNest\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk
 CURRENT_WORKING_DIRECTORY: D:\Du_an_PTPM\StudyNest
-START_TIME: 2026-12-09 00:37:19.805
-START_TIME-NANOS: 2026-12-09 00:37:19.805728600
+START_TIME: 2026-12-10 15:09:34.214
+START_TIME-NANOS: 2026-12-10 15:09:34.214405000
 ENVIRONMENT:
 
 *****************************************
@@ -22,7 +22,7 @@ supports-any-density: 'true'
 locales: '--_--'
 densities: '160'
 ===================
-END_TIME: 2026-12-09 00:37:19.854
-END_TIME-NANOS: 2026-12-09 00:37:19.854168600
-DURATION: 48ms
+END_TIME: 2026-12-10 15:09:34.330
+END_TIME-NANOS: 2026-12-10 15:09:34.330765300
+DURATION: 116ms
 EXIT CODE: 0

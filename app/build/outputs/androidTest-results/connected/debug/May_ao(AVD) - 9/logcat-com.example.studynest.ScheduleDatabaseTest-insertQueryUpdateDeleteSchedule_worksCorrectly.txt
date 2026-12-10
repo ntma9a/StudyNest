@@ -1,2 +1,11 @@
-12-09 00:37:19.119 17526 17554 I TestRunner: started: insertQueryUpdateDeleteSchedule_worksCorrectly(com.example.studynest.ScheduleDatabaseTest)
-12-09 00:37:19.135 17526 17554 I TestRunner: finished: insertQueryUpdateDeleteSchedule_worksCorrectly(com.example.studynest.ScheduleDatabaseTest)
+12-10 15:09:31.698 10851 10881 I TestRunner: started: insertQueryUpdateDeleteSchedule_worksCorrectly(com.example.studynest.ScheduleDatabaseTest)
+12-10 15:09:31.708  1728  1755 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{f1c6288 token=Token{5655e2b ActivityRecord{1fa467a u0 com.example.studynest/.FocusTimerActivity t42}}}#0
+12-10 15:09:31.811  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:31.813 10920 10947 D         : HostConnection::get() New Host Connection established 0x7cb4c6857300, tid 10947
+12-10 15:09:31.817  1728  1755 D         : HostConnection::get() New Host Connection established 0x78a29a630ee0, tid 1755
+12-10 15:09:31.825 10920 10947 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasWideColorDisplay retrieved: 0
+12-10 15:09:31.825 10920 10947 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasHDRDisplay retrieved: 0
+12-10 15:09:31.825 10920 10947 I OpenGLRenderer: Initialized EGL, version 1.4
+12-10 15:09:31.825 10920 10947 D OpenGLRenderer: Swap behavior 1
+12-10 15:09:31.833  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:31.843 10851 10881 I TestRunner: finished: insertQueryUpdateDeleteSchedule_worksCorrectly(com.example.studynest.ScheduleDatabaseTest)

@@ -1,0 +1,270 @@
+12-10 15:09:19.589 10851 10881 I TestRunner: started: focusTimer_hasNoLongBreak_andSupportsSettingsAndModes(com.example.studynest.FocusTimerActivityTest)
+12-10 15:09:19.626 10851 10881 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-10 15:09:19.699 10851 10851 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@95ebbff
+12-10 15:09:19.797  2728  2728 I bqwu    : onPause
+12-10 15:09:19.801  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:19.944 10851 10851 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-10 15:09:19.973 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: PRE_ON_CREATE
+12-10 15:09:19.974 10851 10851 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-10 15:09:20.151  2325 10765 I NetworkScheduler: (REDACTED) Error inserting %s
+12-10 15:09:20.168  2024  2281 D EGL_emulation: eglMakeCurrent: 0x7cb4c3386280: ver 2 0 (tinfo 0x7cb4c33724c0)
+12-10 15:09:20.222  2024  2281 I chatty  : uid=10020(com.android.systemui) RenderThread identical 1 line
+12-10 15:09:20.307  2024  2281 D EGL_emulation: eglMakeCurrent: 0x7cb4c3386280: ver 2 0 (tinfo 0x7cb4c33724c0)
+12-10 15:09:20.332 10851 10851 W ample.studynes: Accessing hidden field Landroid/graphics/Insets;->left:I (light greylist, linking)
+12-10 15:09:20.332 10851 10851 W ample.studynes: Accessing hidden field Landroid/graphics/Insets;->top:I (light greylist, linking)
+12-10 15:09:20.332 10851 10851 W ample.studynes: Accessing hidden field Landroid/graphics/Insets;->right:I (light greylist, linking)
+12-10 15:09:20.332 10851 10851 W ample.studynes: Accessing hidden field Landroid/graphics/Insets;->bottom:I (light greylist, linking)
+12-10 15:09:20.359  2024  2281 D EGL_emulation: eglMakeCurrent: 0x7cb4c3386280: ver 2 0 (tinfo 0x7cb4c33724c0)
+12-10 15:09:20.394  2548  2737 D EGL_emulation: eglMakeCurrent: 0x7cb4c684dc80: ver 2 0 (tinfo 0x7cb4c680db40)
+12-10 15:09:20.395  2728  2917 D EGL_emulation: eglMakeCurrent: 0x7cb4a73577a0: ver 2 0 (tinfo 0x7cb4a7359360)
+12-10 15:09:20.399  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.400  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.400  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.401  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.402  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.402  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.403  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.405  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.410  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.412  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.412  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.413  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.413  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.414  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.415  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.421  1728  1755 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.423  1728  1755 D         : HostConnection::get() New Host Connection established 0x78a28ff52860, tid 1755
+12-10 15:09:20.426  1728  1755 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.428  1728  1755 D         : HostConnection::get() New Host Connection established 0x78a28ff52860, tid 1755
+12-10 15:09:20.429  1728  1755 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.429  1728  1755 D         : HostConnection::get() New Host Connection established 0x78a28ff52860, tid 1755
+12-10 15:09:20.432  1728  1755 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:20.438  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:20.458  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@83f7f93)
+12-10 15:09:20.463  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@83f7f93)
+12-10 15:09:20.465  2024  2281 D EGL_emulation: eglMakeCurrent: 0x7cb4c3386280: ver 2 0 (tinfo 0x7cb4c33724c0)
+12-10 15:09:20.573 10851 10863 I ample.studynes: Background concurrent copying GC freed 35946(2MB) AllocSpace objects, 4(208KB) LOS objects, 50% free, 3MB/7MB, paused 7.816ms total 161.765ms
+12-10 15:09:20.601 10851 10851 W ample.studynes: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (light greylist, reflection)
+12-10 15:09:20.601  2024  2281 D EGL_emulation: eglMakeCurrent: 0x7cb4c3386280: ver 2 0 (tinfo 0x7cb4c33724c0)
+12-10 15:09:20.658  2024  2281 D EGL_emulation: eglMakeCurrent: 0x7cb4c3386280: ver 2 0 (tinfo 0x7cb4c33724c0)
+12-10 15:09:20.685 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/FontFamily;-><init>()V (light greylist, reflection)
+12-10 15:09:20.685 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/FontFamily;->addFontFromAssetManager(Landroid/content/res/AssetManager;Ljava/lang/String;IZIII[Landroid/graphics/fonts/FontVariationAxis;)Z (light greylist, reflection)
+12-10 15:09:20.685 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/FontFamily;->addFontFromBuffer(Ljava/nio/ByteBuffer;I[Landroid/graphics/fonts/FontVariationAxis;II)Z (light greylist, reflection)
+12-10 15:09:20.685 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/FontFamily;->freeze()Z (light greylist, reflection)
+12-10 15:09:20.685 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/FontFamily;->abortCreation()V (light greylist, reflection)
+12-10 15:09:20.685 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/Typeface;->createFromFamiliesWithDefault([Landroid/graphics/FontFamily;Ljava/lang/String;II)Landroid/graphics/Typeface; (light greylist, reflection)
+12-10 15:09:20.979 10851 10851 W ample.studynes: Accessing hidden method Landroid/graphics/drawable/Drawable;->isProjected()Z (light greylist, linking)
+12-10 15:09:21.458  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@a9a4bd0)
+12-10 15:09:21.463  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@9abd7c9)
+12-10 15:09:21.465  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@a9a4bd0)
+12-10 15:09:21.480  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@9abd7c9)
+12-10 15:09:21.553 10851 10851 W ample.studynes: Accessing hidden method Landroid/widget/PopupWindow;->setClipToScreenEnabled(Z)V (light greylist, reflection)
+12-10 15:09:21.554 10851 10851 W ample.studynes: Accessing hidden method Landroid/widget/PopupWindow;->setEpicenterBounds(Landroid/graphics/Rect;)V (light greylist, reflection)
+12-10 15:09:21.750 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: CREATED
+12-10 15:09:21.751 10851 10851 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.example.studynest.FocusTimerActivity@e78b4cd
+12-10 15:09:21.767 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: STARTED
+12-10 15:09:21.767 10851 10851 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.example.studynest.FocusTimerActivity@e78b4cd
+12-10 15:09:21.777 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: RESUMED
+12-10 15:09:21.778 10851 10851 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.example.studynest.FocusTimerActivity@e78b4cd
+12-10 15:09:21.790 10851 10851 D OpenGLRenderer: HWUI GL Pipeline
+12-10 15:09:21.806  1728  1755 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-10 15:09:22.071 10851 10886 I FA      : Tag Manager is not found and thus will not be used
+12-10 15:09:22.142  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:22.146 10851 10911 D         : HostConnection::get() New Host Connection established 0x7cb4c4c9cb80, tid 10911
+12-10 15:09:22.163  1728  1753 D         : HostConnection::get() New Host Connection established 0x78a28ff51720, tid 1753
+12-10 15:09:22.168  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:22.176 10851 10911 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasWideColorDisplay retrieved: 0
+12-10 15:09:22.176 10851 10911 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasHDRDisplay retrieved: 0
+12-10 15:09:22.176 10851 10911 I OpenGLRenderer: Initialized EGL, version 1.4
+12-10 15:09:22.177 10851 10911 D OpenGLRenderer: Swap behavior 1
+12-10 15:09:22.181 10851 10911 D EGL_emulation: eglCreateContext: 0x7cb4b5498f40: maj 2 min 0 rcv 2
+12-10 15:09:22.182  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:22.195 10851 10911 D EGL_emulation: eglMakeCurrent: 0x7cb4b5498f40: ver 2 0 (tinfo 0x7cb4b5441500)
+12-10 15:09:22.204  1728  1753 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-10 15:09:22.306 10851 10911 D EGL_emulation: eglMakeCurrent: 0x7cb4b5498f40: ver 2 0 (tinfo 0x7cb4b5441500)
+12-10 15:09:22.344  2325  2325 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-10 15:09:22.347  2325 10438 I NetworkScheduler: (REDACTED) Error inserting %s
+12-10 15:09:22.421  2325 10765 I NetworkScheduler: (REDACTED) Error inserting %s
+12-10 15:09:22.464  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@59bc4e8)
+12-10 15:09:22.465  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@59bc4e8)
+12-10 15:09:23.463  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@cc1b701)
+12-10 15:09:23.464  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@cc1b701)
+12-10 15:09:23.573 10851 10911 I OpenGLRenderer: Davey! duration=1639ms; Flags=0, IntendedVsync=7806262921674, Vsync=7806579588328, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=7806586330800, AnimationStart=7806586483500, PerformTraversalsStart=7806587020700, DrawStart=7806624095000, SyncQueued=7806639691900, SyncStart=7806645209100, IssueDrawCommandsStart=7806645439400, SwapBuffers=7807855057900, FrameCompleted=7807908077900, DequeueBufferDuration=198000, QueueBufferDuration=1037000,
+12-10 15:09:23.603  1892  1916 I ActivityManager: Displayed com.example.studynest/.FocusTimerActivity: +3s883ms (total +1m17s836ms)
+12-10 15:09:23.604 10851 10851 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+12-10 15:09:23.612  2006  2006 I GoogleInputMethod: onFinishInput() : Dummy InputConnection bound
+12-10 15:09:23.616  2006  2006 I GoogleInputMethod: onStartInput() : Dummy InputConnection bound
+12-10 15:09:23.631 10851 10851 W ample.studynes: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (light greylist, reflection)
+12-10 15:09:23.631 10851 10851 W ample.studynes: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (light greylist, reflection)
+12-10 15:09:23.631 10851 10851 W ample.studynes: Accessing hidden method Landroid/os/Trace;->traceCounter(JLjava/lang/String;I)V (light greylist, reflection)
+12-10 15:09:23.692  2325  2409 I FontLog : (REDACTED) Received query %s, URI %s
+12-10 15:09:23.692  2325  2409 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-10 15:09:23.695  2325  2409 I FontLog : (REDACTED) Fetch %s end status %s
+12-10 15:09:23.713  2325  2409 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-10 15:09:23.721  2325  2409 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-10 15:09:23.805  1892  1947 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:23.806  1892  1947 D         : HostConnection::get() New Host Connection established 0x7cb4c68889a0, tid 1947
+12-10 15:09:23.817  1892  1947 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:23.817  1728  1967 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen com.example.studynest#0
+12-10 15:09:23.817  1728  1967 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen com.example.studynest#0
+12-10 15:09:23.848  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:23.849  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:23.850  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:23.851 10851 10911 I OpenGLRenderer: Davey! duration=1597ms; Flags=0, IntendedVsync=7806587067097, Vsync=7807937067043, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=7807938894100, AnimationStart=7807938958400, PerformTraversalsStart=7807939500800, DrawStart=7807955959700, SyncQueued=7807961045600, SyncStart=7807962718300, IssueDrawCommandsStart=7807963327300, SwapBuffers=7808145412700, FrameCompleted=7808185909500, DequeueBufferDuration=774000, QueueBufferDuration=1268000,
+12-10 15:09:23.855  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:24.195  2728  2728 I bqwu    : onStop
+12-10 15:09:24.214  1728  1728 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-10 15:09:24.235 10851 10881 W ample.studynes: Accessing hidden method Landroid/os/Trace;->setAppTracingAllowed(Z)V (light greylist, reflection)
+12-10 15:09:24.235 10851 10881 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+12-10 15:09:24.323 10851 10851 W ample.studynes: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (light greylist, reflection)
+12-10 15:09:24.324 10851 10851 W ample.studynes: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (light greylist, reflection)
+12-10 15:09:24.324 10851 10851 W ample.studynes: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (light greylist, reflection)
+12-10 15:09:24.334 10851 10851 W ample.studynes: Accessing hidden method Landroid/view/WindowManagerGlobal;->getInstance()Landroid/view/WindowManagerGlobal; (light greylist, reflection)
+12-10 15:09:24.334 10851 10851 W ample.studynes: Accessing hidden field Landroid/view/WindowManagerGlobal;->mViews:Ljava/util/ArrayList; (light greylist, reflection)
+12-10 15:09:24.464  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@a59cffb)
+12-10 15:09:24.465  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@a59cffb)
+12-10 15:09:24.501 10851 10851 I ViewInteraction: Checking 'androidx.test.espresso.assertion.ViewAssertions$DoesNotExistViewAssertion@6feffd8' assertion on view an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Nghỉ dài"
+12-10 15:09:24.515 10851 10917 D ProfileInstaller: Installing profile for com.example.studynest
+12-10 15:09:24.565 10851 10863 I ample.studynes: Background concurrent copying GC freed 25659(2MB) AllocSpace objects, 7(264KB) LOS objects, 49% free, 5MB/11MB, paused 1.040ms total 171.855ms
+12-10 15:09:24.613 10851 10851 I ViewInteraction: Checking 'androidx.test.espresso.assertion.ViewAssertions$DoesNotExistViewAssertion@f0af616' assertion on view an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Long Break"
+12-10 15:09:24.624 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "25:00"}' assertion on view view.getId() is <2131231366/com.example.studynest:id/tv_timer>
+12-10 15:09:24.684 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131230964/com.example.studynest:id/et_pomodoro_minutes>
+12-10 15:09:24.698 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:24.705 10851 10851 I ViewInteraction: Performing 'replace text(40)' action on view view.getId() is <2131230964/com.example.studynest:id/et_pomodoro_minutes>
+12-10 15:09:24.746 10851 10851 I ViewInteraction: Performing 'close keyboard' action on view view.getId() is <2131230964/com.example.studynest:id/et_pomodoro_minutes>
+12-10 15:09:24.757 10851 10851 D IdlingRegistry: Registering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@f3a4d6d]
+12-10 15:09:24.759 10851 10851 W CloseKeyboardAction: Attempting to close soft keyboard, while it is not shown.
+12-10 15:09:24.760 10851 10851 D IdlingRegistry: Unregistering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@f3a4d6d]
+12-10 15:09:24.781 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131230966/com.example.studynest:id/et_short_break_minutes>
+12-10 15:09:24.806 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:24.810 10851 10851 I ViewInteraction: Performing 'replace text(5)' action on view view.getId() is <2131230966/com.example.studynest:id/et_short_break_minutes>
+12-10 15:09:24.847 10851 10851 I ViewInteraction: Performing 'close keyboard' action on view view.getId() is <2131230966/com.example.studynest:id/et_short_break_minutes>
+12-10 15:09:24.851 10851 10851 D IdlingRegistry: Registering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@e536a33]
+12-10 15:09:24.854 10851 10851 W CloseKeyboardAction: Attempting to close soft keyboard, while it is not shown.
+12-10 15:09:24.854 10851 10851 D IdlingRegistry: Unregistering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@e536a33]
+12-10 15:09:24.871 10851 10881 W ample.studynes: Accessing hidden method Landroid/view/ViewConfiguration;->getDoubleTapMinTime()I (light greylist, reflection)
+12-10 15:09:24.897 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131230857/com.example.studynest:id/btn_save_settings>
+12-10 15:09:24.903 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:24.911 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131230857/com.example.studynest:id/btn_save_settings>
+12-10 15:09:24.931 10851 10918 W ample.studynes: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (light greylist, reflection)
+12-10 15:09:25.012  1613  3134 W audio_hw_generic: Not supplying enough data to HAL, expected position 10980392 , only wrote 10980000
+12-10 15:09:25.471  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@d6abdc4)
+12-10 15:09:25.472  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@d6abdc4)
+12-10 15:09:25.505  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 258048
+12-10 15:09:25.520  1728  2347 D         : HostConnection::get() New Host Connection established 0x78a28fe39640, tid 2347
+12-10 15:09:25.531  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 258048
+12-10 15:09:25.545  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 258048
+12-10 15:09:25.697  1613  3134 W audio_hw_generic: Not supplying enough data to HAL, expected position 11012883 , only wrote 11011680
+12-10 15:09:25.698  1613  3134 W audio_hw_generic: Not supplying enough data to HAL, expected position 11011733 , only wrote 11011680
+12-10 15:09:25.698 10851 10911 D EGL_emulation: eglMakeCurrent: 0x7cb4b5498f40: ver 2 0 (tinfo 0x7cb4b5441500)
+12-10 15:09:25.717  1613  3134 W audio_hw_generic: Not supplying enough data to HAL, expected position 11012578 , only wrote 11012400
+12-10 15:09:25.717  1823  1823 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-10 15:09:25.717  1823  1823 E netmgr  : WifiForwarder unable to open QEMU pipe: Invalid argument
+12-10 15:09:25.795 10851 10911 D EGL_emulation: eglMakeCurrent: 0x7cb4b5498f40: ver 2 0 (tinfo 0x7cb4b5441500)
+12-10 15:09:26.039 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "40:00"}' assertion on view view.getId() is <2131231366/com.example.studynest:id/tv_timer>
+12-10 15:09:26.068 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131231284/com.example.studynest:id/tab_short_break>
+12-10 15:09:26.083 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:26.089 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231284/com.example.studynest:id/tab_short_break>
+12-10 15:09:26.367  9978 10762 I Finsky  : [433] Successfully collected the device disk space info.
+12-10 15:09:26.471  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@2dda3cf)
+12-10 15:09:26.473  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@2dda3cf)
+12-10 15:09:26.482 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "05:00"}' assertion on view view.getId() is <2131231366/com.example.studynest:id/tv_timer>
+12-10 15:09:26.502 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131231283/com.example.studynest:id/tab_pomodoro>
+12-10 15:09:26.504 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:26.508 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231283/com.example.studynest:id/tab_pomodoro>
+12-10 15:09:26.822 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "40:00"}' assertion on view view.getId() is <2131231366/com.example.studynest:id/tv_timer>
+12-10 15:09:26.837 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131230871/com.example.studynest:id/cb_hide_count>
+12-10 15:09:26.844 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:26.851 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131230871/com.example.studynest:id/cb_hide_count>
+12-10 15:09:27.247  1613  3134 W audio_hw_generic: Not supplying enough data to HAL, expected position 11085857 , only wrote 11085840
+12-10 15:09:27.475  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@cbbd748)
+12-10 15:09:27.480  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@cbbd748)
+12-10 15:09:27.732  1728  1967 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:27.733  1728  1967 D         : HostConnection::get() New Host Connection established 0x78a28ff51060, tid 1967
+12-10 15:09:27.736  1728  1967 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:27.737  1728  1967 D         : HostConnection::get() New Host Connection established 0x78a28ff51060, tid 1967
+12-10 15:09:27.738  1728  1967 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:27.738  1728  1967 D         : HostConnection::get() New Host Connection established 0x78a28ff51060, tid 1967
+12-10 15:09:27.739  1728  1967 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:28.041 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=not (view has effective visibility <VISIBLE> and view.getGlobalVisibleRect() to return non-empty rectangle)}' assertion on view view.getId() is <2131231353/com.example.studynest:id/tv_pomodoro_count>
+12-10 15:09:28.069 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131230855/com.example.studynest:id/btn_preview_sound>
+12-10 15:09:28.087 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:28.099 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131230855/com.example.studynest:id/btn_preview_sound>
+12-10 15:09:28.321  1728  1967 W SurfaceFlinger: Attempting to destroy on removed layer: e6b70d7 Toast#0
+12-10 15:09:28.325  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:28.328  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:28.329  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:28.354  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:28.474  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@3044760)
+12-10 15:09:28.475  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@3044760)
+12-10 15:09:28.690  2325  2325 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-10 15:09:28.711 10851 10851 I ViewInteraction: Performing 'scroll to' action on view view.getId() is <2131230859/com.example.studynest:id/btn_start_pause>
+12-10 15:09:28.717 10851 10851 I ScrollToAction: View is already displayed. Returning.
+12-10 15:09:28.721 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131230859/com.example.studynest:id/btn_start_pause>
+12-10 15:09:29.471 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Tạm dừng"}' assertion on view view.getId() is <2131230859/com.example.studynest:id/btn_start_pause>
+12-10 15:09:29.475 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131230859/com.example.studynest:id/btn_start_pause>
+12-10 15:09:29.475  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@e4d1cde)
+12-10 15:09:29.476  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@e4d1cde)
+12-10 15:09:30.189 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Tiếp tục"}' assertion on view view.getId() is <2131230859/com.example.studynest:id/btn_start_pause>
+12-10 15:09:30.193 10851 10851 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131230856/com.example.studynest:id/btn_reset_timer>
+12-10 15:09:30.475  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@7551ebf)
+12-10 15:09:30.476  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@7551ebf)
+12-10 15:09:30.661 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Bắt đầu"}' assertion on view view.getId() is <2131230859/com.example.studynest:id/btn_start_pause>
+12-10 15:09:30.672 10851 10851 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "40:00"}' assertion on view view.getId() is <2131231366/com.example.studynest:id/tv_timer>
+12-10 15:09:30.719 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: PAUSED
+12-10 15:09:30.720 10851 10851 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.example.studynest.FocusTimerActivity@e78b4cd
+12-10 15:09:30.761  1892  1906 E memtrack: Couldn't load memtrack module
+12-10 15:09:30.761  1892  1906 W android.os.Debug: failed to get memory consumption info: -1
+12-10 15:09:30.764  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:30.783 10920 10920 I .studynest.tes: Late-enabling -Xcheck:jni
+12-10 15:09:30.790  1892  1947 D         : HostConnection::get() New Host Connection established 0x7cb4aa1bd000, tid 1947
+12-10 15:09:30.809 10920 10920 W .studynest.tes: Unexpected CPU variant for X86 using defaults: x86_64
+12-10 15:09:31.017  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:31.078  2325 10899 D AdvertisingIdClient: AdvertisingIdClient already created.
+12-10 15:09:31.081  1728  2347 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.082  1728  2347 D         : HostConnection::get() New Host Connection established 0x78a28fe39640, tid 2347
+12-10 15:09:31.089  1728  2347 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.100  1623  8731 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-10 15:09:31.129  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.129  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:31.131  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.132  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:31.134  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.135  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:31.137  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.138  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:31.139  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.139  1878  2145 D         : HostConnection::get() New Host Connection established 0x7172b8a2e840, tid 2145
+12-10 15:09:31.140  1878  2145 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.151  2325 10899 I AdvertisingIdClient: shouldSendLog 7719936
+12-10 15:09:31.151  2325 10899 I AdvertisingIdClient: GetInfoInternal elapse 73ms
+12-10 15:09:31.211  2548  2558 D         : HostConnection::get() New Host Connection established 0x7cb4c683d000, tid 2558
+12-10 15:09:31.211  2548  2558 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.212  2548  2558 D         : HostConnection::get() New Host Connection established 0x7cb4c683d000, tid 2558
+12-10 15:09:31.215  2024  2033 D         : HostConnection::get() New Host Connection established 0x7cb4af82ce20, tid 2033
+12-10 15:09:31.216  2024  2033 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.217  2024  2033 D         : HostConnection::get() New Host Connection established 0x7cb4af82ce20, tid 2033
+12-10 15:09:31.221  2548  2558 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.223  2024  2033 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.253 10851 10911 D EGL_emulation: eglMakeCurrent: 0x7cb4b5498f40: ver 2 0 (tinfo 0x7cb4b5441500)
+12-10 15:09:31.262  1728  2347 D         : HostConnection::get() New Host Connection established 0x78a29a7349e0, tid 2347
+12-10 15:09:31.263  1728  2347 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.264  1728  2347 D         : HostConnection::get() New Host Connection established 0x78a29a7349e0, tid 2347
+12-10 15:09:31.264  1728  2347 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-10 15:09:31.580  2325 10438 I NetworkScheduler: (REDACTED) Error inserting %s
+12-10 15:09:31.596  1892  1953 I GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@29499a8)
+12-10 15:09:31.601  1892  1906 I GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, com.android.server.location.GnssLocationProvider$SvStatusInfo@29499a8)
+12-10 15:09:31.602  1892  3877 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasWideColorDisplay retrieved: 0
+12-10 15:09:31.602  1892  3877 I ConfigStore: android::hardware::configstore::V1_0::ISurfaceFlingerConfigs::hasHDRDisplay retrieved: 0
+12-10 15:09:31.602  1892  3877 I OpenGLRenderer: Initialized EGL, version 1.4
+12-10 15:09:31.602  1892  3877 D OpenGLRenderer: Swap behavior 1
+12-10 15:09:31.605  1892  3877 D EGL_emulation: eglCreateContext: 0x7cb4b065daa0: maj 2 min 0 rcv 2
+12-10 15:09:31.612  1892  3877 D EGL_emulation: eglMakeCurrent: 0x7cb4b065daa0: ver 2 0 (tinfo 0x7cb4a7e8c2a0)
+12-10 15:09:31.631 10920 10920 D OpenGLRenderer: HWUI GL Pipeline
+12-10 15:09:31.648 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: STOPPED
+12-10 15:09:31.648 10851 10851 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.example.studynest.FocusTimerActivity@e78b4cd
+12-10 15:09:31.655 10851 10851 D LifecycleMonitor: Lifecycle status change: com.example.studynest.FocusTimerActivity@e78b4cd in: DESTROYED
+12-10 15:09:31.655 10851 10851 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-10 15:09:31.663  1892  1901 I system_server: NativeAlloc concurrent copying GC freed 43823(2MB) AllocSpace objects, 20(736KB) LOS objects, 32% free, 12MB/18MB, paused 55.491ms total 502.706ms
+12-10 15:09:31.669  1728  2347 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-10 15:09:31.686 10851 10881 I TestRunner: finished: focusTimer_hasNoLongBreak_andSupportsSettingsAndModes(com.example.studynest.FocusTimerActivityTest)

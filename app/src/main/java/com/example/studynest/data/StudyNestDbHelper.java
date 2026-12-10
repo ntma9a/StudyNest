@@ -23,7 +23,7 @@ import java.util.Locale;
 public class StudyNestDbHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "studynest.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 3;
 
     // Bảng nhiệm vụ (tasks)
     public static final String TABLE_TASKS = "tasks";
@@ -33,6 +33,7 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
     public static final String COL_TASK_DUE_DATE = "due_date";
     public static final String COL_TASK_DUE_TIME = "due_time";
     public static final String COL_TASK_PRIORITY = "priority";
+    public static final String COL_TASK_CATEGORY = "category";
     public static final String COL_TASK_IS_DONE = "is_done";
 
     // Bảng thời khóa biểu (schedules)
@@ -65,6 +66,7 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
                 + COL_TASK_DUE_DATE + " TEXT NOT NULL, "
                 + COL_TASK_DUE_TIME + " TEXT, "
                 + COL_TASK_PRIORITY + " TEXT NOT NULL DEFAULT 'MEDIUM', "
+                + COL_TASK_CATEGORY + " TEXT NOT NULL DEFAULT 'STUDY', "
                 + COL_TASK_IS_DONE + " INTEGER NOT NULL DEFAULT 0"
                 + ")";
 
@@ -91,6 +93,9 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE " + TABLE_SCHEDULES + " ADD COLUMN " + COL_SCH_DATE + " TEXT");
             db.execSQL("ALTER TABLE " + TABLE_SCHEDULES + " ADD COLUMN " + COL_SCH_COLOR + " TEXT");
         }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE " + TABLE_TASKS + " ADD COLUMN " + COL_TASK_CATEGORY + " TEXT NOT NULL DEFAULT 'STUDY'");
+        }
     }
 
     /**
@@ -116,9 +121,9 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
         try {
-            insertTaskInternal(db, safeUserId, "Ôn bài Phát triển phần mềm DD", today, "15:00", TaskItem.PRIORITY_HIGH, false);
-            insertTaskInternal(db, safeUserId, "Làm bài tập nhóm Cơ sở dữ liệu", today, "19:00", TaskItem.PRIORITY_MEDIUM, true);
-            insertTaskInternal(db, safeUserId, "Đọc trước slide Chương 4", tomorrow, "20:00", TaskItem.PRIORITY_LOW, true);
+            insertTaskInternal(db, safeUserId, "Ôn bài Phát triển phần mềm DD", today, "15:00", TaskItem.PRIORITY_HIGH, TaskItem.CATEGORY_STUDY, false);
+            insertTaskInternal(db, safeUserId, "Làm bài tập nhóm Cơ sở dữ liệu", today, "19:00", TaskItem.PRIORITY_MEDIUM, TaskItem.CATEGORY_STUDY, true);
+            insertTaskInternal(db, safeUserId, "Đọc trước slide Chương 4", tomorrow, "20:00", TaskItem.PRIORITY_LOW, TaskItem.CATEGORY_STUDY, true);
             db.setTransactionSuccessful();
             prefs.edit().putBoolean(seededKey, true).apply();
         } finally {
@@ -148,11 +153,69 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
         return result;
     }
 
+    /**
+     * Lấy danh sách công việc chưa hoàn thành (is_done = 0) của người dùng.
+     */
+    public List<TaskItem> getPendingTasks(String userId) {
+        String safeUserId = safeUserId(userId);
+        List<TaskItem> result = new ArrayList<>();
+
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor cursor = db.query(
+                TABLE_TASKS,
+                null,
+                COL_TASK_USER_ID + " = ? AND " + COL_TASK_IS_DONE + " = 0",
+                new String[]{safeUserId},
+                null,
+                null,
+                COL_TASK_DUE_DATE + " ASC, " + COL_TASK_DUE_TIME + " ASC"
+        )) {
+            while (cursor.moveToNext()) {
+                result.add(readTask(cursor));
+            }
+        }
+        return result;
+    }
+
+    public long insertTask(String userId, String title, String dueDate, String dueTime,
+                           String priority, String category) {
+        String safeUserId = safeUserId(userId);
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_TASK_USER_ID, safeUserId);
+        values.put(COL_TASK_TITLE, title);
+        values.put(COL_TASK_DUE_DATE, dueDate);
+        values.put(COL_TASK_DUE_TIME, dueTime);
+        values.put(COL_TASK_PRIORITY, priority);
+        values.put(COL_TASK_CATEGORY, category);
+        values.put(COL_TASK_IS_DONE, 0);
+        return db.insert(TABLE_TASKS, null, values);
+    }
+
     public boolean updateTaskDoneStatus(long taskId, boolean isDone) {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(COL_TASK_IS_DONE, isDone ? 1 : 0);
         int rows = db.update(TABLE_TASKS, values, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
+        return rows > 0;
+    }
+
+    public boolean updateTask(long taskId, String title, String dueDate, String dueTime,
+                              String priority, String category) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_TASK_TITLE, title);
+        values.put(COL_TASK_DUE_DATE, dueDate);
+        values.put(COL_TASK_DUE_TIME, dueTime);
+        values.put(COL_TASK_PRIORITY, priority);
+        values.put(COL_TASK_CATEGORY, category);
+        int rows = db.update(TABLE_TASKS, values, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
+        return rows > 0;
+    }
+
+    public boolean deleteTask(long taskId) {
+        SQLiteDatabase db = getWritableDatabase();
+        int rows = db.delete(TABLE_TASKS, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
         return rows > 0;
     }
 
@@ -336,13 +399,15 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
     }
 
     private void insertTaskInternal(SQLiteDatabase db, String userId, String title,
-                                    String dueDate, String dueTime, String priority, boolean isDone) {
+                                    String dueDate, String dueTime, String priority,
+                                    String category, boolean isDone) {
         ContentValues values = new ContentValues();
         values.put(COL_TASK_USER_ID, userId);
         values.put(COL_TASK_TITLE, title);
         values.put(COL_TASK_DUE_DATE, dueDate);
         values.put(COL_TASK_DUE_TIME, dueTime);
         values.put(COL_TASK_PRIORITY, priority);
+        values.put(COL_TASK_CATEGORY, category);
         values.put(COL_TASK_IS_DONE, isDone ? 1 : 0);
         db.insert(TABLE_TASKS, null, values);
     }
@@ -370,8 +435,10 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
         String dueDate = cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_DUE_DATE));
         String dueTime = cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_DUE_TIME));
         String priority = cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_PRIORITY));
+        int catIdx = cursor.getColumnIndex(COL_TASK_CATEGORY);
+        String category = catIdx >= 0 ? cursor.getString(catIdx) : TaskItem.CATEGORY_STUDY;
         boolean isDone = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_IS_DONE)) == 1;
-        return new TaskItem(id, userId, title, dueDate, dueTime, priority, isDone);
+        return new TaskItem(id, userId, title, dueDate, dueTime, priority, category, isDone);
     }
 
     private ScheduleItem readSchedule(Cursor cursor) {
