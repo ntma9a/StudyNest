@@ -224,7 +224,7 @@ public class ThoiKhoaBieu extends Fragment {
             suKienNutBackHeThong.setEnabled(dangThietLapMau);
         }
 
-        if (dangThietLapMau) {
+        if (dangThietLapMau && ngayBatDauHocKy != null && ngayKetThucHocKy != null) {
             tvTieuDe.setText("Thiết lập tuần mẫu");
             btnChonLichNhanh.setVisibility(View.GONE);
             khungDieuHuongTuan.setVisibility(View.GONE);
@@ -614,6 +614,9 @@ public class ThoiKhoaBieu extends Fragment {
      * Bước 2 (Hoàn thiện): Tự động rải buổi học vào từng ngày hợp lệ trong [Bắt đầu, Kết thúc].
      */
     private void luuLichHocKyVaoDb() {
+        if (!isAdded() || ngayBatDauHocKy == null || ngayKetThucHocKy == null) {
+            return;
+        }
         if (!coMonTamNaoChua()) {
             Toast.makeText(
                     requireContext(),

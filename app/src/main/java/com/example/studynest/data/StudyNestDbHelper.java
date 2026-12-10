@@ -99,35 +99,15 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
     }
 
     /**
-     * Khởi tạo dữ liệu mẫu chỉ một lần duy nhất cho tài khoản mới.
-     * Nếu người dùng đã xóa hết dữ liệu sau đó và mở lại app thì không tự tạo lại nữa.
+     * Giữ tương thích lời gọi từ Trang chủ: cả Thời khóa biểu và Danh sách việc cần làm
+     * mặc định để trống cho đến khi người dùng tự thêm mới.
      */
     public void seedSampleDataIfEmpty(String userId) {
         String safeUserId = safeUserId(userId);
         SharedPreferences prefs = appContext.getSharedPreferences(SEED_PREFS_NAME, Context.MODE_PRIVATE);
         String seededKey = "seeded_" + safeUserId;
-        if (prefs.getBoolean(seededKey, false)) {
-            return;
-        }
-        if (hasAnyRow(TABLE_TASKS, COL_TASK_USER_ID, safeUserId)
-                || hasAnyRow(TABLE_SCHEDULES, COL_SCH_USER_ID, safeUserId)) {
+        if (!prefs.getBoolean(seededKey, false)) {
             prefs.edit().putBoolean(seededKey, true).apply();
-            return;
-        }
-
-        String today = getTodayDateString();
-        String tomorrow = getOffsetDateString(1);
-
-        SQLiteDatabase db = getWritableDatabase();
-        db.beginTransaction();
-        try {
-            insertTaskInternal(db, safeUserId, "Ôn bài Phát triển phần mềm DD", today, "15:00", TaskItem.PRIORITY_HIGH, TaskItem.CATEGORY_STUDY, false);
-            insertTaskInternal(db, safeUserId, "Làm bài tập nhóm Cơ sở dữ liệu", today, "19:00", TaskItem.PRIORITY_MEDIUM, TaskItem.CATEGORY_STUDY, true);
-            insertTaskInternal(db, safeUserId, "Đọc trước slide Chương 4", tomorrow, "20:00", TaskItem.PRIORITY_LOW, TaskItem.CATEGORY_STUDY, true);
-            db.setTransactionSuccessful();
-            prefs.edit().putBoolean(seededKey, true).apply();
-        } finally {
-            db.endTransaction();
         }
     }
 

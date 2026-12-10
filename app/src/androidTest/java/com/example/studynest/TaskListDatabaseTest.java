@@ -103,4 +103,12 @@ public class TaskListDatabaseTest {
         assertTrue(dbHelper.deleteTask(otherTaskId));
         assertEquals(0, dbHelper.getPendingTasks(TEST_USER).size());
     }
+
+    @Test
+    public void newAccount_defaultTasksAreEmpty() {
+        String brandNewUser = "test_brand_new_empty_tasks";
+        dbHelper.seedSampleDataIfEmpty(brandNewUser);
+        assertEquals(0, dbHelper.getPendingTasks(brandNewUser).size());
+        assertEquals(0, dbHelper.getTodayTasks(brandNewUser).size());
+    }
 }

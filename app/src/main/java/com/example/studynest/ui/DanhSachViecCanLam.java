@@ -197,12 +197,17 @@ public class DanhSachViecCanLam extends Fragment {
             cbHoanThanh.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked) {
                     coSoDuLieu.updateTaskDoneStatus(congViec.getId(), true);
-                    taiLaiDanhSach();
-                    Toast.makeText(
-                            requireContext(),
-                            "Đã hoàn thành: " + congViec.getTitle(),
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    buttonView.post(() -> {
+                        if (!isAdded()) {
+                            return;
+                        }
+                        taiLaiDanhSach();
+                        Toast.makeText(
+                                requireContext(),
+                                "Đã hoàn thành: " + congViec.getTitle(),
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    });
                 }
             });
 
@@ -371,6 +376,10 @@ public class DanhSachViecCanLam extends Fragment {
         hopThoai.setOnShowListener(d -> {
             Button nutXacNhan = hopThoai.getButton(AlertDialog.BUTTON_POSITIVE);
             nutXacNhan.setOnClickListener(v -> {
+                if (!isAdded()) {
+                    hopThoai.dismiss();
+                    return;
+                }
                 String tenCongViec = oNhapTenViec.getText().toString().trim();
                 if (tenCongViec.isEmpty()) {
                     oNhapTenViec.setError("Vui lòng nhập việc cần làm");
