@@ -1,5 +1,6 @@
 [
     {
+<<<<<<< HEAD
         "merged": "C:\\Users\\admin\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\xml_data_extraction_rules.xml.flat",
         "source": "C:\\Users\\admin\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\xml\\data_extraction_rules.xml"
     },
@@ -222,5 +223,237 @@
     {
         "merged": "com.example.studynest.app-debug-55:/layout_dialog_edit_profile.xml.flat",
         "source": "com.example.studynest.app-main-57:/layout/dialog_edit_profile.xml"
+=======
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_dialog_nhap_monhoc.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\dialog_nhap_monhoc.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_dialog_chon_thoigian.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\dialog_chon_thoigian.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_dialog_calendar.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\dialog_calendar.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_taptrung.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\taptrung.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_home.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\home.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_dangnhap.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\dangnhap.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-xxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_tieptheo.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\tieptheo.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-xhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_item_thungay.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\item_thungay.xml"
+    },
+    {
+        "merged": "com.example.studynest.app-debug-55:/layout_listcv.xml.flat",
+        "source": "com.example.studynest.app-main-57:/layout/listcv.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_listcv.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\listcv.xml"
+    },
+    {
+        "merged": "com.example.studynest.app-debug-55:/layout_dialog_them_congviec.xml.flat",
+        "source": "com.example.studynest.app-main-57:/layout/dialog_them_congviec.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_item_monhoc.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\item_monhoc.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_thoikhoabieu.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\thoikhoabieu.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_logo.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\logo.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_dxuat.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\dxuat.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_bg_circle_pink.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\bg_circle_pink.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_dongho.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\dongho.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_thongbao.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\thongbao.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ic_volume.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ic_volume.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_caidat.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\caidat.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_quaylai.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\quaylai.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ic_add.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ic_add.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_bg_circle_yellow.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\bg_circle_yellow.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_dialog_add_subject.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\dialog_add_subject.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_thungrac.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\thungrac.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ic_reset.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ic_reset.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_mattrang.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\mattrang.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_item_monhoc_single.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\item_monhoc_single.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_item_task.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\item_task.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ngoinha.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ngoinha.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_bg_circle_pomodoro_ring.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\bg_circle_pomodoro_ring.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_bg_priority_badge.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\bg_priority_badge.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_lich.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\lich.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-hdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\color_bottom_nav_color.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\color\\bottom_nav_color.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_bg_card_pink_gradient.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\bg_card_pink_gradient.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_danhsach.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\danhsach.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_item_thongbao.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\item_thongbao.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_caidat.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\caidat.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_bg_input_pastel.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\bg_input_pastel.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\layout_dangky.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\layout\\dangky.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\drawable\\ic_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-debug-55:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\9.5.0\\com.example.studynest.app-main-57:\\mipmap-hdpi\\ic_launcher_round.webp"
+>>>>>>> origin/Ngoc-Anh
     }
 ]

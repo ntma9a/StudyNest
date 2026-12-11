@@ -1,2 +1,0 @@
-12-09 00:37:19.110 17526 17554 I TestRunner: started: useAppContext(com.example.studynest.ExampleInstrumentedTest)
-12-09 00:37:19.115 17526 17554 I TestRunner: finished: useAppContext(com.example.studynest.ExampleInstrumentedTest)

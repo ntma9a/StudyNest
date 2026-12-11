@@ -4,7 +4,11 @@
             "outputFile": "com.example.studynest.app-mergeDebugResources-53:/values-land/values-land.xml",
             "map": [
                 {
+<<<<<<< HEAD
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-land\\values-land.xml",
+=======
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-land\\values-land.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",
@@ -14,7 +18,11 @@
                     }
                 },
                 {
+<<<<<<< HEAD
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\023c1742baf3ebdc54ef9c5f084949a9\\transformed\\material-1.14.0\\res\\values-land\\values-land.xml",
+=======
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\023c1742baf3ebdc54ef9c5f084949a9\\transformed\\material-1.14.0\\res\\values-land\\values-land.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,22,28,34,46,52",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

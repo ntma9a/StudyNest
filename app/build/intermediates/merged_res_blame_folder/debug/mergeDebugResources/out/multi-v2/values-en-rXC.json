@@ -4,15 +4,20 @@
             "outputFile": "com.example.studynest.app-mergeDebugResources-53:/values-en-rXC/values-en-rXC.xml",
             "map": [
                 {
+<<<<<<< HEAD
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\b713f2ce768f6fa87584f417148c536e\\transformed\\core-1.18.0\\res\\values-en-rXC\\values-en-rXC.xml",
+=======
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\a829a71007a81e00d7e6f5bfba3f77e4\\transformed\\credentials-1.2.0-rc01\\res\\values-en-rXC\\values-en-rXC.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,251,456,657,858,1065,1270,1482",
-                        "endColumns": "195,204,200,200,206,204,211,203",
-                        "endOffsets": "246,451,652,853,1060,1265,1477,1681"
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,270",
+                        "endColumns": "214,215",
+                        "endOffsets": "265,481"
                     },
                     "to": {
+<<<<<<< HEAD
                         "startLines": "31,32,33,34,35,36,37,43",
                         "startColumns": "4,4,4,4,4,4,4,4",
                         "startOffsets": "5965,6161,6366,6567,6768,6975,7180,8390",
@@ -22,6 +27,17 @@
                 },
                 {
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-en-rXC\\values-en-rXC.xml",
+=======
+                        "startLines": "29,30",
+                        "startColumns": "4,4",
+                        "startOffsets": "5534,5749",
+                        "endColumns": "214,215",
+                        "endOffsets": "5744,5960"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-en-rXC\\values-en-rXC.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,7 +54,28 @@
                     }
                 },
                 {
+<<<<<<< HEAD
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\78be2d33d7b8c9d92204fe5d8729c770\\transformed\\browser-1.4.0\\res\\values-en-rXC\\values-en-rXC.xml",
+=======
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\b713f2ce768f6fa87584f417148c536e\\transformed\\core-1.18.0\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,251,456,657,858,1065,1270,1482",
+                        "endColumns": "195,204,200,200,206,204,211,203",
+                        "endOffsets": "246,451,652,853,1060,1265,1477,1681"
+                    },
+                    "to": {
+                        "startLines": "31,32,33,34,35,36,37,43",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "5965,6161,6366,6567,6768,6975,7180,8390",
+                        "endColumns": "195,204,200,200,206,204,211,203",
+                        "endOffsets": "6156,6361,6562,6763,6970,7175,7387,8589"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\78be2d33d7b8c9d92204fe5d8729c770\\transformed\\browser-1.4.0\\res\\values-en-rXC\\values-en-rXC.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",
@@ -52,6 +89,7 @@
                         "startOffsets": "7392,7592,7791,8002",
                         "endColumns": "199,198,210,201",
                         "endOffsets": "7587,7786,7997,8199"
+<<<<<<< HEAD
                     }
                 },
                 {
@@ -69,6 +107,8 @@
                         "startOffsets": "5534,5749",
                         "endColumns": "214,215",
                         "endOffsets": "5744,5960"
+=======
+>>>>>>> origin/Ngoc-Anh
                     }
                 }
             ]

@@ -50,10 +50,25 @@
         <activity
             android:name=".AddTaskActivity"
             android:exported="false" />
+<<<<<<< HEAD
         <activity
             android:name=".CaiDatActivity"
             android:exported="false" />
     </application>
 
 
+=======
+
+                  <!-- Các activity khác của dự án -->
+
+        <activity
+            android:name=".ThongBaoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CaiDatActivity"
+            android:exported="false" />
+
+    </application>
+>>>>>>> origin/Ngoc-Anh
 </manifest>

@@ -8,21 +8,31 @@ public class TaskItem {
     public static final String PRIORITY_MEDIUM = "MEDIUM";
     public static final String PRIORITY_LOW = "LOW";
 
+    public static final String CATEGORY_STUDY = "STUDY";
+    public static final String CATEGORY_OTHER = "OTHER";
+
     private long id;
     private String userId;
     private String title;
     private String dueDate; // yyyy-MM-dd
     private String dueTime; // HH:mm
     private String priority;
+    private String category;
     private boolean done;
 
     public TaskItem(long id, String userId, String title, String dueDate, String dueTime, String priority, boolean done) {
+        this(id, userId, title, dueDate, dueTime, priority, CATEGORY_STUDY, done);
+    }
+
+    public TaskItem(long id, String userId, String title, String dueDate, String dueTime,
+                    String priority, String category, boolean done) {
         this.id = id;
         this.userId = userId;
         this.title = title;
         this.dueDate = dueDate;
         this.dueTime = dueTime;
         this.priority = priority;
+        this.category = category == null || category.trim().isEmpty() ? CATEGORY_STUDY : category;
         this.done = done;
     }
 
@@ -48,6 +58,10 @@ public class TaskItem {
 
     public String getPriority() {
         return priority;
+    }
+
+    public String getCategory() {
+        return category;
     }
 
     public boolean isDone() {

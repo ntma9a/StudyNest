@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 com.example.studynest.app-pngs-0 D:\New folder\app\build\generated\res\pngs\debug
 com.example.studynest.app-res-1 D:\New folder\app\build\generated\res\processDebugGoogleServices
 com.example.studynest.app-updated_navigation_xml-2 D:\New folder\app\build\generated\updated_navigation_xml\debug
@@ -7,3 +8,14 @@ com.example.studynest.app-debug-5 D:\New folder\app\build\intermediates\merged_r
 com.example.studynest.app-debug-6 D:\New folder\app\src\debug\res
 com.example.studynest.app-main-7 D:\New folder\app\src\main\res
 gradleHome-0 C:\Users\admin\.gradle
+=======
+com.example.studynest.app-pngs-0 D:\Du_an_PTPM\StudyNest\app\build\generated\res\pngs\debug
+com.example.studynest.app-res-1 D:\Du_an_PTPM\StudyNest\app\build\generated\res\processDebugGoogleServices
+com.example.studynest.app-updated_navigation_xml-2 D:\Du_an_PTPM\StudyNest\app\build\generated\updated_navigation_xml\debug
+com.example.studynest.app-packageDebugResources-3 D:\Du_an_PTPM\StudyNest\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.studynest.app-packageDebugResources-4 D:\Du_an_PTPM\StudyNest\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.studynest.app-debug-5 D:\Du_an_PTPM\StudyNest\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.studynest.app-debug-6 D:\Du_an_PTPM\StudyNest\app\src\debug\res
+com.example.studynest.app-main-7 D:\Du_an_PTPM\StudyNest\app\src\main\res
+gradleHome-0 C:\Users\DELL\.gradle
+>>>>>>> origin/Ngoc-Anh

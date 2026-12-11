@@ -4,7 +4,30 @@
             "outputFile": "com.example.studynest.app-mergeDebugResources-53:/values-v28/values-v28.xml",
             "map": [
                 {
+<<<<<<< HEAD
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-v28\\values-v28.xml",
+=======
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\023c1742baf3ebdc54ef9c5f084949a9\\transformed\\material-1.14.0\\res\\values-v28\\values-v28.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,159,258,356,452,547,644,732,820,908,996,1083,1170,1257,1344",
+                        "endLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,19",
+                        "endColumns": "103,98,97,95,94,96,87,87,87,87,86,86,86,86,10",
+                        "endOffsets": "154,253,351,447,542,639,727,815,903,991,1078,1165,1252,1339,1626"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,26",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,159,258,356,452,547,644,732,820,908,996,1083,1170,1257,1878",
+                        "endLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,29",
+                        "endColumns": "103,98,97,95,94,96,87,87,87,87,86,86,86,86,10",
+                        "endOffsets": "154,253,351,447,542,639,727,815,903,991,1078,1165,1252,1339,2160"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-v28\\values-v28.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
                         "startLines": "2,3,4,8",
                         "startColumns": "4,4,4,4",

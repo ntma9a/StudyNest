@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #Wed Dec 09 19:58:16 GMT+07:00 2026
 base.0=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
@@ -10,6 +11,20 @@ base.6=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDe
 base.7=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\7\\classes.dex
 base.8=D\:\\New folder\\app\\build\\intermediates\\global_synthetics_dex\\debug\\generateDebugGlobalSynthetics\\classes.dex
 base.9=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+=======
+#Thu Dec 10 15:07:42 GMT+07:00 2026
+base.0=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.10=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
+base.2=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\12\\classes.dex
+base.3=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\14\\classes.dex
+base.4=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\15\\classes.dex
+base.5=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\1\\classes.dex
+base.6=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\4\\classes.dex
+base.7=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\7\\classes.dex
+base.8=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\global_synthetics_dex\\debug\\generateDebugGlobalSynthetics\\classes.dex
+base.9=D\:\\Du_an_PTPM\\StudyNest\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+>>>>>>> origin/Ngoc-Anh
 path.0=classes.dex
 path.1=0/classes.dex
 path.10=classes3.dex

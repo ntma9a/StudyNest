@@ -1,7 +1,7 @@
 # proto-message: google.testing.platform.proto.api.core.TestSuiteResult
-# 2026-12-08T17:37:20.668433500Z:
+# 2026-12-10T08:09:35.375676Z:
 test_suite_meta_data {
-  scheduled_test_case_count: 3
+  scheduled_test_case_count: 4
   device {
     id: "emulator-5554"
     friendly_name: "primary"
@@ -10,16 +10,16 @@ test_suite_meta_data {
 test_status: PASSED
 test_result {
   test_case {
-    test_class: "ExampleInstrumentedTest"
+    test_class: "FocusTimerActivityTest"
     test_package: "com.example.studynest"
-    test_method: "useAppContext"
+    test_method: "focusTimer_hasNoLongBreak_andSupportsSettingsAndModes"
     start_time {
-      seconds: 1796751439
-      nanos: 219000000
+      seconds: 1796890160
+      nanos: 123000000
     }
     end_time {
-      seconds: 1796751439
-      nanos: 256000000
+      seconds: 1796890172
+      nanos: 228000000
     }
     device {
       id: "emulator-5554"
@@ -33,7 +33,7 @@ test_result {
       namespace: "android"
     }
     source_path {
-      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.ExampleInstrumentedTest-useAppContext.txt"
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.FocusTimerActivityTest-focusTimer_hasNoLongBreak_andSupportsSettingsAndModes.txt"
     }
   }
   output_artifact {
@@ -70,12 +70,12 @@ test_result {
     test_package: "com.example.studynest"
     test_method: "insertQueryUpdateDeleteSchedule_worksCorrectly"
     start_time {
-      seconds: 1796751439
-      nanos: 273000000
+      seconds: 1796890172
+      nanos: 291000000
     }
     end_time {
-      seconds: 1796751439
-      nanos: 277000000
+      seconds: 1796890172
+      nanos: 376000000
     }
     device {
       id: "emulator-5554"
@@ -126,12 +126,12 @@ test_result {
     test_package: "com.example.studynest"
     test_method: "deleteSubjectAllWeeks_andReopenApp_doesNotReappear"
     start_time {
-      seconds: 1796751439
-      nanos: 279000000
+      seconds: 1796890172
+      nanos: 384000000
     }
     end_time {
-      seconds: 1796751439
-      nanos: 281000000
+      seconds: 1796890172
+      nanos: 390000000
     }
     device {
       id: "emulator-5554"
@@ -146,6 +146,62 @@ test_result {
     }
     source_path {
       path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.ScheduleDatabaseTest-deleteSubjectAllWeeks_andReopenApp_doesNotReappear.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TaskListDatabaseTest"
+    test_package: "com.example.studynest"
+    test_method: "insertAndCompleteTask_hidesCompletedFromPendingList"
+    start_time {
+      seconds: 1796890172
+      nanos: 392000000
+    }
+    end_time {
+      seconds: 1796890172
+      nanos: 479000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "D:\\Du_an_PTPM\\StudyNest\\app\\build\\outputs\\androidTest-results\\connected\\debug\\May_ao(AVD) - 9\\logcat-com.example.studynest.TaskListDatabaseTest-insertAndCompleteTask_hidesCompletedFromPendingList.txt"
     }
   }
   output_artifact {

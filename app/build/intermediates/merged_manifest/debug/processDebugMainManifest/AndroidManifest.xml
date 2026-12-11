@@ -34,7 +34,6 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.StudyNest" >
         <activity
             android:name="com.example.studynest.LoginActivity"
@@ -61,6 +60,7 @@
             android:name="com.example.studynest.NotificationActivity"
             android:exported="false" />
         <activity
+<<<<<<< HEAD
             android:name="com.example.studynest.ThongBaoActivity"
             android:exported="false" />
         <activity
@@ -70,6 +70,11 @@
             android:name="com.example.studynest.CaiDatActivity"
             android:exported="false" />
         <activity
+=======
+            android:name="com.example.studynest.AddTaskActivity"
+            android:exported="false" />
+        <activity
+>>>>>>> origin/Ngoc-Anh
             android:name="com.google.firebase.auth.internal.GenericIdpActivity"
             android:excludeFromRecents="true"
             android:exported="true"

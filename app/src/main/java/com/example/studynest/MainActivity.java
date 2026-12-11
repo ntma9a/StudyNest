@@ -12,9 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.studynest.ui.DanhSachViecCanLam;
 import com.example.studynest.ui.HomeFragment;
 import com.example.studynest.ui.SettingsFragment;
-import com.example.studynest.ui.TaskListFragment;
 import com.example.studynest.ui.ThoiKhoaBieu;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -22,6 +22,8 @@ import com.google.firebase.auth.FirebaseAuth;
  * Activity chính chứa vùng hiển thị Fragment và thanh điều hướng dưới cùng (Bottom Navigation).
  */
 public class MainActivity extends AppCompatActivity {
+
+    public static final String EXTRA_OPEN_TAB = "open_tab";
 
     public static final int TAB_HOME = 0;
     public static final int TAB_SCHEDULE = 1;
@@ -64,7 +66,8 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, backToHomeCallback);
 
         if (savedInstanceState == null) {
-            openTab(TAB_HOME);
+            int requestedTab = getIntent() != null ? getIntent().getIntExtra(EXTRA_OPEN_TAB, TAB_HOME) : TAB_HOME;
+            openTab(requestedTab);
         } else {
             currentTab = savedInstanceState.getInt(STATE_SELECTED_TAB, TAB_HOME);
             updateNavSelection(currentTab);
@@ -117,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
         if (tabId == TAB_SCHEDULE) {
             target = new ThoiKhoaBieu();
         } else if (tabId == TAB_TASKS) {
-            target = new TaskListFragment();
+            target = new DanhSachViecCanLam();
         } else if (tabId == TAB_SETTINGS) {
             target = new SettingsFragment();
         } else {
@@ -127,6 +130,9 @@ public class MainActivity extends AppCompatActivity {
 
         currentTab = tabId;
         updateNavSelection(currentTab);
+        if (isFinishing() || isDestroyed() || getSupportFragmentManager().isStateSaved()) {
+            return;
+        }
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.fragment_container, target)
@@ -141,9 +147,9 @@ public class MainActivity extends AppCompatActivity {
         if (backToHomeCallback != null) {
             backToHomeCallback.setEnabled(!isHome);
         }
-        navHome.setSelected(isHome);
-        navSchedule.setSelected(selectedTab == TAB_SCHEDULE);
-        navStats.setSelected(selectedTab == TAB_TASKS);
-        navSettings.setSelected(selectedTab == TAB_SETTINGS);
+        if (navHome != null) navHome.setSelected(isHome);
+        if (navSchedule != null) navSchedule.setSelected(selectedTab == TAB_SCHEDULE);
+        if (navStats != null) navStats.setSelected(selectedTab == TAB_TASKS);
+        if (navSettings != null) navSettings.setSelected(selectedTab == TAB_SETTINGS);
     }
 }

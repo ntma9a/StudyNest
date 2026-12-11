@@ -4,7 +4,11 @@
             "outputFile": "com.example.studynest.app-mergeDebugResources-53:/values-v18/values-v18.xml",
             "map": [
                 {
+<<<<<<< HEAD
                     "source": "C:\\Users\\admin\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-v18\\values-v18.xml",
+=======
+                    "source": "C:\\Users\\DELL\\.gradle\\caches\\9.5.0\\transforms\\d4dae8a2f73813fd7b955bfe26185470\\transformed\\appcompat-1.8.0\\res\\values-v18\\values-v18.xml",
+>>>>>>> origin/Ngoc-Anh
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

@@ -94,6 +94,22 @@
                 app:cornerRadius="24dp" />
         </LinearLayout>
 
+        <!-- Thanh tìm kiếm ẩn/hiện khi bấm kính lúp -->
+        <EditText
+            android:id="@+id/et_search_task"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_input_pastel"
+            android:hint="Tìm kiếm công việc..."
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
         <!-- Danh sách công việc -->
         <ScrollView
             android:layout_width="match_parent"
@@ -309,7 +325,8 @@
         android:backgroundTint="@color/pink_pastel_dark"
         android:text="+ Thêm công việc"
         android:textAllCaps="false"
-        android:textColor="@color/text_primary"
-        android:textSize="20sp"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
         app:cornerRadius="26dp" />
 </RelativeLayout>

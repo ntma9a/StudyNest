@@ -58,9 +58,9 @@ public class SettingsFragment extends Fragment {
     private final ActivityResultLauncher<String> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null && isAdded()) {
-                    try (InputStream in = requireContext().getContentResolver().openInputStream(uri)) {
-                        Bitmap bitmap = BitmapFactory.decodeStream(in);
-                        if (bitmap != null) {
+                    try {
+                        Bitmap bitmap = decodeSampledBitmap(uri, 512, 512);
+                        if (bitmap != null && ivAvatar != null) {
                             selectedAvatarBitmap = bitmap;
                             ivAvatar.setImageTintList(null);
                             ivAvatar.setPadding(0, 0, 0, 0);
@@ -73,6 +73,34 @@ public class SettingsFragment extends Fragment {
                     }
                 }
             });
+
+    @Nullable
+    private Bitmap decodeSampledBitmap(android.net.Uri uri, int reqWidth, int reqHeight) throws Exception {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        try (InputStream inBounds = requireContext().getContentResolver().openInputStream(uri)) {
+            if (inBounds == null) {
+                return null;
+            }
+            BitmapFactory.decodeStream(inBounds, null, bounds);
+        }
+        int inSampleSize = 1;
+        if (bounds.outHeight > reqHeight || bounds.outWidth > reqWidth) {
+            int halfH = bounds.outHeight / 2;
+            int halfW = bounds.outWidth / 2;
+            while ((halfH / inSampleSize) >= reqHeight && (halfW / inSampleSize) >= reqWidth) {
+                inSampleSize *= 2;
+            }
+        }
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = inSampleSize;
+        try (InputStream inDecode = requireContext().getContentResolver().openInputStream(uri)) {
+            if (inDecode == null) {
+                return null;
+            }
+            return BitmapFactory.decodeStream(inDecode, null, opts);
+        }
+    }
 
     @Nullable
     @Override
