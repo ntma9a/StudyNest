@@ -183,6 +183,7 @@ public class CaiDatActivity extends AppCompatActivity {
                     isNotificationEnabled = !isNotificationEnabled;
                     getSharedPreferences("app_settings", Context.MODE_PRIVATE)
                             .edit().putBoolean("is_notification_enabled", isNotificationEnabled).apply();
+                    ThongBaoActivity.dongBoLichNhacTuDatabase(this);
                     Toast.makeText(this,
                             isNotificationEnabled ? "Đã bật thông báo" : "Đã tắt thông báo",
                             Toast.LENGTH_SHORT).show();
@@ -195,8 +196,8 @@ public class CaiDatActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle("Giới thiệu ứng dụng")
                 .setMessage("Ứng dụng: " + getString(R.string.app_name) + "\n" +
-                        "Phiên bản: 1.0\n\n" +
-                        "StudyNest là ứng dụng hỗ trợ lập kế hoạch học tập, quản lý thời khóa biểu và theo dõi tiến độ công việc hàng ngày.")
+                        "\n" +
+                        "StudyNest")
                 .setPositiveButton("Đóng", null)
                 .show();
     }
