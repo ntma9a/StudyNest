@@ -159,13 +159,10 @@
                 android:textColor="@color/text_primary"
                 android:textSize="14sp" />
 
-            <ImageView
-                android:id="@+id/iv_arrow_notification"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="Mở thông báo"
-                android:src="@drawable/tieptheo"
-                app:tint="@color/text_secondary" />
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/sw_notification"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp" />
         </LinearLayout>
 
         <View

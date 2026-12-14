@@ -69,16 +69,11 @@ int id btn_start_pause 0x0
 int id btn_toggle_settings 0x0
 int id calendar_view_dialog 0x0
 int id card_account_info 0x0
-<<<<<<< HEAD
 int id card_settings_list 0x0
-int id card_subject_root 0x0
-int id card_today_schedule 0x0
-=======
 int id card_subject_root 0x0
 int id card_today_schedule 0x0
 int id cb_auto_transition 0x0
 int id cb_hide_count 0x0
->>>>>>> origin/Ngoc-Anh
 int id cb_task_done 0x0
 int id container_schedule_days 0x0
 int id divider1 0x0
@@ -92,11 +87,6 @@ int id edt_dialog_confirm_password 0x0
 int id edt_dialog_name 0x0
 int id edt_dialog_password 0x0
 int id edt_subject_time 0x0
-<<<<<<< HEAD
-int id et_end_time 0x0
-int id et_start_time 0x0
-int id et_subject_name 0x0
-=======
 int id et_due_day 0x0
 int id et_due_hour 0x0
 int id et_due_minute 0x0
@@ -108,32 +98,24 @@ int id et_short_break_minutes 0x0
 int id et_start_time 0x0
 int id et_subject_name 0x0
 int id et_task_title 0x0
->>>>>>> origin/Ngoc-Anh
 int id fab_add_schedule 0x0
 int id fragment_container 0x0
 int id imgLogo 0x0
 int id indicator_pomodoro 0x0
 int id indicator_short_break 0x0
 int id item_settings_about 0x0
-int id item_settings_language 0x0
 int id item_settings_notification 0x0
 int id iv_arrow_about 0x0
 int id iv_arrow_account 0x0
-int id iv_arrow_notification 0x0
 int id iv_avatar 0x0
 int id iv_dark_mode_icon 0x0
 int id iv_noti_icon 0x0
 int id layoutConfirmPassword 0x0
 int id layoutEmail 0x0
 int id layoutPassword 0x0
-<<<<<<< HEAD
-int id layout_pomodoro_mode 0x0
 int id layout_root_settings 0x0
 int id layout_single_subject 0x0
-=======
-int id layout_single_subject 0x0
 int id layout_timer_settings 0x0
->>>>>>> origin/Ngoc-Anh
 int id layout_week_nav 0x0
 int id ll_color_palette 0x0
 int id ll_day_subjects 0x0
@@ -147,15 +129,12 @@ int id nav_settings 0x0
 int id nav_stats 0x0
 int id preview_day_mon 0x0
 int id progress_weekly 0x0
-<<<<<<< HEAD
-=======
 int id rb_category_other 0x0
 int id rb_category_study 0x0
 int id rb_priority_important 0x0
 int id rb_priority_normal 0x0
 int id rg_category 0x0
 int id rg_priority 0x0
->>>>>>> origin/Ngoc-Anh
 int id row_end_date 0x0
 int id row_start_date 0x0
 int id rv_today_tasks 0x0
@@ -165,6 +144,7 @@ int id spinner_select_day 0x0
 int id spinner_select_subject 0x0
 int id spinner_timer_sound 0x0
 int id sw_dark_mode 0x0
+int id sw_notification 0x0
 int id tab_pomodoro 0x0
 int id tab_short_break 0x0
 int id tvAuthSubtitle 0x0
@@ -178,35 +158,20 @@ int id tv_dark_mode_title 0x0
 int id tv_day_date 0x0
 int id tv_day_name 0x0
 int id tv_dialog_calendar_title 0x0
-<<<<<<< HEAD
 int id tv_dialog_login_hint 0x0
 int id tv_empty_tasks 0x0
 int id tv_end_date 0x0
-int id tv_focus_status 0x0
-=======
-int id tv_empty_tasks 0x0
-int id tv_end_date 0x0
->>>>>>> origin/Ngoc-Anh
 int id tv_focus_title 0x0
-int id tv_language_value 0x0
 int id tv_mode_badge 0x0
 int id tv_noti_body 0x0
 int id tv_noti_time 0x0
 int id tv_noti_title 0x0
-<<<<<<< HEAD
 int id tv_notification_title 0x0
-int id tv_pomodoro_desc 0x0
-int id tv_pomodoro_title 0x0
-int id tv_schedule_header 0x0
-int id tv_see_all_tasks 0x0
-int id tv_semester_range_banner 0x0
-int id tv_settings_title 0x0
-=======
 int id tv_pomodoro_count 0x0
 int id tv_schedule_header 0x0
 int id tv_see_all_tasks 0x0
 int id tv_semester_range_banner 0x0
->>>>>>> origin/Ngoc-Anh
+int id tv_settings_title 0x0
 int id tv_start_date 0x0
 int id tv_subject_name 0x0
 int id tv_subject_time 0x0
@@ -233,13 +198,9 @@ int layout dangnhap 0x0
 int layout dialog_add_subject 0x0
 int layout dialog_calendar 0x0
 int layout dialog_chon_thoigian 0x0
-<<<<<<< HEAD
 int layout dialog_edit_profile 0x0
 int layout dialog_nhap_monhoc 0x0
-=======
-int layout dialog_nhap_monhoc 0x0
 int layout dialog_them_congviec 0x0
->>>>>>> origin/Ngoc-Anh
 int layout home 0x0
 int layout item_monhoc 0x0
 int layout item_monhoc_single 0x0

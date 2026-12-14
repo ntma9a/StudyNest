@@ -35,6 +35,7 @@ public class CaiDatActivity extends AppCompatActivity {
     private TextView tvUserName;
     private TextView tvUserEmail;
     private SwitchCompat swDarkMode;
+    private SwitchCompat swNotification;
     private LinearLayout itemSettingsNotification;
     private LinearLayout itemSettingsAbout;
     private LinearLayout btnLogout;
@@ -79,6 +80,7 @@ public class CaiDatActivity extends AppCompatActivity {
         tvUserName = findViewById(R.id.tv_user_name);
         tvUserEmail = findViewById(R.id.tv_user_email);
         swDarkMode = findViewById(R.id.sw_dark_mode);
+        swNotification = findViewById(R.id.sw_notification);
         itemSettingsNotification = findViewById(R.id.item_settings_notification);
         itemSettingsAbout = findViewById(R.id.item_settings_about);
         btnLogout = findViewById(R.id.btn_logout);
@@ -122,6 +124,9 @@ public class CaiDatActivity extends AppCompatActivity {
         isNotificationEnabled = prefs.getBoolean("is_notification_enabled", true);
 
         swDarkMode.setChecked(isDarkMode);
+        if (swNotification != null) {
+            swNotification.setChecked(isNotificationEnabled);
+        }
         applyThemeColors(isDarkMode);
     }
 
@@ -139,12 +144,25 @@ public class CaiDatActivity extends AppCompatActivity {
             applyThemeColors(isDarkMode);
         });
 
-        itemSettingsNotification.setOnClickListener(v -> openNotificationList());
-        View btnArrowNotification = findViewById(R.id.iv_arrow_notification);
-        if (btnArrowNotification != null) {
-            btnArrowNotification.setClickable(true);
-            btnArrowNotification.setFocusable(true);
-            btnArrowNotification.setOnClickListener(v -> showToggleNotificationDialog());
+        if (swNotification != null) {
+            swNotification.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                if (isChecked == isNotificationEnabled) return;
+                isNotificationEnabled = isChecked;
+                getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+                        .edit().putBoolean("is_notification_enabled", isNotificationEnabled).apply();
+                ThongBaoActivity.dongBoLichNhacTuDatabase(CaiDatActivity.this);
+                Toast.makeText(CaiDatActivity.this,
+                        isNotificationEnabled ? "Đã bật thông báo" : "Đã tắt thông báo",
+                        Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        if (itemSettingsNotification != null) {
+            itemSettingsNotification.setOnClickListener(v -> {
+                if (swNotification != null) {
+                    swNotification.toggle();
+                }
+            });
         }
 
         View.OnClickListener aboutListener = v -> showAboutDialog();
@@ -155,41 +173,6 @@ public class CaiDatActivity extends AppCompatActivity {
         }
 
         btnLogout.setOnClickListener(v -> showLogoutConfirmationDialog());
-    }
-
-    private void openNotificationList() {
-        try {
-            Intent intent = new Intent(CaiDatActivity.this, ThongBaoActivity.class);
-            startActivity(intent);
-        } catch (Exception e) {
-            try {
-                Intent intent = new Intent(CaiDatActivity.this, NotificationActivity.class);
-                startActivity(intent);
-            } catch (Exception ex) {
-                Toast.makeText(CaiDatActivity.this, "Không thể mở danh sách thông báo!", Toast.LENGTH_SHORT).show();
-            }
-        }
-    }
-
-    private void showToggleNotificationDialog() {
-        String statusText = isNotificationEnabled ? "Đang BẬT" : "Đang TẮT";
-        String actionText = isNotificationEnabled ? "tắt" : "bật";
-        String confirmText = isNotificationEnabled ? "Tắt thông báo" : "Bật thông báo";
-
-        new AlertDialog.Builder(this)
-                .setTitle("Cài đặt Thông báo")
-                .setMessage("Trạng thái hiện tại: " + statusText + "\n\nBạn có muốn " + actionText + " thông báo không?")
-                .setPositiveButton(confirmText, (dialog, which) -> {
-                    isNotificationEnabled = !isNotificationEnabled;
-                    getSharedPreferences("app_settings", Context.MODE_PRIVATE)
-                            .edit().putBoolean("is_notification_enabled", isNotificationEnabled).apply();
-                    ThongBaoActivity.dongBoLichNhacTuDatabase(this);
-                    Toast.makeText(this,
-                            isNotificationEnabled ? "Đã bật thông báo" : "Đã tắt thông báo",
-                            Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
     }
 
     private void showAboutDialog() {
@@ -292,7 +275,6 @@ public class CaiDatActivity extends AppCompatActivity {
         ImageView ivDarkModeIcon = findViewById(R.id.iv_dark_mode_icon);
         ImageButton btnBack = findViewById(R.id.btn_back_settings);
         ImageView ivArrowAccount = findViewById(R.id.iv_arrow_account);
-        ImageView ivArrowNotification = findViewById(R.id.iv_arrow_notification);
         ImageView ivArrowAbout = findViewById(R.id.iv_arrow_about);
         View divider1 = findViewById(R.id.divider1);
         View divider2 = findViewById(R.id.divider2);
@@ -326,9 +308,6 @@ public class CaiDatActivity extends AppCompatActivity {
         }
         if (ivArrowAccount != null) {
             ivArrowAccount.setImageTintList(ColorStateList.valueOf(textSecondaryColor));
-        }
-        if (ivArrowNotification != null) {
-            ivArrowNotification.setImageTintList(ColorStateList.valueOf(textSecondaryColor));
         }
         if (ivArrowAbout != null) {
             ivArrowAbout.setImageTintList(ColorStateList.valueOf(textSecondaryColor));

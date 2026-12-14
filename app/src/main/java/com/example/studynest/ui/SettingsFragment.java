@@ -28,7 +28,6 @@ import androidx.fragment.app.Fragment;
 
 import com.example.studynest.LoginActivity;
 import com.example.studynest.MainActivity;
-import com.example.studynest.NotificationActivity;
 import com.example.studynest.R;
 import com.example.studynest.ThongBaoActivity;
 import com.google.firebase.auth.FirebaseAuth;
@@ -47,6 +46,7 @@ public class SettingsFragment extends Fragment {
     private TextView tvUserName;
     private TextView tvUserEmail;
     private SwitchCompat swDarkMode;
+    private SwitchCompat swNotification;
     private LinearLayout itemSettingsNotification;
     private LinearLayout itemSettingsAbout;
     private LinearLayout btnLogout;
@@ -125,6 +125,7 @@ public class SettingsFragment extends Fragment {
         tvUserName = view.findViewById(R.id.tv_user_name);
         tvUserEmail = view.findViewById(R.id.tv_user_email);
         swDarkMode = view.findViewById(R.id.sw_dark_mode);
+        swNotification = view.findViewById(R.id.sw_notification);
         itemSettingsNotification = view.findViewById(R.id.item_settings_notification);
         itemSettingsAbout = view.findViewById(R.id.item_settings_about);
         btnLogout = view.findViewById(R.id.btn_logout);
@@ -168,6 +169,9 @@ public class SettingsFragment extends Fragment {
         isNotificationEnabled = prefs.getBoolean("is_notification_enabled", true);
 
         swDarkMode.setChecked(isDarkMode);
+        if (swNotification != null) {
+            swNotification.setChecked(isNotificationEnabled);
+        }
         applyThemeColors(view, isDarkMode);
     }
 
@@ -192,12 +196,27 @@ public class SettingsFragment extends Fragment {
             applyThemeColors(rootView, isDarkMode);
         });
 
-        itemSettingsNotification.setOnClickListener(v -> openNotificationList());
-        View btnArrowNotification = rootView.findViewById(R.id.iv_arrow_notification);
-        if (btnArrowNotification != null) {
-            btnArrowNotification.setClickable(true);
-            btnArrowNotification.setFocusable(true);
-            btnArrowNotification.setOnClickListener(v -> showToggleNotificationDialog());
+        if (swNotification != null) {
+            swNotification.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                if (isChecked == isNotificationEnabled) return;
+                isNotificationEnabled = isChecked;
+                if (isAdded()) {
+                    requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+                            .edit().putBoolean("is_notification_enabled", isNotificationEnabled).apply();
+                    ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+                    Toast.makeText(requireContext(),
+                            isNotificationEnabled ? "Đã bật thông báo" : "Đã tắt thông báo",
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        if (itemSettingsNotification != null) {
+            itemSettingsNotification.setOnClickListener(v -> {
+                if (swNotification != null) {
+                    swNotification.toggle();
+                }
+            });
         }
 
         View.OnClickListener aboutListener = v -> showAboutDialog();
@@ -208,44 +227,6 @@ public class SettingsFragment extends Fragment {
         }
 
         btnLogout.setOnClickListener(v -> showLogoutConfirmationDialog());
-    }
-
-    private void openNotificationList() {
-        if (!isAdded()) return;
-        try {
-            Intent intent = new Intent(requireContext(), ThongBaoActivity.class);
-            startActivity(intent);
-        } catch (Exception e) {
-            try {
-                Intent intent = new Intent(requireContext(), NotificationActivity.class);
-                startActivity(intent);
-            } catch (Exception ex) {
-                Toast.makeText(requireContext(), "Không thể mở danh sách thông báo!", Toast.LENGTH_SHORT).show();
-            }
-        }
-    }
-
-    private void showToggleNotificationDialog() {
-        if (!isAdded()) return;
-        String statusText = isNotificationEnabled ? "Đang BẬT" : "Đang TẮT";
-        String actionText = isNotificationEnabled ? "tắt" : "bật";
-        String confirmText = isNotificationEnabled ? "Tắt thông báo" : "Bật thông báo";
-
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Cài đặt Thông báo")
-                .setMessage("Trạng thái hiện tại: " + statusText + "\n\nBạn có muốn " + actionText + " thông báo không?")
-                .setPositiveButton(confirmText, (dialog, which) -> {
-                    isNotificationEnabled = !isNotificationEnabled;
-                    if (isAdded()) {
-                        requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
-                                .edit().putBoolean("is_notification_enabled", isNotificationEnabled).apply();
-                        Toast.makeText(requireContext(),
-                                isNotificationEnabled ? "Đã bật thông báo" : "Đã tắt thông báo",
-                                Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
     }
 
     private void showAboutDialog() {
@@ -360,7 +341,6 @@ public class SettingsFragment extends Fragment {
         ImageView ivDarkModeIcon = rootView.findViewById(R.id.iv_dark_mode_icon);
         ImageButton btnBack = rootView.findViewById(R.id.btn_back_settings);
         ImageView ivArrowAccount = rootView.findViewById(R.id.iv_arrow_account);
-        ImageView ivArrowNotification = rootView.findViewById(R.id.iv_arrow_notification);
         ImageView ivArrowAbout = rootView.findViewById(R.id.iv_arrow_about);
         View divider1 = rootView.findViewById(R.id.divider1);
         View divider2 = rootView.findViewById(R.id.divider2);
@@ -394,9 +374,6 @@ public class SettingsFragment extends Fragment {
         }
         if (ivArrowAccount != null) {
             ivArrowAccount.setImageTintList(ColorStateList.valueOf(textSecondaryColor));
-        }
-        if (ivArrowNotification != null) {
-            ivArrowNotification.setImageTintList(ColorStateList.valueOf(textSecondaryColor));
         }
         if (ivArrowAbout != null) {
             ivArrowAbout.setImageTintList(ColorStateList.valueOf(textSecondaryColor));

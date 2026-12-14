@@ -18,7 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.studynest.FocusTimerActivity;
 import com.example.studynest.MainActivity;
-import com.example.studynest.NotificationActivity;
+import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.R;
 import com.example.studynest.adapter.TodayTaskAdapter;
 import com.example.studynest.data.StudyNestDbHelper;
@@ -83,7 +83,7 @@ public class HomeFragment extends Fragment {
                 startActivity(new Intent(requireContext(), FocusTimerActivity.class)));
 
         btnNotification.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), NotificationActivity.class)));
+                startActivity(new Intent(requireContext(), ThongBaoActivity.class)));
 
         tvSeeAllTasks.setOnClickListener(v -> navigateToTab(MainActivity.TAB_TASKS));
         cardTodaySchedule.setOnClickListener(v -> navigateToTab(MainActivity.TAB_SCHEDULE));
