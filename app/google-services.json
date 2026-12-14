@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "866781474553",
+    "project_id": "studynest-45de3",
+    "storage_bucket": "studynest-45de3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:866781474553:android:9810829f19d63089b73c28",
+        "android_client_info": {
+          "package_name": "com.example.studynest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8DfLbUmuvNzlLnR88HY58RSC5fdOWhMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
