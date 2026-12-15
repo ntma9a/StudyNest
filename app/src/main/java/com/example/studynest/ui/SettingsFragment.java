@@ -188,12 +188,17 @@ public class SettingsFragment extends Fragment {
         cardAccountInfo.setOnClickListener(editProfileListener);
 
         swDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked == isDarkMode) return;
             isDarkMode = isChecked;
             if (isAdded()) {
                 requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
                         .edit().putBoolean("is_dark_mode", isDarkMode).apply();
+                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                        isDarkMode ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                                : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+                );
+                applyThemeColors(rootView, isDarkMode);
             }
-            applyThemeColors(rootView, isDarkMode);
         });
 
         if (swNotification != null) {

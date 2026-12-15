@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="bg_app">#121212</color>
+    <color name="pink_pastel_dark">#F48FB1</color>
+    <color name="pink_pastel_light">#38222C</color>
+    <color name="pink_pastel_main">#4A2C38</color>
+    <color name="priority_high_bg">#4A2C38</color>
+    <color name="priority_high_text">#FF8A80</color>
+    <color name="priority_low_bg">#1A2A3A</color>
+    <color name="priority_low_text">#90CAF9</color>
+    <color name="priority_medium_bg">#3E3522</color>
+    <color name="priority_medium_text">#FFB74D</color>
+    <color name="text_primary">#F5F5F5</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="white">#1E1E1E</color>
+    <color name="yellow_pastel_bg">#121212</color>
+    <color name="yellow_pastel_light">#2E2A1F</color>
+    <color name="yellow_pastel_warm">#3E3522</color>
     <style name="Base.Theme.StudyNest" parent="Theme.Material3.DayNight.NoActionBar">
         
         

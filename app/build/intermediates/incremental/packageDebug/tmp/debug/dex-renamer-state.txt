@@ -1,4 +1,4 @@
-#Mon Dec 14 20:15:41 GMT+07:00 2026
+#Tue Dec 15 13:18:47 GMT+07:00 2026
 base.0=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=D\:\\New folder\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
