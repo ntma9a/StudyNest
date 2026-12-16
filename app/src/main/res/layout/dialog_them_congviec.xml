@@ -3,26 +3,17 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FDFAF3"
-    android:clipToPadding="false"
-    android:fitsSystemWindows="true">
+    android:background="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="16dp">
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
 
-        <View
-            android:layout_width="40dp"
-            android:layout_height="4dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_button_rounded"
-            android:backgroundTint="#E5DDE2" />
-
+        <!-- Nhập việc cần làm -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -42,13 +33,14 @@
             android:imeOptions="actionNext"
             android:inputType="text|textCapSentences"
             android:maxLines="2"
-            android:minHeight="50dp"
+            android:minHeight="48dp"
             android:paddingHorizontal="14dp"
             android:paddingVertical="10dp"
             android:textColor="@color/text_primary"
-            android:textColorHint="#9A94A6"
+            android:textColorHint="@color/text_secondary"
             android:textSize="15sp" />
 
+        <!-- Thời hạn hoàn thành gồm ngày, tháng và giờ, phút -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -61,7 +53,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="14dp"
             android:orientation="horizontal">
 
             <LinearLayout
@@ -82,7 +74,7 @@
                 <EditText
                     android:id="@+id/et_due_day"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="46dp"
                     android:background="@drawable/bg_input_pastel"
                     android:gravity="center"
                     android:hint="dd"
@@ -90,7 +82,7 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
-                    android:textColorHint="#9A94A6"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -113,7 +105,7 @@
                 <EditText
                     android:id="@+id/et_due_month"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="46dp"
                     android:background="@drawable/bg_input_pastel"
                     android:gravity="center"
                     android:hint="MM"
@@ -121,7 +113,7 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
-                    android:textColorHint="#9A94A6"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -144,7 +136,7 @@
                 <EditText
                     android:id="@+id/et_due_hour"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="46dp"
                     android:background="@drawable/bg_input_pastel"
                     android:gravity="center"
                     android:hint="HH"
@@ -152,7 +144,7 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
-                    android:textColorHint="#9A94A6"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -174,7 +166,7 @@
                 <EditText
                     android:id="@+id/et_due_minute"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="46dp"
                     android:background="@drawable/bg_input_pastel"
                     android:gravity="center"
                     android:hint="mm"
@@ -182,12 +174,13 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
-                    android:textColorHint="#9A94A6"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Mục 1: Mức độ quan trọng -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -201,40 +194,41 @@
             android:id="@+id/rg_priority"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="14dp"
             android:orientation="horizontal">
 
             <RadioButton
                 android:id="@+id/rb_priority_important"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_rounded"
-                android:backgroundTint="#FDECEF"
-                android:buttonTint="#E05A6D"
-                android:paddingHorizontal="10dp"
+                android:background="@color/priority_high_bg"
+                android:buttonTint="@color/priority_high_text"
+                android:paddingVertical="8dp"
+                android:paddingEnd="8dp"
                 android:text="Quan trọng"
-                android:textColor="#E05A6D"
-                android:textSize="13sp"
+                android:textColor="@color/priority_high_text"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <RadioButton
                 android:id="@+id/rb_priority_normal"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_rounded"
-                android:backgroundTint="#E8F6EE"
-                android:buttonTint="#34A86B"
+                android:background="@color/priority_medium_bg"
+                android:buttonTint="@color/priority_medium_text"
                 android:checked="true"
-                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp"
+                android:paddingEnd="8dp"
                 android:text="Bình thường"
-                android:textColor="#34A86B"
-                android:textSize="13sp"
+                android:textColor="@color/priority_medium_text"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </RadioGroup>
 
+        <!-- Mục 2: Phân loại công việc (Học tập / Khác) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

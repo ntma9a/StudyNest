@@ -3,15 +3,15 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FDFAF3"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_figma"
     android:orientation="vertical"
-    android:paddingTop="4dp">
+    android:padding="12dp">
 
     <!-- Khối ngày -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
         android:gravity="top"
         android:orientation="horizontal">
 
@@ -19,15 +19,14 @@
             android:layout_width="72dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="6dp"
-            android:paddingEnd="8dp">
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/tv_day_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Thứ 2"
-                android:textColor="#1F1B2B"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -37,8 +36,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="24/11"
-                android:textColor="#7D788C"
-                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -51,12 +50,13 @@
 
             <include layout="@layout/item_monhoc" />
         </LinearLayout>
+
     </LinearLayout>
 
-    <!-- Viền phân cách giữa các ngày -->
+    <!-- Viền phân cách nhẹ -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginBottom="12dp"
-        android:background="#EFE9EE" />
+        android:layout_marginTop="10dp"
+        android:background="@color/yellow_pastel_warm" />
 </LinearLayout>

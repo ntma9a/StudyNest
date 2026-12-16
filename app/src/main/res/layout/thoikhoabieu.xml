@@ -3,10 +3,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF7F2"
-    android:fitsSystemWindows="true"
+    android:background="@color/bg_app"
     android:padding="16dp">
 
     <LinearLayout
@@ -32,7 +32,7 @@
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/quaylai"
-                app:tint="#1E1A2B" />
+                app:tint="@color/text_primary" />
 
             <TextView
                 android:id="@+id/tv_title_schedule"
@@ -40,7 +40,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
                 android:text="Thời khóa biểu"
-                android:textColor="#1E1A2B"
+                android:textColor="@color/text_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -51,12 +51,11 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_circle_pink"
-                android:backgroundTint="#FCE6EC"
                 android:contentDescription="Chọn nhanh ngày"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/lich"
-                app:tint="#F07297" />
+                app:tint="@color/text_primary" />
         </RelativeLayout>
 
         <!-- Thông báo khoảng thời gian khi đang ở chế độ thiết lập tuần mẫu -->
@@ -65,12 +64,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_button_rounded"
-            android:backgroundTint="#FFF4DC"
+            android:background="@color/yellow_pastel_light"
             android:gravity="center"
             android:padding="10dp"
             android:text="Tuần mẫu áp dụng: 01/09/2026 - 30/11/2026"
-            android:textColor="#1E1A2B"
+            android:textColor="@color/text_primary"
             android:textSize="13sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -81,24 +79,21 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_button_rounded"
-            android:backgroundTint="#FFFFFF"
-            android:elevation="2dp"
+            android:background="@color/white"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="8dp">
 
             <ImageButton
                 android:id="@+id/btn_prev_week"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="@drawable/bg_circle_yellow"
-                android:backgroundTint="#FFF4DC"
                 android:contentDescription="Tuần trước"
-                android:padding="10dp"
+                android:padding="11dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/quaylai"
-                app:tint="#1E1A2B" />
+                app:tint="@color/text_primary" />
 
             <TextView
                 android:id="@+id/tv_week_range"
@@ -107,28 +102,28 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="Tuần 48 (24/11 - 30/11)"
-                android:textColor="#1E1A2B"
-                android:textSize="15sp"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <ImageButton
                 android:id="@+id/btn_next_week"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="@drawable/bg_circle_yellow"
-                android:backgroundTint="#FFF4DC"
                 android:contentDescription="Tuần sau"
-                android:padding="10dp"
+                android:padding="11dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/tieptheo"
-                app:tint="#1E1A2B" />
+                app:tint="@color/text_primary" />
         </LinearLayout>
 
         <!-- Danh sách lịch các ngày trong tuần -->
         <ScrollView
             android:id="@+id/scroll_view_schedule"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:scrollbars="none">
 
             <LinearLayout
@@ -136,7 +131,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingBottom="72dp">
+                android:paddingBottom="76dp">
 
                 <!-- Mẫu preview Thứ 2 -->
                 <include
@@ -156,10 +151,10 @@
         android:layout_alignParentBottom="true"
         android:layout_margin="16dp"
         android:contentDescription="Thiết lập thời khóa biểu mới"
-        app:backgroundTint="#F07297"
+        app:backgroundTint="@color/pink_pastel_dark"
         app:fabSize="normal"
         app:srcCompat="@drawable/ic_add"
-        app:tint="#FFFFFF" />
+        app:tint="@color/bg_app" />
 
     <!-- Nút Hoàn thiện ở dưới cùng trong chế độ thiết lập tuần mẫu -->
     <com.google.android.material.button.MaterialButton
@@ -168,12 +163,12 @@
         android:layout_height="52dp"
         android:layout_alignParentBottom="true"
         android:layout_marginTop="10dp"
-        android:backgroundTint="#F07297"
+        android:backgroundTint="@color/pink_pastel_dark"
         android:text="Hoàn thiện"
         android:textAllCaps="false"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/bg_app"
         android:textSize="16sp"
         android:textStyle="bold"
         android:visibility="gone"
-        app:cornerRadius="26dp" />
+        app:cornerRadius="16dp" />
 </RelativeLayout>

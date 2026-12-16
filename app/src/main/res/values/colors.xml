@@ -1,37 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tông màu chủ đạo StudyNest (cập nhật theo thiết kế Figma mới) -->
-    <color name="pink_pastel_dark">#EE648D</color>
-    <color name="pink_pastel_main">#EE6B9E</color>
-    <color name="pink_pastel_light">#FCE6EC</color>
-    <color name="yellow_pastel_light">#FFF4DC</color>
-    <color name="yellow_pastel_warm">#F7DDA8</color>
-    <color name="yellow_pastel_bg">#FDFAF3</color>
+    <!-- Nền & bề mặt sáng -->
+    <color name="bg_app">#F6F2FB</color>
+    <color name="figma_bg_lavender">#F6F2FB</color>
+    <color name="figma_surface_white">#FFFFFF</color>
+    <color name="figma_card_soft">#EFE9F7</color>
+    <color name="figma_accent_purple">#8B6FE8</color>
+    <color name="figma_accent_purple_light">#D8CCF8</color>
 
-    <!-- Màu nền và chữ -->
-    <color name="bg_app">#FDFAF3</color>
+    <!-- Chữ & icon -->
+    <color name="text_primary">#1E1B2E</color>
+    <color name="text_secondary">#6A647A</color>
     <color name="white">#FFFFFF</color>
-    <color name="text_primary">#1F1B2B</color>
-    <color name="text_secondary">#7D788C</color>
 
-    <!-- Màu nhãn ưu tiên -->
-    <color name="priority_high_bg">#FCE6EC</color>
-    <color name="priority_high_text">#E05A6D</color>
-    <color name="priority_medium_bg">#FFF4DC</color>
-    <color name="priority_medium_text">#D98A2B</color>
-    <color name="priority_low_bg">#EAF2FF</color>
-    <color name="priority_low_text">#3B78D8</color>
-
-    <!-- Màu bổ sung cho gradient, thẻ tối và icon trên Figma -->
-    <color name="ui_cream_bg">#FDFAF3</color>
-    <color name="ui_card_white">#FFFFFF</color>
-    <color name="ui_dark_plum">#241F31</color>
-    <color name="ui_coral_pink">#EE648D</color>
-    <color name="ui_coral_soft">#FCE6EC</color>
-    <color name="ui_purple_start">#EE6B9E</color>
-    <color name="ui_purple_end">#B97CE8</color>
-    <color name="ui_text_dark">#1F1B2B</color>
-    <color name="ui_text_muted">#7D788C</color>
-    <color name="ui_peach_tint">#FDEAE3</color>
-    <color name="ui_lavender_tint">#EFE9FD</color>
+    <!-- Tông pastel đồng bộ -->
+    <color name="yellow_pastel_bg">#FDFBF5</color>
+    <color name="yellow_pastel_light">#FFF6D6</color>
+    <color name="yellow_pastel_warm">#F3EAD2</color>
+    <color name="pink_pastel_dark">#E87A90</color>
+    <color name="pink_pastel_light">#FADCE2</color>
+    <color name="priority_high_text">#D94862</color>
 </resources>

@@ -2,194 +2,144 @@
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF7F2"
-    android:fitsSystemWindows="true">
+    android:background="@color/bg_app"
+    android:padding="16dp">
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingHorizontal="18dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="92dp"
-        android:scrollbars="none">
+        android:layout_above="@id/btn_add_new_task"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
 
+        <!-- Thanh tiêu đề -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="14dp">
+
+            <ImageButton
+                android:id="@+id/btn_back_tasks"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Quay lại"
+                android:padding="12dp"
+                android:src="@drawable/quaylai"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tv_tasks_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="Danh sách việc cần làm"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_search_task"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_circle_yellow"
+                android:contentDescription="Tìm kiếm"
+                android:padding="12dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@color/text_primary" />
+        </RelativeLayout>
+
+        <!-- Bộ lọc -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_marginBottom="14dp">
 
-            <!-- Header: Nút quay lại bên trái + Tiêu đề + Nút tìm kiếm bên phải -->
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_filter_all"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/pink_pastel_dark"
+                android:text="Tất cả"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                app:cornerRadius="24dp" />
 
-                <ImageButton
-                    android:id="@+id/btn_back_tasks"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_circle_pink"
-                    android:backgroundTint="#FFFFFF"
-                    android:contentDescription="Quay lại"
-                    android:elevation="2dp"
-                    android:padding="11dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/quaylai"
-                    app:tint="#1E1A2B" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_filter_study"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/yellow_pastel_light"
+                android:text="Học tập"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                app:cornerRadius="24dp" />
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="12dp"
-                    android:layout_toEndOf="@id/btn_back_tasks"
-                    android:layout_toStartOf="@id/btn_search_task"
-                    android:orientation="vertical">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_filter_other"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:backgroundTint="@color/yellow_pastel_light"
+                android:text="Khác"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                app:cornerRadius="24dp" />
+        </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tv_pending_count"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0 công việc đang chờ"
-                        android:textColor="#8E899E"
-                        android:textSize="12sp" />
+        <!-- Thanh tìm kiếm ẩn/hiện khi bấm kính lúp -->
+        <EditText
+            android:id="@+id/et_search_task"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_input_pastel"
+            android:hint="Tìm kiếm công việc..."
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
-                    <TextView
-                        android:id="@+id/tv_tasks_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Việc cần làm"
-                        android:textColor="#1E1A2B"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+        <!-- Danh sách công việc -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white">
 
-                <ImageButton
-                    android:id="@+id/btn_search_task"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_circle_pink"
-                    android:backgroundTint="#FFFFFF"
-                    android:contentDescription="Tìm kiếm"
-                    android:elevation="2dp"
-                    android:padding="11dp"
-                    android:scaleType="centerInside"
-                    android:src="@android:drawable/ic_menu_search"
-                    app:tint="#1E1A2B" />
-            </RelativeLayout>
-
-            <!-- Bộ lọc -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_filter_all"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:backgroundTint="#231E30"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="18dp"
-                    android:text="Tất cả"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="19dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_filter_study"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:backgroundTint="#FFFFFF"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="18dp"
-                    android:text="Học tập"
-                    android:textAllCaps="false"
-                    android:textColor="#8E899E"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="19dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_filter_other"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:backgroundTint="#FFFFFF"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="18dp"
-                    android:text="Cá nhân"
-                    android:textAllCaps="false"
-                    android:textColor="#8E899E"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="19dp" />
-            </LinearLayout>
-
-            <!-- Thanh tìm kiếm ẩn/hiện khi bấm kính lúp -->
-            <EditText
-                android:id="@+id/et_search_task"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_input_pastel"
-                android:hint="Tìm kiếm công việc..."
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:maxLines="1"
-                android:paddingHorizontal="14dp"
-                android:textColor="#1E1A2B"
-                android:textColorHint="#9A94A6"
-                android:textSize="14sp"
-                android:visibility="gone" />
-
-            <!-- Danh sách từng thẻ công việc -->
             <LinearLayout
                 android:id="@+id/ll_task_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
 
                 <!-- Item 1 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:backgroundTint="#FFFFFF"
-                    android:elevation="2dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
                     android:paddingVertical="14dp">
 
                     <CheckBox
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:buttonTint="#F07297" />
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="10dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -197,54 +147,49 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Ôn bài Tin học chương 2"
-                            android:textColor="#1E1A2B"
-                            android:textSize="15sp"
+                            android:textColor="@color/text_primary"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="◔ Hôm nay • 14:00"
-                            android:textColor="#8E899E"
+                            android:text="Hôm nay • 14:00"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_button_rounded"
-                        android:backgroundTint="#FDECEF"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="5dp"
+                        android:background="@color/priority_high_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
                         android:text="Cao"
-                        android:textColor="#F07297"
-                        android:textSize="11sp"
+                        android:textColor="@color/priority_high_text"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/yellow_pastel_warm" />
 
                 <!-- Item 2 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:backgroundTint="#FFFFFF"
-                    android:elevation="2dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
                     android:paddingVertical="14dp">
 
                     <CheckBox
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:buttonTint="#F07297" />
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="10dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -252,54 +197,49 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Làm bài tập nhóm"
-                            android:textColor="#1E1A2B"
-                            android:textSize="15sp"
+                            android:textColor="@color/text_primary"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="◔ Hôm nay • 19:00"
-                            android:textColor="#8E899E"
+                            android:text="Hôm nay • 19:00"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_button_rounded"
-                        android:backgroundTint="#FDF2E6"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="5dp"
+                        android:background="@color/priority_medium_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
                         android:text="Trung bình"
-                        android:textColor="#E28B3E"
-                        android:textSize="11sp"
+                        android:textColor="@color/priority_medium_text"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/yellow_pastel_warm" />
 
                 <!-- Item 3 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:backgroundTint="#FFFFFF"
-                    android:elevation="2dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
                     android:paddingVertical="14dp">
 
                     <CheckBox
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:buttonTint="#F07297" />
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="10dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -307,55 +247,49 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Đọc tài liệu Phương pháp dạy học"
-                            android:textColor="#1E1A2B"
-                            android:textSize="15sp"
+                            android:textColor="@color/text_primary"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="◔ Ngày mai • 09:00"
-                            android:textColor="#8E899E"
+                            android:text="Ngày mai"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_button_rounded"
-                        android:backgroundTint="#EAF2FF"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="5dp"
+                        android:background="@color/priority_low_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
                         android:text="Thấp"
-                        android:textColor="#4B83E6"
-                        android:textSize="11sp"
+                        android:textColor="@color/priority_low_text"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Item 4 (đã hoàn thành) -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/yellow_pastel_warm" />
+
+                <!-- Item 4 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:backgroundTint="#FFFFFF"
-                    android:elevation="2dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
                     android:paddingVertical="14dp">
 
                     <CheckBox
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:buttonTint="#F07297"
-                        android:checked="true" />
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="10dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
@@ -363,100 +297,42 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Chuẩn bị slide thuyết trình"
-                            android:textColor="#9A94A6"
-                            android:textSize="15sp"
+                            android:textColor="@color/text_primary"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="◔ 28/11"
-                            android:textColor="#9A94A6"
+                            android:text="28/11"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_button_rounded"
-                        android:backgroundTint="#FDF2E6"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="5dp"
+                        android:background="@color/priority_medium_bg"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
                         android:text="Trung bình"
-                        android:textColor="#E28B3E"
-                        android:textSize="11sp"
+                        android:textColor="@color/priority_medium_text"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
 
-            <!-- Mẹo nhỏ cho bạn -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card_rounded"
-                android:backgroundTint="#FFF7F8"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_button_rounded"
-                    android:backgroundTint="#FDE4EA"
-                    android:gravity="center"
-                    android:text="✦"
-                    android:textColor="#F07297"
-                    android:textSize="16sp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Mẹo nhỏ cho bạn"
-                        android:textColor="#1E1A2B"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:lineSpacingExtra="2dp"
-                        android:text="Hoàn thành việc quan trọng trước để ngày mới nhẹ nhàng hơn."
-                        android:textColor="#8E899E"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-    </ScrollView>
-
-    <!-- Nút + gọn tròn góc dưới phải, vẫn giữ kiểu MaterialButton -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_add_new_task"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:layout_alignParentEnd="true"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
         android:layout_alignParentBottom="true"
-        android:layout_margin="20dp"
-        android:backgroundTint="#F07297"
-        android:contentDescription="Thêm công việc"
-        android:elevation="6dp"
-        android:insetTop="0dp"
-        android:insetBottom="0dp"
-        android:minWidth="0dp"
-        android:padding="0dp"
-        android:text="+"
+        android:backgroundTint="@color/pink_pastel_dark"
+        android:text="+ Thêm công việc"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
-        android:textSize="24sp"
+        android:textSize="18sp"
         android:textStyle="bold"
-        app:cornerRadius="28dp" />
+        app:cornerRadius="26dp" />
 </RelativeLayout>
