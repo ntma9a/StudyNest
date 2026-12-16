@@ -42,10 +42,6 @@
             android:exported="false" />
 
         <activity
-            android:name=".NotificationActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".ThongBaoActivity"
             android:exported="false" />
 

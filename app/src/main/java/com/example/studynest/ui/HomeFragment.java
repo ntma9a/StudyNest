@@ -139,6 +139,12 @@ public class HomeFragment extends Fragment {
     private void setupRecyclerView() {
         taskAdapter = new TodayTaskAdapter((task, isDone) -> {
             dbHelper.updateTaskDoneStatus(task.getId(), isDone);
+            if (getContext() != null) {
+                if (isDone) {
+                    ThongBaoActivity.huyLichNhacGhiChu(requireContext(), (int) task.getId());
+                }
+                ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+            }
             updateWeeklyProgressBanner();
         });
         rvTodayTasks.setLayoutManager(new LinearLayoutManager(requireContext()));

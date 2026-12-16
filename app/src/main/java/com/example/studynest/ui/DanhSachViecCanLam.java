@@ -27,6 +27,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.studynest.MainActivity;
 import com.example.studynest.R;
+import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.data.StudyNestDbHelper;
 import com.example.studynest.model.TaskItem;
 import com.google.android.material.button.MaterialButton;
@@ -197,6 +198,10 @@ public class DanhSachViecCanLam extends Fragment {
             cbHoanThanh.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked) {
                     coSoDuLieu.updateTaskDoneStatus(congViec.getId(), true);
+                    if (getContext() != null) {
+                        ThongBaoActivity.huyLichNhacGhiChu(requireContext(), (int) congViec.getId());
+                        ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+                    }
                     buttonView.post(() -> {
                         if (!isAdded()) {
                             return;
@@ -309,6 +314,10 @@ public class DanhSachViecCanLam extends Fragment {
                                 .setNegativeButton("Hủy", null)
                                 .setPositiveButton("Xóa", (hopXacNhan, nut) -> {
                                     coSoDuLieu.deleteTask(congViec.getId());
+                                    if (getContext() != null) {
+                                        ThongBaoActivity.huyLichNhacGhiChu(requireContext(), (int) congViec.getId());
+                                        ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+                                    }
                                     taiLaiDanhSach();
                                     Toast.makeText(
                                             requireContext(),
@@ -430,9 +439,15 @@ public class DanhSachViecCanLam extends Fragment {
                             mucDo,
                             phanLoai
                     );
+                    if (getContext() != null) {
+                        ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+                    }
                     Toast.makeText(requireContext(), "Đã cập nhật công việc", Toast.LENGTH_SHORT).show();
                 } else {
                     coSoDuLieu.insertTask(maNguoiDung, tenCongViec, ngayDb, gioDb, mucDo, phanLoai);
+                    if (getContext() != null) {
+                        ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+                    }
                     Toast.makeText(requireContext(), "Đã thêm công việc mới", Toast.LENGTH_SHORT).show();
                 }
                 hopThoai.dismiss();

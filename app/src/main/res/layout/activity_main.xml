@@ -49,15 +49,7 @@
             android:textColor="@color/bottom_nav_color"
             android:textSize="10sp" />
 
-        <ImageButton
-            android:id="@+id/nav_add_task"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_circle_pink"
-            android:backgroundTint="@color/pink_pastel_dark"
-            android:contentDescription="Thêm việc"
-            android:src="@android:drawable/ic_input_add"
-            app:tint="@color/white" />
+
 
         <TextView
             android:id="@+id/nav_stats"
