@@ -105,7 +105,9 @@ public class ThongBaoActivity extends AppCompatActivity {
     private void setupEvents() {
         btnBackNoti.setOnClickListener(v -> {
             if (isTaskRoot()) {
-                startActivity(new Intent(ThongBaoActivity.this, CaiDatActivity.class));
+                Intent intent = new Intent(ThongBaoActivity.this, MainActivity.class);
+                intent.putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_SETTINGS);
+                startActivity(intent);
             }
             finish();
         });
@@ -498,7 +500,8 @@ public class ThongBaoActivity extends AppCompatActivity {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        Intent openTkbIntent = new Intent(context, ThoiKhoaBieu.class);
+        Intent openTkbIntent = new Intent(context, MainActivity.class);
+        openTkbIntent.putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_SCHEDULE);
         openTkbIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tkbPendingIntent = PendingIntent.getActivity(
                 context,

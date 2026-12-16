@@ -3,20 +3,23 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_figma"
+    android:orientation="vertical"
+    android:padding="12dp">
 
     <!-- Khối ngày -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
+        android:gravity="top"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="72dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="4dp">
+            android:paddingTop="2dp">
 
             <TextView
                 android:id="@+id/tv_day_name"
@@ -31,8 +34,9 @@
                 android:id="@+id/tv_day_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="24/11"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -49,10 +53,10 @@
 
     </LinearLayout>
 
-    <!-- Viền phân cách giữa các ngày -->
+    <!-- Viền phân cách nhẹ -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginBottom="12dp"
-        android:background="#E0D8D8" />
+        android:layout_marginTop="10dp"
+        android:background="@color/yellow_pastel_warm" />
 </LinearLayout>

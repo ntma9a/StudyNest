@@ -3,7 +3,6 @@ package com.example.studynest;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -38,7 +37,6 @@ public class MainActivity extends AppCompatActivity {
     private TextView navSchedule;
     private TextView navStats;
     private TextView navSettings;
-    private ImageButton navAddTask;
     private OnBackPressedCallback backToHomeCallback;
 
     @Override
@@ -84,16 +82,13 @@ public class MainActivity extends AppCompatActivity {
         bottomNavContainer = findViewById(R.id.bottom_nav_container);
         navHome = findViewById(R.id.nav_home);
         navSchedule = findViewById(R.id.nav_schedule);
-        navAddTask = findViewById(R.id.nav_add_task);
         navStats = findViewById(R.id.nav_stats);
         navSettings = findViewById(R.id.nav_settings);
 
-        navHome.setOnClickListener(v -> openTab(TAB_HOME));
-        navSchedule.setOnClickListener(v -> openTab(TAB_SCHEDULE));
-        navStats.setOnClickListener(v -> openTab(TAB_TASKS));
-        navSettings.setOnClickListener(v -> openTab(TAB_SETTINGS));
-        // Chuyển đến danh sách việc cần làm; tại đây người dùng có thể thêm công việc.
-        navAddTask.setOnClickListener(v -> openTab(TAB_TASKS));
+        if (navHome != null) navHome.setOnClickListener(v -> openTab(TAB_HOME));
+        if (navSchedule != null) navSchedule.setOnClickListener(v -> openTab(TAB_SCHEDULE));
+        if (navStats != null) navStats.setOnClickListener(v -> openTab(TAB_TASKS));
+        if (navSettings != null) navSettings.setOnClickListener(v -> openTab(TAB_SETTINGS));
     }
 
     /**

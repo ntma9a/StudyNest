@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
+        android:name=".StudyNestApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -41,13 +42,14 @@
             android:exported="false" />
 
         <activity
-            android:name=".NotificationActivity"
+            android:name=".ThongBaoActivity"
             android:exported="false" />
 
         <activity
-            android:name=".ThongBaoActivity"
+            android:name=".AddTaskActivity"
             android:exported="false" />
-<activity
+
+        <activity
             android:name=".CaiDatActivity"
             android:exported="false" />
 
