@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tông màu chủ đạo StudyNest cho Dark Mode -->
+    <color name="pink_pastel_dark">#9F7AEA</color>
+    <color name="pink_pastel_main">#7C5CFA</color>
+    <color name="pink_pastel_light">#2E244D</color>
+    <color name="yellow_pastel_light">#26203B</color>
+    <color name="yellow_pastel_warm">#352C52</color>
+    <color name="yellow_pastel_bg">#12111A</color>
+
+    <!-- Màu nền và chữ cho Dark Mode -->
+    <color name="bg_app">#12111A</color>
+    <color name="white">#1C1A29</color>
+    <color name="text_primary">#F4F2FA</color>
+    <color name="text_secondary">#B2AEC4</color>
+
+    <!-- Màu nhãn ưu tiên cho Dark Mode -->
+    <color name="priority_high_bg">#4A1C2E</color>
+    <color name="priority_high_text">#FF9EBB</color>
+    <color name="priority_medium_bg">#473314</color>
+    <color name="priority_medium_text">#FFD17A</color>
+    <color name="priority_low_bg">#2A2047</color>
+    <color name="priority_low_text">#C4B5FD</color>
+</resources>
