@@ -5,6 +5,7 @@ package com.example.studynest.model;
  */
 public class ScheduleItem {
     private long id;
+    private String remoteId;
     private String userId;
     private String subjectName;
     private int dayOfWeek; // Giá trị theo Calendar.DAY_OF_WEEK (1 = CN, 2 = T2, ..., 7 = T7)
@@ -17,13 +18,20 @@ public class ScheduleItem {
 
     public ScheduleItem(long id, String userId, String subjectName, int dayOfWeek,
                         String startTime, String endTime, int periods, String room) {
-        this(id, userId, subjectName, dayOfWeek, startTime, endTime, periods, room, "", "#BBDEFB");
+        this(id, "", userId, subjectName, dayOfWeek, startTime, endTime, periods, room, "", "#BBDEFB");
     }
 
     public ScheduleItem(long id, String userId, String subjectName, int dayOfWeek,
                         String startTime, String endTime, int periods, String room,
                         String studyDate, String cardColor) {
+        this(id, "", userId, subjectName, dayOfWeek, startTime, endTime, periods, room, studyDate, cardColor);
+    }
+
+    public ScheduleItem(long id, String remoteId, String userId, String subjectName, int dayOfWeek,
+                        String startTime, String endTime, int periods, String room,
+                        String studyDate, String cardColor) {
         this.id = id;
+        this.remoteId = remoteId == null ? "" : remoteId;
         this.userId = userId;
         this.subjectName = subjectName;
         this.dayOfWeek = dayOfWeek;
@@ -37,6 +45,14 @@ public class ScheduleItem {
 
     public long getId() {
         return id;
+    }
+
+    public String getRemoteId() {
+        return remoteId;
+    }
+
+    public void setRemoteId(String remoteId) {
+        this.remoteId = remoteId == null ? "" : remoteId;
     }
 
     public String getUserId() {

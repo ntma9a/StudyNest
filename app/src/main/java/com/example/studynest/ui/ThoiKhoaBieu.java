@@ -4,7 +4,9 @@ import android.app.DatePickerDialog;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,6 +27,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.studynest.MainActivity;
 import com.example.studynest.R;
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.data.StudyNestDbHelper;
 import com.example.studynest.model.ScheduleItem;
 import com.google.android.material.button.MaterialButton;
@@ -96,6 +99,11 @@ public class ThoiKhoaBieu extends Fragment {
     private Calendar ngayKetThucHocKy;
     private final Map<Integer, List<MonHocTam>> dsMonMauTheoThu = new HashMap<>();
     private OnBackPressedCallback suKienNutBackHeThong;
+    private final FirebaseCloudSync.SyncListener suKienDongBoCloud = () -> {
+        if (isAdded() && coSoDuLieu != null && !dangThietLapMau) {
+            capNhatGiaoDien();
+        }
+    };
 
     private static class MonHocTam {
         String tenMon;
@@ -112,7 +120,7 @@ public class ThoiKhoaBieu extends Fragment {
     }
 
     private interface SuKienLuuMonHoc {
-        void khiLuu(String tenMon, String gioBatDau, String gioKetThuc, String mauThe);
+        boolean khiLuu(String tenMon, String gioBatDau, String gioKetThuc, String mauThe);
     }
 
     @Nullable
@@ -134,6 +142,18 @@ public class ThoiKhoaBieu extends Fragment {
         anhXaGiaoDien(view);
         ganSuKien();
         capNhatGiaoDien();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        FirebaseCloudSync.addListener(suKienDongBoCloud);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        FirebaseCloudSync.removeListener(suKienDongBoCloud);
     }
 
     private void anhXaGiaoDien(@NonNull View goc) {
@@ -379,8 +399,14 @@ public class ThoiKhoaBieu extends Fragment {
                     "",
                     BANG_MAU_THE[0][0],
                     (tenMon, gioBatDau, gioKetThuc, mauThe) -> {
+                        String thongBaoTrung = timMonTrungTrongThietLap(maThu, gioBatDau, gioKetThuc, null);
+                        if (thongBaoTrung != null) {
+                            Toast.makeText(requireContext(), thongBaoTrung, Toast.LENGTH_LONG).show();
+                            return false;
+                        }
                         layDsTamTheoThu(maThu).add(new MonHocTam(tenMon, gioBatDau, gioKetThuc, mauThe));
                         hienThiCheDoThietLap();
+                        return true;
                     }
             ));
             khungCacMon.addView(nutThemMon);
@@ -512,6 +538,8 @@ public class ThoiKhoaBieu extends Fragment {
         }
         oNhapGioBatDau.setText(gioBatDauBanDau == null ? "" : gioBatDauBanDau);
         oNhapGioKetThuc.setText(gioKetThucBanDau == null ? "" : gioKetThucBanDau);
+        ganTuDongDinhDangGio(oNhapGioBatDau);
+        ganTuDongDinhDangGio(oNhapGioKetThuc);
 
         final String[] mauDangChon = {chuanHoaMauNen(mauBanDau)};
         hienThiBangChonMau(khungBangMau, mauDangChon);
@@ -540,7 +568,7 @@ public class ThoiKhoaBieu extends Fragment {
                 String chuoiGioBatDau = oNhapGioBatDau.getText().toString().trim();
                 int[] gioPhutBatDau = tachGioPhutChuan(chuoiGioBatDau);
                 if (gioPhutBatDau == null) {
-                    oNhapGioBatDau.setError("Nhập giờ theo dạng HH:mm (VD: 08:00)");
+                    oNhapGioBatDau.setError("Nhập giờ dạng 0800 hoặc 08:00");
                     oNhapGioBatDau.requestFocus();
                     return;
                 }
@@ -548,7 +576,7 @@ public class ThoiKhoaBieu extends Fragment {
                 String chuoiGioKetThuc = oNhapGioKetThuc.getText().toString().trim();
                 int[] gioPhutKetThuc = tachGioPhutChuan(chuoiGioKetThuc);
                 if (gioPhutKetThuc == null) {
-                    oNhapGioKetThuc.setError("Nhập giờ theo dạng HH:mm (VD: 10:00)");
+                    oNhapGioKetThuc.setError("Nhập giờ dạng 1800 hoặc 18:00");
                     oNhapGioKetThuc.requestFocus();
                     return;
                 }
@@ -566,16 +594,63 @@ public class ThoiKhoaBieu extends Fragment {
                     return;
                 }
 
-                suKienLuu.khiLuu(
+                if (!suKienLuu.khiLuu(
                         tenMon,
                         dinhDangGioPhut(gioPhutBatDau[0], gioPhutBatDau[1]),
                         dinhDangGioPhut(gioPhutKetThuc[0], gioPhutKetThuc[1]),
                         mauDangChon[0]
-                );
+                )) {
+                    oNhapGioBatDau.setError("Lịch học bị trùng giờ");
+                    oNhapGioBatDau.requestFocus();
+                    return;
+                }
                 hopThoai.dismiss();
             });
         });
         hopThoai.show();
+    }
+
+    private void ganTuDongDinhDangGio(EditText oNhapGio) {
+        oNhapGio.addTextChangedListener(new TextWatcher() {
+            private boolean dangCapNhat = false;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (dangCapNhat) {
+                    return;
+                }
+                String chuoi = s.toString();
+                if (!chuoi.contains(":") && chuoi.length() == 4) {
+                    int[] gioPhut = tachGioPhutChuan(chuoi);
+                    String ketQua = gioPhut != null
+                            ? dinhDangGioPhut(gioPhut[0], gioPhut[1])
+                            : (chuoi.substring(0, 2) + ":" + chuoi.substring(2, 4));
+                    dangCapNhat = true;
+                    s.replace(0, s.length(), ketQua);
+                    dangCapNhat = false;
+                }
+            }
+        });
+
+        oNhapGio.setOnFocusChangeListener((v, hasFocus) -> {
+            if (!hasFocus) {
+                String chuoi = oNhapGio.getText().toString().trim();
+                if (!chuoi.isEmpty() && !chuoi.contains(":")) {
+                    int[] gioPhut = tachGioPhutChuan(chuoi);
+                    if (gioPhut != null) {
+                        oNhapGio.setText(dinhDangGioPhut(gioPhut[0], gioPhut[1]));
+                    }
+                }
+            }
+        });
     }
 
     private void hienThiBangChonMau(LinearLayout khungChua, String[] mauDangChon) {
@@ -687,11 +762,17 @@ public class ThoiKhoaBieu extends Fragment {
                                 monTam.gioKetThuc,
                                 monTam.mauThe,
                                 (tenMon, gioBatDau, gioKetThuc, mauThe) -> {
+                                    String thongBaoTrung = timMonTrungTrongThietLap(maThu, gioBatDau, gioKetThuc, monTam);
+                                    if (thongBaoTrung != null) {
+                                        Toast.makeText(requireContext(), thongBaoTrung, Toast.LENGTH_LONG).show();
+                                        return false;
+                                    }
                                     monTam.tenMon = tenMon;
                                     monTam.gioBatDau = gioBatDau;
                                     monTam.gioKetThuc = gioKetThuc;
                                     monTam.mauThe = mauThe;
                                     hienThiCheDoThietLap();
+                                    return true;
                                 }
                         );
                     } else {
@@ -718,6 +799,16 @@ public class ThoiKhoaBieu extends Fragment {
                                 buoiHoc.getEndTime(),
                                 buoiHoc.getCardColor(),
                                 (tenMon, gioBatDau, gioKetThuc, mauThe) -> {
+                                    String thongBaoTrung = timMonTrungTrongNgayDb(
+                                            buoiHoc.getStudyDate(),
+                                            gioBatDau,
+                                            gioKetThuc,
+                                            buoiHoc.getId()
+                                    );
+                                    if (thongBaoTrung != null) {
+                                        Toast.makeText(requireContext(), thongBaoTrung, Toast.LENGTH_LONG).show();
+                                        return false;
+                                    }
                                     int soTiet = tinhSoTietHoc(gioBatDau, gioKetThuc);
                                     coSoDuLieu.updateScheduleItem(
                                             buoiHoc.getId(),
@@ -728,6 +819,7 @@ public class ThoiKhoaBieu extends Fragment {
                                             mauThe
                                     );
                                     capNhatGiaoDien();
+                                    return true;
                                 }
                         );
                     } else {
@@ -751,6 +843,73 @@ public class ThoiKhoaBieu extends Fragment {
                     }
                 })
                 .show();
+    }
+
+    @Nullable
+    private String timMonTrungTrongThietLap(int maThu, String gioBatDau, String gioKetThuc,
+                                            @Nullable MonHocTam boQuaMonTam) {
+        for (MonHocTam mon : layDsTamTheoThu(maThu)) {
+            if (mon == boQuaMonTam) {
+                continue;
+            }
+            if (coTrungGio(gioBatDau, gioKetThuc, mon.gioBatDau, mon.gioKetThuc)) {
+                return "Lịch học bị trùng với môn \"" + mon.tenMon
+                        + "\" (" + mon.gioBatDau + " - " + mon.gioKetThuc + ")";
+            }
+        }
+
+        if (ngayBatDauHocKy != null && ngayKetThucHocKy != null) {
+            String tuNgayDb = dinhDangNgayDb.format(ngayBatDauHocKy.getTime());
+            String denNgayDb = dinhDangNgayDb.format(ngayKetThucHocKy.getTime());
+            List<ScheduleItem> dsDaCo = coSoDuLieu.getSchedulesForDateRange(maNguoiDung, tuNgayDb, denNgayDb);
+            for (ScheduleItem item : dsDaCo) {
+                if (item.getDayOfWeek() == maThu
+                        && coTrungGio(gioBatDau, gioKetThuc, item.getStartTime(), item.getEndTime())) {
+                    return "Lịch học bị trùng với môn \"" + item.getSubjectName()
+                            + "\" (" + item.getStartTime() + " - " + item.getEndTime() + ")";
+                }
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private String timMonTrungTrongNgayDb(@Nullable String ngayDb, String gioBatDau,
+                                          String gioKetThuc, long boQuaId) {
+        if (ngayDb == null || ngayDb.trim().isEmpty()) {
+            return null;
+        }
+        List<ScheduleItem> dsTrongNgay = coSoDuLieu.getSchedulesForDateRange(maNguoiDung, ngayDb, ngayDb);
+        for (ScheduleItem item : dsTrongNgay) {
+            if (item.getId() == boQuaId) {
+                continue;
+            }
+            if (coTrungGio(gioBatDau, gioKetThuc, item.getStartTime(), item.getEndTime())) {
+                return "Lịch học bị trùng với môn \"" + item.getSubjectName()
+                        + "\" (" + item.getStartTime() + " - " + item.getEndTime() + ")";
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Kiểm tra hai khung giờ [batDauA, ketThucA) và [batDauB, ketThucB) có giao nhau hay không.
+     * Cho phép các tiết học liền kề (VD: 08:00 - 10:00 và 10:00 - 12:00).
+     */
+    public static boolean coTrungGio(String batDauA, String ketThucA,
+                                     String batDauB, String ketThucB) {
+        int[] a1 = tachGioPhutChuan(batDauA);
+        int[] a2 = tachGioPhutChuan(ketThucA);
+        int[] b1 = tachGioPhutChuan(batDauB);
+        int[] b2 = tachGioPhutChuan(ketThucB);
+        if (a1 == null || a2 == null || b1 == null || b2 == null) {
+            return false;
+        }
+        int startA = a1[0] * 60 + a1[1];
+        int endA = a2[0] * 60 + a2[1];
+        int startB = b1[0] * 60 + b1[1];
+        int endB = b2[0] * 60 + b2[1];
+        return startA < endB && startB < endA;
     }
 
     private List<MonHocTam> layDsTamTheoThu(int maThu) {
@@ -795,16 +954,30 @@ public class ThoiKhoaBieu extends Fragment {
         return 0;
     }
 
-    private static int[] tachGioPhutChuan(String chuoiGio) {
-        if (chuoiGio == null || !chuoiGio.contains(":")) {
+    public static int[] tachGioPhutChuan(String chuoiGio) {
+        if (chuoiGio == null) {
             return null;
         }
-        String[] cacPhan = chuoiGio.split(":");
-        if (cacPhan.length != 2) {
+        String sach = chuoiGio.trim();
+        String phanGio;
+        String phanPhut;
+        if (sach.contains(":")) {
+            String[] cacPhan = sach.split(":");
+            if (cacPhan.length != 2) {
+                return null;
+            }
+            phanGio = cacPhan[0].trim();
+            phanPhut = cacPhan[1].trim();
+        } else if (sach.length() == 4) {
+            phanGio = sach.substring(0, 2);
+            phanPhut = sach.substring(2, 4);
+        } else if (sach.length() == 3) {
+            phanGio = sach.substring(0, 1);
+            phanPhut = sach.substring(1, 3);
+        } else {
             return null;
         }
-        String phanGio = cacPhan[0].trim();
-        String phanPhut = cacPhan[1].trim();
+
         if (phanGio.isEmpty() || phanGio.length() > 2 || phanPhut.length() != 2) {
             return null;
         }
@@ -824,7 +997,7 @@ public class ThoiKhoaBieu extends Fragment {
         return ketQua != null ? ketQua : new int[]{gioMacDinh, phutMacDinh};
     }
 
-    private static String dinhDangGioPhut(int gio, int phut) {
+    public static String dinhDangGioPhut(int gio, int phut) {
         return String.format(Locale.US, "%02d:%02d", gio, phut);
     }
 

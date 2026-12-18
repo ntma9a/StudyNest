@@ -18,9 +18,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.studynest.FocusTimerActivity;
 import com.example.studynest.MainActivity;
-import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.R;
+import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.adapter.TodayTaskAdapter;
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.data.StudyNestDbHelper;
 import com.example.studynest.model.ScheduleItem;
 import com.example.studynest.model.TaskItem;
@@ -49,6 +50,11 @@ public class HomeFragment extends Fragment {
     private TextView tvEmptyTasks;
     private TextView tvScheduleHeader;
     private TextView tvTodayScheduleList;
+    private final FirebaseCloudSync.SyncListener cloudSyncListener = () -> {
+        if (isAdded() && dbHelper != null) {
+            refreshDashboard();
+        }
+    };
 
     @Nullable
     @Override
@@ -93,12 +99,24 @@ public class HomeFragment extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        FirebaseCloudSync.addListener(cloudSyncListener);
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         if (dbHelper != null) {
             setupUserHeader();
             refreshDashboard();
         }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        FirebaseCloudSync.removeListener(cloudSyncListener);
     }
 
     private void bindUserInfo() {

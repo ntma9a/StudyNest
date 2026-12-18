@@ -60,6 +60,15 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dangnhap);
 
+        // Xin quyền thông báo (Android 13+) để hiện được thông báo email ngay từ màn hình đăng nhập
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
+                && androidx.core.content.ContextCompat.checkSelfPermission(this,
+                android.Manifest.permission.POST_NOTIFICATIONS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            androidx.core.app.ActivityCompat.requestPermissions(this,
+                    new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 102);
+        }
+
         firebaseAuth = FirebaseAuth.getInstance();
 
         // Nếu người dùng đã đăng nhập trước đó thì chuyển thẳng vào Trang chủ
@@ -178,6 +187,13 @@ public class LoginActivity extends AppCompatActivity {
 
                             if (task.isSuccessful()) {
                                 dialog.dismiss();
+                                ThongBaoActivity.themThongBaoEmail(
+                                        LoginActivity.this,
+                                        resetEmail,
+                                        "Đã gửi email đặt lại mật khẩu",
+                                        "Hộp thư " + resetEmail + " vừa nhận được email đặt lại mật khẩu từ StudyNest. "
+                                                + "Hãy mở email và làm theo hướng dẫn (kiểm tra cả mục Spam)."
+                                );
                                 Toast.makeText(
                                         LoginActivity.this,
                                         "Đã gửi yêu cầu đặt lại mật khẩu về email của bạn. Vui lòng kiểm tra hộp thư (kể cả Spam).",

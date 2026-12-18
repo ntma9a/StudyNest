@@ -28,6 +28,7 @@ import androidx.fragment.app.Fragment;
 import com.example.studynest.MainActivity;
 import com.example.studynest.R;
 import com.example.studynest.ThongBaoActivity;
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.data.StudyNestDbHelper;
 import com.example.studynest.model.TaskItem;
 import com.google.android.material.button.MaterialButton;
@@ -68,6 +69,11 @@ public class DanhSachViecCanLam extends Fragment {
 
     private String boLocHienTai = BO_LOC_TAT_CA;
     private String tuKhoaTimKiem = "";
+    private final FirebaseCloudSync.SyncListener suKienDongBoCloud = () -> {
+        if (isAdded() && coSoDuLieu != null) {
+            taiLaiDanhSach();
+        }
+    };
 
     @Nullable
     @Override
@@ -93,11 +99,23 @@ public class DanhSachViecCanLam extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        FirebaseCloudSync.addListener(suKienDongBoCloud);
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         if (coSoDuLieu != null) {
             taiLaiDanhSach();
         }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        FirebaseCloudSync.removeListener(suKienDongBoCloud);
     }
 
     private void anhXaGiaoDien(@NonNull View goc) {

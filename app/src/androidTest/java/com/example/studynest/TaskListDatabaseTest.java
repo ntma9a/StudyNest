@@ -13,6 +13,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -110,5 +111,32 @@ public class TaskListDatabaseTest {
         dbHelper.seedSampleDataIfEmpty(brandNewUser);
         assertEquals(0, dbHelper.getPendingTasks(brandNewUser).size());
         assertEquals(0, dbHelper.getTodayTasks(brandNewUser).size());
+    }
+
+    @Test
+    public void cloudMergeTasks_restoresOnNewDevice_andPropagatesDeletes() {
+        // Mô phỏng máy mới hoàn toàn trống -> nhận dữ liệu từ Cloud Firestore
+        List<TaskItem> cloudSnapshot = new ArrayList<>();
+        cloudSnapshot.add(new TaskItem(
+                0, "remote-task-1", TEST_USER, "Làm đồ án Flutter",
+                "2026-12-20", "09:00", TaskItem.PRIORITY_HIGH, TaskItem.CATEGORY_STUDY, false
+        ));
+        cloudSnapshot.add(new TaskItem(
+                0, "remote-task-2", TEST_USER, "Đọc tài liệu",
+                "2026-12-21", "14:00", TaskItem.PRIORITY_MEDIUM, TaskItem.CATEGORY_OTHER, false
+        ));
+
+        assertTrue(dbHelper.mergeRemoteTasks(TEST_USER, cloudSnapshot));
+        List<TaskItem> restored = dbHelper.getPendingTasks(TEST_USER);
+        assertEquals(2, restored.size());
+        assertEquals("Làm đồ án Flutter", restored.get(0).getTitle());
+
+        // Mô phỏng máy khác xóa remote-task-2 trên Cloud -> máy này cập nhật theo
+        List<TaskItem> cloudAfterDelete = new ArrayList<>();
+        cloudAfterDelete.add(cloudSnapshot.get(0));
+        assertTrue(dbHelper.mergeRemoteTasks(TEST_USER, cloudAfterDelete));
+        List<TaskItem> remaining = dbHelper.getPendingTasks(TEST_USER);
+        assertEquals(1, remaining.size());
+        assertEquals("Làm đồ án Flutter", remaining.get(0).getTitle());
     }
 }

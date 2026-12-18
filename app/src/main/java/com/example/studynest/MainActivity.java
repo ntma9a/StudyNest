@@ -11,11 +11,13 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.ui.DanhSachViecCanLam;
 import com.example.studynest.ui.HomeFragment;
 import com.example.studynest.ui.SettingsFragment;
 import com.example.studynest.ui.ThoiKhoaBieu;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 /**
  * Activity chính chứa vùng hiển thị Fragment và thanh điều hướng dưới cùng (Bottom Navigation).
@@ -44,7 +46,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         // Chặn truy cập Trang chủ nếu chưa đăng nhập Firebase
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) {
             Intent intent = new Intent(this, LoginActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -52,8 +55,22 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        FirebaseCloudSync.startRealtimeSync(this, currentUser.getUid());
+
         setContentView(R.layout.activity_main);
         bindBottomNav();
+
+        // Xin quyền thông báo ngay khi vào app (Android 13+), nếu người dùng đang bật thông báo
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
+                && ThongBaoActivity.isThongBaoDangBat(this)
+                && androidx.core.content.ContextCompat.checkSelfPermission(this,
+                android.Manifest.permission.POST_NOTIFICATIONS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            androidx.core.app.ActivityCompat.requestPermissions(this,
+                    new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 103);
+        }
+        // Đồng bộ lại lịch nhắc mỗi lần mở app
+        ThongBaoActivity.dongBoLichNhacTuDatabase(this);
 
         backToHomeCallback = new OnBackPressedCallback(false) {
             @Override
@@ -76,6 +93,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(STATE_SELECTED_TAB, currentTab);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (isFinishing()) {
+            FirebaseCloudSync.stopRealtimeSync();
+        }
     }
 
     private void bindBottomNav() {

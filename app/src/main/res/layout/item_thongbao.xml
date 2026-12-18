@@ -2,7 +2,7 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:fitsSystemWindows="true"
+    android:id="@+id/layout_item_noti"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/white"
@@ -57,6 +57,7 @@
     </LinearLayout>
 
     <View
+        android:id="@+id/view_noti_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/yellow_pastel_warm" />

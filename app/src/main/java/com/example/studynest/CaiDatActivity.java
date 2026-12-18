@@ -22,6 +22,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.example.studynest.data.FirebaseCloudSync;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -138,10 +139,15 @@ public class CaiDatActivity extends AppCompatActivity {
         cardAccountInfo.setOnClickListener(editProfileListener);
 
         swDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked == isDarkMode) return;
             isDarkMode = isChecked;
             getSharedPreferences("app_settings", Context.MODE_PRIVATE)
                     .edit().putBoolean("is_dark_mode", isDarkMode).apply();
-            applyThemeColors(isDarkMode);
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                    isDarkMode ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                            : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+            );
+            recreate();
         });
 
         if (swNotification != null) {
@@ -190,6 +196,8 @@ public class CaiDatActivity extends AppCompatActivity {
                 .setTitle("Đăng xuất")
                 .setMessage("Bạn có chắc chắn muốn đăng xuất không?")
                 .setPositiveButton("Đăng xuất", (dialog, which) -> {
+                    FirebaseCloudSync.stopRealtimeSync();
+                    ThongBaoActivity.huyTatCaLichNhac(CaiDatActivity.this);
                     try {
                         FirebaseAuth.getInstance().signOut();
                     } catch (Exception ignored) {}
@@ -277,7 +285,7 @@ public class CaiDatActivity extends AppCompatActivity {
         ImageView ivArrowAccount = findViewById(R.id.iv_arrow_account);
         ImageView ivArrowAbout = findViewById(R.id.iv_arrow_about);
         View divider1 = findViewById(R.id.divider1);
-        View divider2 = findViewById(R.id.divider2);
+        View dividerAbout = findViewById(R.id.divider_about);
         View divider3 = findViewById(R.id.divider3);
 
         int bgColor = isDarkMode ? Color.parseColor("#121212") : Color.parseColor("#FDFAF3");
@@ -314,7 +322,7 @@ public class CaiDatActivity extends AppCompatActivity {
         }
 
         if (divider1 != null) divider1.setBackgroundColor(dividerColor);
-        if (divider2 != null) divider2.setBackgroundColor(dividerColor);
+        if (dividerAbout != null) dividerAbout.setBackgroundColor(dividerColor);
         if (divider3 != null) divider3.setBackgroundColor(dividerColor);
     }
 }
