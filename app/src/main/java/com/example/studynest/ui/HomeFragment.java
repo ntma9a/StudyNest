@@ -18,7 +18,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.studynest.FocusTimerActivity;
 import com.example.studynest.MainActivity;
-import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.R;
 import com.example.studynest.adapter.TodayTaskAdapter;
 import com.example.studynest.data.StudyNestDbHelper;
