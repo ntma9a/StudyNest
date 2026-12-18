@@ -363,26 +363,20 @@ public class ThongBaoActivity extends AppCompatActivity {
                 }
 
                 long overdue10MinMillis = deadlineMillis + 10 * 60 * 1000L;
-
                 if (overdue10MinMillis <= now) {
                     huyLichNhacGhiChu(context, taskId);
-                    String timeStr = (dueTime != null && !dueTime.trim().isEmpty())
-                            ? dueTime.trim()
-                            : formatGioPhut(deadlineMillis);
-                    String overdueBody = "Ghi chú/công việc \"" + title + "\" (" + dueDate + ") đã quá hạn 10 phút nhưng chưa hoàn thành.";
+                    String[] noiDung = taoNoiDungTask(LOAI_QUA_HAN, title, deadlineMillis,
+                            layMucUuTien(db, taskId), now);
                     boolean moi = luuThongBaoTaskNeuChuaCo(
                             db,
                             uid,
                             taskId,
-                            "Công việc quá hạn 10 phút",
-                            overdueBody,
-                            timeStr
+                            noiDung[0],
+                            noiDung[1],
+                            formatGioPhut(now)
                     );
                     if (moi) {
-                        if (isThongBaoDangBat(context)) {
-                            banThongBaoHeThong(context, "Công việc quá hạn 10 phút", overdueBody);
-                        }
-                        guiEmailNeuDangBat(context, "Công việc quá hạn 10 phút", overdueBody, null);
+                        banThongBaoHeThong(context, noiDung[0], noiDung[1], MainActivity.TAB_TASKS);
                     }
                 } else {
                     datLichNhacGhiChu(context, uid, taskId, title, deadlineMillis, false, false);
@@ -417,20 +411,18 @@ public class ThongBaoActivity extends AppCompatActivity {
 
         if (overdue10MinMillis <= now) {
             huyLichNhacGhiChu(context, taskId);
-            String overdueBody = "Ghi chú/công việc \"" + taskTitle + "\" đã quá hạn 10 phút nhưng chưa hoàn thành.";
+            String[] noiDung = taoNoiDungTask(LOAI_QUA_HAN, taskTitle, deadlineMillis,
+                    layMucUuTien(db, taskId), now);
             boolean moi = luuThongBaoTaskNeuChuaCo(
                     db,
                     userId,
                     taskId,
-                    "Công việc quá hạn 10 phút",
-                    overdueBody,
+                    noiDung[0],
+                    noiDung[1],
                     formatGioPhut(now)
             );
             if (moi) {
-                if (isThongBaoDangBat(context)) {
-                    banThongBaoHeThong(context, "Công việc quá hạn 10 phút", overdueBody);
-                }
-                guiEmailNeuDangBat(context, "Công việc quá hạn 10 phút", overdueBody, null);
+                banThongBaoHeThong(context, noiDung[0], noiDung[1], MainActivity.TAB_TASKS);
             }
             return;
         }
@@ -449,8 +441,8 @@ public class ThongBaoActivity extends AppCompatActivity {
                 intentBefore.putExtra("loai_thong_bao", "TASK_BEFORE");
                 intentBefore.putExtra("user_id", userId);
                 intentBefore.putExtra("task_id", taskId);
-                intentBefore.putExtra("noti_title", "Sắp đến hạn ghi chú");
-                intentBefore.putExtra("noti_body", "Còn 10 phút nữa là đến hạn hoàn thành công việc \"" + taskTitle + "\"!");
+                intentBefore.putExtra("task_title", taskTitle);
+                intentBefore.putExtra("deadline_millis", deadlineMillis);
 
                 PendingIntent piBefore = PendingIntent.getBroadcast(
                         context,
@@ -467,8 +459,8 @@ public class ThongBaoActivity extends AppCompatActivity {
                 intentMain.putExtra("loai_thong_bao", "TASK");
                 intentMain.putExtra("user_id", userId);
                 intentMain.putExtra("task_id", taskId);
-                intentMain.putExtra("noti_title", "Đến hạn ghi chú");
-                intentMain.putExtra("noti_body", "Công việc \"" + taskTitle + "\" đã đến hạn hoàn thành!");
+                intentMain.putExtra("task_title", taskTitle);
+                intentMain.putExtra("deadline_millis", deadlineMillis);
 
                 PendingIntent piMain = PendingIntent.getBroadcast(
                         context,
@@ -485,8 +477,8 @@ public class ThongBaoActivity extends AppCompatActivity {
                 intentOverdue.putExtra("loai_thong_bao", "TASK_OVERDUE");
                 intentOverdue.putExtra("user_id", userId);
                 intentOverdue.putExtra("task_id", taskId);
-                intentOverdue.putExtra("noti_title", "Công việc quá hạn 10 phút");
-                intentOverdue.putExtra("noti_body", "Công việc \"" + taskTitle + "\" đã quá hạn 10 phút nhưng chưa hoàn thành!");
+                intentOverdue.putExtra("task_title", taskTitle);
+                intentOverdue.putExtra("deadline_millis", deadlineMillis);
 
                 PendingIntent piOverdue = PendingIntent.getBroadcast(
                         context,
@@ -637,11 +629,17 @@ public class ThongBaoActivity extends AppCompatActivity {
         }
     }
 
-    private static boolean daTonTaiThongBaoChoTask(SQLiteDatabase db, int taskId) {
+    /**
+     * Mỗi công việc có 3 loại nhắc (⏰ trước hạn, 🎯 đến hạn, ⚠️ quá hạn).
+     * Kiểm tra trùng theo (task_id + biểu tượng đầu tiêu đề) để mỗi loại lưu đúng 1 lần.
+     * Dòng đã bị người dùng xóa (da_xoa = 1) vẫn được tính → không hiện lại.
+     */
+    private static boolean daTonTaiThongBaoChoTask(SQLiteDatabase db, int taskId, String title) {
         if (taskId <= 0) return false;
+        String loai = layBieuTuongLoai(title);
         Cursor cursor = db.rawQuery(
-                "SELECT 1 FROM " + TABLE_NOTIFICATIONS + " WHERE task_id = ? LIMIT 1",
-                new String[]{String.valueOf(taskId)}
+                "SELECT 1 FROM " + TABLE_NOTIFICATIONS + " WHERE task_id = ? AND title LIKE ? LIMIT 1",
+                new String[]{String.valueOf(taskId), loai + "%"}
         );
         boolean exists = cursor.moveToFirst();
         cursor.close();
@@ -651,7 +649,7 @@ public class ThongBaoActivity extends AppCompatActivity {
     /** @return true nếu vừa thêm thông báo mới (chưa có trước đó). */
     private static boolean luuThongBaoTaskNeuChuaCo(SQLiteDatabase db, String userId, int taskId,
                                                     String title, String body, String time) {
-        if (taskId <= 0 || daTonTaiThongBaoChoTask(db, taskId)) {
+        if (taskId <= 0 || daTonTaiThongBaoChoTask(db, taskId, title)) {
             return false;
         }
         ContentValues values = new ContentValues();
@@ -767,6 +765,11 @@ public class ThongBaoActivity extends AppCompatActivity {
     }
 
     public static void banThongBaoHeThong(Context context, String title, String body) {
+        banThongBaoHeThong(context, title, body, MainActivity.TAB_SCHEDULE);
+    }
+
+    /** @param tabMo tab mở khi bấm nút trên thông báo: TAB_TASKS (công việc) hoặc TAB_SCHEDULE (lịch học). */
+    public static void banThongBaoHeThong(Context context, String title, String body, int tabMo) {
         if (!isThongBaoDangBat(context)) {
             return;
         }
@@ -789,13 +792,14 @@ public class ThongBaoActivity extends AppCompatActivity {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        Intent openTkbIntent = new Intent(context, MainActivity.class);
-        openTkbIntent.putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_SCHEDULE);
-        openTkbIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent tkbPendingIntent = PendingIntent.getActivity(
+        boolean moViec = tabMo == MainActivity.TAB_TASKS;
+        Intent openTabIntent = new Intent(context, MainActivity.class);
+        openTabIntent.putExtra(MainActivity.EXTRA_OPEN_TAB, tabMo);
+        openTabIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent tabPendingIntent = PendingIntent.getActivity(
                 context,
-                2,
-                openTkbIntent,
+                moViec ? 5 : 2,
+                openTabIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
@@ -813,7 +817,7 @@ public class ThongBaoActivity extends AppCompatActivity {
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
                 .setContentIntent(contentPendingIntent)
-                .addAction(R.drawable.lich, "Xem thời khóa biểu", tkbPendingIntent)
+                .addAction(R.drawable.lich, moViec ? "Xem việc cần làm" : "Xem thời khóa biểu", tabPendingIntent)
                 .setAutoCancel(true);
 
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -865,8 +869,11 @@ public class ThongBaoActivity extends AppCompatActivity {
         String remindTimeStr = String.format(Locale.getDefault(), "%02d:%02d",
                 remindCal.get(Calendar.HOUR_OF_DAY), remindCal.get(Calendar.MINUTE));
 
-        String title = "Sắp tới giờ học • " + subjectName;
-        String body = "Còn 10 phút nữa bắt đầu lớp " + subjectName + " (" + dayName + " • " + subjectTime + "). Hãy chuẩn bị vào học nhé!";
+        String phong = timPhongHoc(context, subjectName, startTimeStr);
+        String title = "📚 10 phút nữa: " + subjectName;
+        String body = dayName + " • " + subjectTime.trim()
+                + (phong.isEmpty() ? "" : " • Phòng " + phong)
+                + ". Chuẩn bị sách vở vào lớp nhé!";
 
         if (!isThongBaoDangBat(context)) return;
 
@@ -1106,6 +1113,131 @@ public class ThongBaoActivity extends AppCompatActivity {
         }
     }
 
+    // =====================================================================
+    //  NỘI DUNG THÔNG BÁO CÔNG VIỆC
+    //  Tiêu đề: <biểu tượng> <loại>: <tên việc>   (biểu tượng dùng để chống trùng)
+    //  Nội dung: Hạn <giờ, ngày> [• Quan trọng]. <lời nhắc ngắn>
+    // =====================================================================
+
+    private static final int LOAI_TRUOC_HAN = 0;
+    private static final int LOAI_DEN_HAN = 1;
+    private static final int LOAI_QUA_HAN = 2;
+
+    /** @return {tiêu đề, nội dung} */
+    private static String[] taoNoiDungTask(int loai, String tenViec, long deadlineMillis,
+                                           String mucUuTien, long now) {
+        String ten = (tenViec == null || tenViec.trim().isEmpty()) ? "Công việc" : tenViec.trim();
+        String han = deadlineMillis > 0 ? "Hạn " + moTaHan(deadlineMillis, now) : "";
+        String quanTrong = "HIGH".equals(mucUuTien) ? " • Quan trọng" : "";
+        String dau = han.isEmpty() ? "" : han + quanTrong + ". ";
+
+        switch (loai) {
+            case LOAI_TRUOC_HAN:
+                return new String[]{
+                        "⏰ Còn 10 phút: " + ten,
+                        dau + "Chuẩn bị bắt tay vào làm nhé!"
+                };
+            case LOAI_QUA_HAN: {
+                String tre = deadlineMillis > 0 ? moTaKhoangThoiGian(now - deadlineMillis) : "";
+                return new String[]{
+                        "⚠️ Quá hạn" + (tre.isEmpty() ? "" : " " + tre) + ": " + ten,
+                        dau + "Hoàn thành hoặc dời hạn để không bị dồn việc nhé."
+                };
+            }
+            default:
+                return new String[]{
+                        "🎯 Đến hạn: " + ten,
+                        dau + "Xong rồi thì đánh dấu hoàn thành trong danh sách nhé!"
+                };
+        }
+    }
+
+    /** "⏰ Còn 10 phút: X" → "⏰" */
+    private static String layBieuTuongLoai(String title) {
+        if (title == null) return "";
+        int space = title.indexOf(' ');
+        return space > 0 ? title.substring(0, space) : title;
+    }
+
+    /** "17:00 hôm nay", "08:30 ngày mai", "17:00 hôm qua", "17:00, 09/12/2026" */
+    private static String moTaHan(long deadlineMillis, long now) {
+        String gio = formatGioPhut(deadlineMillis);
+        Calendar han = Calendar.getInstance();
+        han.setTimeInMillis(deadlineMillis);
+        Calendar homNay = Calendar.getInstance();
+        homNay.setTimeInMillis(now);
+
+        int lechNgay = soNgayLech(homNay, han);
+        if (lechNgay == 0) return gio + " hôm nay";
+        if (lechNgay == 1) return gio + " ngày mai";
+        if (lechNgay == -1) return gio + " hôm qua";
+        return gio + ", " + new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date(deadlineMillis));
+    }
+
+    private static int soNgayLech(Calendar tu, Calendar den) {
+        Calendar a = (Calendar) tu.clone();
+        Calendar b = (Calendar) den.clone();
+        for (Calendar c : new Calendar[]{a, b}) {
+            c.set(Calendar.HOUR_OF_DAY, 12);
+            c.set(Calendar.MINUTE, 0);
+            c.set(Calendar.SECOND, 0);
+            c.set(Calendar.MILLISECOND, 0);
+        }
+        return (int) Math.round((b.getTimeInMillis() - a.getTimeInMillis()) / 86400000.0);
+    }
+
+    /** 600000 → "10 phút", 3h → "3 giờ", 2 ngày → "2 ngày" */
+    private static String moTaKhoangThoiGian(long millis) {
+        if (millis < 0) millis = 0;
+        long phut = Math.max(1, Math.round(millis / 60000.0));
+        if (phut < 60) return phut + " phút";
+        long gio = phut / 60;
+        if (gio < 24) return gio + " giờ";
+        return (gio / 24) + " ngày";
+    }
+
+    private static String layMucUuTien(SQLiteDatabase db, int taskId) {
+        return layCotTask(db, taskId, StudyNestDbHelper.COL_TASK_PRIORITY);
+    }
+
+    private static String layTenTask(SQLiteDatabase db, int taskId) {
+        return layCotTask(db, taskId, StudyNestDbHelper.COL_TASK_TITLE);
+    }
+
+    private static String layCotTask(SQLiteDatabase db, int taskId, String cot) {
+        Cursor c = null;
+        try {
+            c = db.query(StudyNestDbHelper.TABLE_TASKS, new String[]{cot},
+                    StudyNestDbHelper.COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)},
+                    null, null, null, "1");
+            if (c.moveToFirst() && !c.isNull(0)) return c.getString(0);
+        } catch (Exception ignored) {
+        } finally {
+            if (c != null) c.close();
+        }
+        return "";
+    }
+
+    /** Tìm phòng học của môn trong TKB (rỗng nếu chưa nhập). */
+    private static String timPhongHoc(Context context, String subjectName, String startTime) {
+        Cursor c = null;
+        try {
+            SQLiteDatabase db = new StudyNestDbHelper(context).getReadableDatabase();
+            c = db.query(StudyNestDbHelper.TABLE_SCHEDULES,
+                    new String[]{StudyNestDbHelper.COL_SCH_ROOM},
+                    StudyNestDbHelper.COL_SCH_USER_ID + " = ? AND "
+                            + StudyNestDbHelper.COL_SCH_SUBJECT + " = ? AND "
+                            + StudyNestDbHelper.COL_SCH_START_TIME + " = ?",
+                    new String[]{getCurrentUserId(), subjectName, startTime == null ? "" : startTime.trim()},
+                    null, null, null, "1");
+            if (c.moveToFirst() && !c.isNull(0)) return c.getString(0).trim();
+        } catch (Exception ignored) {
+        } finally {
+            if (c != null) c.close();
+        }
+        return "";
+    }
+
     private static String formatGioPhut(long millis) {
         return new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(millis));
     }
@@ -1120,7 +1252,7 @@ public class ThongBaoActivity extends AppCompatActivity {
             // Người dùng đã tắt thông báo → không chèn, không bắn, không gửi mail
             if (!isThongBaoDangBat(context)) return;
 
-            if ("TASK".equals(loai) || "TASK_OVERDUE".equals(loai)) {
+            if ("TASK".equals(loai) || "TASK_BEFORE".equals(loai) || "TASK_OVERDUE".equals(loai)) {
                 int taskId = intent.getIntExtra("task_id", -1);
                 String userId = intent.getStringExtra("user_id");
                 if (taskId <= 0) return;
@@ -1133,46 +1265,39 @@ public class ThongBaoActivity extends AppCompatActivity {
                     return;
                 }
 
-                boolean isOverdue = "TASK_OVERDUE".equals(loai);
-                String defaultTitle = isOverdue ? "Công việc quá hạn 10 phút" : "Đến hạn ghi chú";
-                String defaultBody = isOverdue
-                        ? "Công việc của bạn đã quá hạn quá 10 phút nhưng chưa hoàn thành!"
-                        : "Bạn có công việc đã đến hạn hoàn thành!";
+                int loaiNhac = "TASK_BEFORE".equals(loai) ? LOAI_TRUOC_HAN
+                        : "TASK_OVERDUE".equals(loai) ? LOAI_QUA_HAN
+                          : LOAI_DEN_HAN;
 
-                String finalTitle = title != null ? title : defaultTitle;
-                String finalBody = body != null ? body : defaultBody;
+                // Tạo nội dung LÚC THÔNG BÁO HIỆN (để "hôm nay / ngày mai" luôn đúng)
+                String taskTitle = intent.getStringExtra("task_title");
+                long deadline = intent.getLongExtra("deadline_millis", -1L);
+                long now = System.currentTimeMillis();
+                String[] noiDung = taoNoiDungTask(loaiNhac,
+                        taskTitle != null ? taskTitle : layTenTask(db, taskId),
+                        deadline, layMucUuTien(db, taskId), now);
 
                 boolean moi = luuThongBaoTaskNeuChuaCo(
                         db,
                         userId,
                         taskId,
-                        finalTitle,
-                        finalBody,
-                        formatGioPhut(System.currentTimeMillis())
+                        noiDung[0],
+                        noiDung[1],
+                        formatGioPhut(now)
                 );
 
-                if (isThongBaoDangBat(context)) {
-                    banThongBaoHeThong(context, finalTitle, finalBody);
-                }
+                // Chỉ bắn khi là thông báo mới → không lặp lại cùng một lời nhắc
                 if (moi) {
-                    guiEmailTuReceiver(context, finalTitle, finalBody);
+                    banThongBaoHeThong(context, noiDung[0], noiDung[1], MainActivity.TAB_TASKS);
                 }
                 return;
             }
 
-            if (title == null) title = "Sắp tới giờ học";
-            if (body == null) body = "Còn 10 phút nữa sẽ bắt đầu giờ học của bạn!";
+            // Nhắc lịch học (TKB)
+            String finalTitle = title != null ? title : "📚 Sắp tới giờ học";
+            if (body == null) body = "Còn 10 phút nữa là vào lớp. Chuẩn bị sách vở nhé!";
 
-            if (isThongBaoDangBat(context)) {
-                banThongBaoHeThong(context, title, body);
-            }
-            guiEmailTuReceiver(context, title, body);
-        }
-
-        /** Giữ receiver sống tới khi gửi email xong (mạng chạy ở luồng nền). */
-        private void guiEmailTuReceiver(Context context, String title, String body) {
-            final PendingResult pending = goAsync();
-            guiEmailNeuDangBat(context, title, body, pending::finish);
+            banThongBaoHeThong(context, finalTitle, body, MainActivity.TAB_SCHEDULE);
         }
     }
 }
