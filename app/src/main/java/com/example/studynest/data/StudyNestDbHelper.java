@@ -177,12 +177,33 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put(COL_TASK_IS_DONE, isDone ? 1 : 0);
         int rows = db.update(TABLE_TASKS, values, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
+        if (isDone) {
+            xoaThongBaoCuaTask(db, taskId); // đã xong thì bỏ thông báo quá hạn cũ
+        }
         return rows > 0;
     }
 
     public boolean updateTask(long taskId, String title, String dueDate, String dueTime,
                               String priority, String category) {
         SQLiteDatabase db = getWritableDatabase();
+
+        // Nếu đổi hạn → xóa thông báo cũ để lịch nhắc/quá hạn mới được tạo lại
+        Cursor old = db.query(TABLE_TASKS, new String[]{COL_TASK_DUE_DATE, COL_TASK_DUE_TIME},
+                COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)}, null, null, null);
+        try {
+            if (old.moveToFirst()) {
+                String oldDate = old.getString(0);
+                String oldTime = old.getString(1);
+                boolean doiHan = !String.valueOf(oldDate).equals(String.valueOf(dueDate))
+                        || !String.valueOf(oldTime).equals(String.valueOf(dueTime));
+                if (doiHan) {
+                    xoaThongBaoCuaTask(db, taskId);
+                }
+            }
+        } finally {
+            old.close();
+        }
+
         ContentValues values = new ContentValues();
         values.put(COL_TASK_TITLE, title);
         values.put(COL_TASK_DUE_DATE, dueDate);
@@ -196,7 +217,16 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
     public boolean deleteTask(long taskId) {
         SQLiteDatabase db = getWritableDatabase();
         int rows = db.delete(TABLE_TASKS, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
+        xoaThongBaoCuaTask(db, taskId);
         return rows > 0;
+    }
+
+    /** Xóa các thông báo gắn với công việc (bảng notifications có thể chưa tồn tại). */
+    private static void xoaThongBaoCuaTask(SQLiteDatabase db, long taskId) {
+        try {
+            db.delete("notifications", "task_id = ?", new String[]{String.valueOf(taskId)});
+        } catch (Exception ignored) {
+        }
     }
 
     /**

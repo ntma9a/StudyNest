@@ -2,7 +2,8 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -36,6 +37,7 @@
             android:paddingHorizontal="14dp"
             android:paddingVertical="10dp"
             android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
             android:textSize="15sp" />
 
         <!-- Thời hạn hoàn thành gồm ngày, tháng và giờ, phút -->
@@ -80,6 +82,7 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -110,6 +113,7 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -140,6 +144,7 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -169,12 +174,13 @@
                     android:inputType="number"
                     android:maxLength="2"
                     android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Mục 1: Mức độ quan trọng phân theo màu sắc (Đỏ: Quan trọng, Xanh: Bình thường) -->
+        <!-- Mục 1: Mức độ quan trọng -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -197,12 +203,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:background="#FADADD"
-                android:buttonTint="#D32F2F"
+                android:background="@color/priority_high_bg"
+                android:buttonTint="@color/priority_high_text"
                 android:paddingVertical="8dp"
                 android:paddingEnd="8dp"
                 android:text="Quan trọng"
-                android:textColor="#D32F2F"
+                android:textColor="@color/priority_high_text"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -211,13 +217,13 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="#C8E6C9"
-                android:buttonTint="#2E7D32"
+                android:background="@color/priority_medium_bg"
+                android:buttonTint="@color/priority_medium_text"
                 android:checked="true"
                 android:paddingVertical="8dp"
                 android:paddingEnd="8dp"
                 android:text="Bình thường"
-                android:textColor="#2E7D32"
+                android:textColor="@color/priority_medium_text"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </RadioGroup>

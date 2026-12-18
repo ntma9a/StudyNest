@@ -1,6 +1,11 @@
 com.example.studynest
 color bg_app
 color bottom_nav_color
+color figma_accent_purple
+color figma_accent_purple_light
+color figma_bg_lavender
+color figma_card_soft
+color figma_surface_white
 color pink_pastel_dark
 color pink_pastel_light
 color pink_pastel_main
@@ -16,17 +21,23 @@ color white
 color yellow_pastel_bg
 color yellow_pastel_light
 color yellow_pastel_warm
+drawable bg_card_figma
 drawable bg_card_pink_gradient
 drawable bg_circle_pink
 drawable bg_circle_pomodoro_ring
 drawable bg_circle_yellow
 drawable bg_input_pastel
 drawable bg_priority_badge
+drawable bg_process_bar_figma
+drawable bg_progress_card_figma
+drawable bg_subject_accent_bar
+drawable bg_subject_card
 drawable caidat
 drawable danhsach
 drawable dongho
 drawable dxuat
 drawable ic_add
+drawable ic_email
 drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable ic_reset
@@ -36,6 +47,7 @@ drawable lich
 drawable logo
 drawable mattrang
 drawable ngoinha
+drawable progress_bar_figma
 drawable quaylai
 drawable thungrac
 drawable tieptheo
@@ -78,13 +90,14 @@ id cb_hide_count
 id cb_task_done
 id container_schedule_days
 id divider1
-id divider2
 id divider3
+id divider_about
 id edtConfirmPassword
 id edtEmail
 id edtPassword
 id edt_custom_subject_name
 id edt_dialog_confirm_password
+id edt_dialog_current_password
 id edt_dialog_name
 id edt_dialog_password
 id edt_subject_time
@@ -114,6 +127,8 @@ id iv_noti_icon
 id layoutConfirmPassword
 id layoutEmail
 id layoutPassword
+id layout_item_noti
+id layout_root_noti
 id layout_root_settings
 id layout_single_subject
 id layout_timer_settings
@@ -123,7 +138,6 @@ id ll_day_subjects
 id ll_notification_list
 id ll_task_list
 id main
-id nav_add_task
 id nav_home
 id nav_schedule
 id nav_settings
@@ -148,6 +162,9 @@ id sw_dark_mode
 id sw_notification
 id tab_pomodoro
 id tab_short_break
+id til_dialog_confirm_password
+id til_dialog_current_password
+id til_dialog_password
 id tvAuthSubtitle
 id tvAuthTitle
 id tvBackToLogin
@@ -165,6 +182,7 @@ id tv_end_date
 id tv_focus_title
 id tv_mode_badge
 id tv_noti_body
+id tv_noti_header
 id tv_noti_time
 id tv_noti_title
 id tv_notification_title
@@ -191,6 +209,7 @@ id tv_week_range
 id tv_weekly_progress
 id v_task_divider
 id view_color_indicator
+id view_noti_divider
 id view_subject_accent
 layout activity_main
 layout caidat
@@ -213,6 +232,7 @@ layout taptrung
 layout thoikhoabieu
 layout thongbao
 mipmap ic_launcher
+mipmap ic_launcher_foreground
 mipmap ic_launcher_round
 string app_name
 string gcm_defaultSenderId

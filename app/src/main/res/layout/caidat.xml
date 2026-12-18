@@ -3,9 +3,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/layout_root_settings"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FDFAF3"
+    android:background="@color/yellow_pastel_bg"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -110,7 +111,7 @@
                 android:layout_height="24dp"
                 android:contentDescription="Chế độ tối"
                 android:src="@drawable/mattrang"
-                app:tint="#090510" />
+                app:tint="@color/pink_pastel_dark" />
 
             <TextView
                 android:id="@+id/tv_dark_mode_title"
@@ -125,15 +126,21 @@
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/sw_dark_mode"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp" />
+                android:layout_height="48dp"
+                android:textOff=""
+                android:textOn=""
+                app:showText="false"
+                app:thumbTint="@color/pink_pastel_dark"
+                app:trackTint="@color/pink_pastel_light" />
         </LinearLayout>
 
         <View
             android:id="@+id/divider1"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#E0D8D8" />
+            android:background="@color/yellow_pastel_warm" />
 
+        <!-- Giữ nguyên như giao diện app đang dùng theo lưu ý -->
         <LinearLayout
             android:id="@+id/item_settings_notification"
             android:layout_width="match_parent"
@@ -162,14 +169,17 @@
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/sw_notification"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp" />
+                android:layout_height="48dp"
+                android:textOff=""
+                android:textOn=""
+                app:showText="false" />
         </LinearLayout>
 
         <View
-            android:id="@+id/divider2"
+            android:id="@+id/divider_about"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#E0D8D8" />
+            android:background="@color/yellow_pastel_warm" />
 
         <LinearLayout
             android:id="@+id/item_settings_about"
@@ -184,7 +194,7 @@
                 android:layout_height="24dp"
                 android:contentDescription="Giới thiệu ứng dụng"
                 android:src="@android:drawable/ic_dialog_info"
-                app:tint="#43A047" />
+                app:tint="@color/pink_pastel_dark" />
 
             <TextView
                 android:id="@+id/tv_about_title"
@@ -209,7 +219,7 @@
             android:id="@+id/divider3"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#E0D8D8" />
+            android:background="@color/yellow_pastel_warm" />
 
         <LinearLayout
             android:id="@+id/btn_logout"
@@ -224,14 +234,14 @@
                 android:layout_height="24dp"
                 android:contentDescription="Đăng xuất"
                 android:src="@drawable/dxuat"
-                app:tint="#E53935" />
+                app:tint="@color/priority_high_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="Đăng xuất"
-                android:textColor="#E53935"
+                android:textColor="@color/priority_high_text"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>

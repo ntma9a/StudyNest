@@ -96,8 +96,26 @@ public class RegisterActivity extends AppCompatActivity {
                     setLoading(false);
 
                     if (task.isSuccessful()) {
-                        // Firebase tự động đăng nhập sau khi tạo tài khoản; đăng xuất để người dùng tự đăng nhập lại
-                        firebaseAuth.signOut();
+                        // Gửi email xác thực tài khoản + thông báo cho người dùng
+                        com.google.firebase.auth.FirebaseUser newUser = firebaseAuth.getCurrentUser();
+                        if (newUser != null) {
+                            final android.content.Context appContext = getApplicationContext();
+                            newUser.sendEmailVerification().addOnCompleteListener(verifyTask -> {
+                                if (verifyTask.isSuccessful()) {
+                                    ThongBaoActivity.themThongBaoEmail(
+                                            appContext,
+                                            email,
+                                            "Đã gửi email xác thực tài khoản",
+                                            "Chào mừng bạn đến với StudyNest! Email xác thực đã được gửi tới "
+                                                    + email + ". Hãy mở hộp thư để xác nhận tài khoản."
+                                    );
+                                }
+                                // Firebase tự động đăng nhập sau khi tạo tài khoản; đăng xuất để người dùng tự đăng nhập lại
+                                firebaseAuth.signOut();
+                            });
+                        } else {
+                            firebaseAuth.signOut();
+                        }
                         Toast.makeText(
                                 RegisterActivity.this,
                                 "Đăng ký thành công! Vui lòng đăng nhập để tiếp tục.",

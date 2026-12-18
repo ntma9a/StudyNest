@@ -3,7 +3,6 @@ package com.example.studynest;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -38,7 +37,6 @@ public class MainActivity extends AppCompatActivity {
     private TextView navSchedule;
     private TextView navStats;
     private TextView navSettings;
-    private ImageButton navAddTask;
     private OnBackPressedCallback backToHomeCallback;
 
     @Override
@@ -56,6 +54,18 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
         bindBottomNav();
+
+        // Xin quyền thông báo ngay khi vào app (Android 13+), nếu người dùng đang bật thông báo
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
+                && ThongBaoActivity.isThongBaoDangBat(this)
+                && androidx.core.content.ContextCompat.checkSelfPermission(this,
+                android.Manifest.permission.POST_NOTIFICATIONS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            androidx.core.app.ActivityCompat.requestPermissions(this,
+                    new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 103);
+        }
+        // Đồng bộ lại lịch nhắc mỗi lần mở app
+        ThongBaoActivity.dongBoLichNhacTuDatabase(this);
 
         backToHomeCallback = new OnBackPressedCallback(false) {
             @Override
@@ -84,16 +94,13 @@ public class MainActivity extends AppCompatActivity {
         bottomNavContainer = findViewById(R.id.bottom_nav_container);
         navHome = findViewById(R.id.nav_home);
         navSchedule = findViewById(R.id.nav_schedule);
-        navAddTask = findViewById(R.id.nav_add_task);
         navStats = findViewById(R.id.nav_stats);
         navSettings = findViewById(R.id.nav_settings);
 
-        navHome.setOnClickListener(v -> openTab(TAB_HOME));
-        navSchedule.setOnClickListener(v -> openTab(TAB_SCHEDULE));
-        navStats.setOnClickListener(v -> openTab(TAB_TASKS));
-        navSettings.setOnClickListener(v -> openTab(TAB_SETTINGS));
-        navAddTask.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, AddTaskActivity.class)));
+        if (navHome != null) navHome.setOnClickListener(v -> openTab(TAB_HOME));
+        if (navSchedule != null) navSchedule.setOnClickListener(v -> openTab(TAB_SCHEDULE));
+        if (navStats != null) navStats.setOnClickListener(v -> openTab(TAB_TASKS));
+        if (navSettings != null) navSettings.setOnClickListener(v -> openTab(TAB_SETTINGS));
     }
 
     /**

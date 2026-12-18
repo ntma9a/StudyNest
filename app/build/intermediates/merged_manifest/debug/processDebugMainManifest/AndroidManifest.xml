@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
@@ -61,9 +62,6 @@
             android:name="com.example.studynest.FocusTimerActivity"
             android:exported="false" />
         <activity
-            android:name="com.example.studynest.NotificationActivity"
-            android:exported="false" />
-        <activity
             android:name="com.example.studynest.ThongBaoActivity"
             android:exported="false" />
         <activity
@@ -79,6 +77,16 @@
         <receiver
             android:name="com.example.studynest.ThongBaoActivity$ThongBaoReceiver"
             android:exported="false" />
+
+        <!-- Đặt lại lịch nhắc sau khi khởi động lại máy / cập nhật app -->
+        <receiver
+            android:name="com.example.studynest.BootReceiver"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name="com.google.firebase.auth.internal.GenericIdpActivity"

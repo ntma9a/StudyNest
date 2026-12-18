@@ -66,11 +66,11 @@ public class CaiDatActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.caidat);
-
-        initViews();
-        loadUserData();
-        setupEvents();
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_SETTINGS);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
     }
 
     private void initViews() {
@@ -277,7 +277,7 @@ public class CaiDatActivity extends AppCompatActivity {
         ImageView ivArrowAccount = findViewById(R.id.iv_arrow_account);
         ImageView ivArrowAbout = findViewById(R.id.iv_arrow_about);
         View divider1 = findViewById(R.id.divider1);
-        View divider2 = findViewById(R.id.divider2);
+        View dividerAbout = findViewById(R.id.divider_about);
         View divider3 = findViewById(R.id.divider3);
 
         int bgColor = isDarkMode ? Color.parseColor("#121212") : Color.parseColor("#FDFAF3");
@@ -314,7 +314,7 @@ public class CaiDatActivity extends AppCompatActivity {
         }
 
         if (divider1 != null) divider1.setBackgroundColor(dividerColor);
-        if (divider2 != null) divider2.setBackgroundColor(dividerColor);
+        if (dividerAbout != null) dividerAbout.setBackgroundColor(dividerColor);
         if (divider3 != null) divider3.setBackgroundColor(dividerColor);
     }
 }

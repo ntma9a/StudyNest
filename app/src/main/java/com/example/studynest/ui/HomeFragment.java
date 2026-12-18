@@ -139,6 +139,12 @@ public class HomeFragment extends Fragment {
     private void setupRecyclerView() {
         taskAdapter = new TodayTaskAdapter((task, isDone) -> {
             dbHelper.updateTaskDoneStatus(task.getId(), isDone);
+            if (getContext() != null) {
+                if (isDone) {
+                    ThongBaoActivity.huyLichNhacGhiChu(requireContext(), (int) task.getId());
+                }
+                ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
+            }
             updateWeeklyProgressBanner();
         });
         rvTodayTasks.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -153,7 +159,7 @@ public class HomeFragment extends Fragment {
 
     private void updateWeeklyProgressBanner() {
         int percent = dbHelper.getWeeklyCompletionPercent(currentUserId);
-        tvWeeklyProgress.setText("Bạn đã hoàn thành " + percent + "% kế hoạch tuần này!");
+        tvWeeklyProgress.setText("Hoàn thành " + percent + "% công việc tuần này!");
         progressWeekly.setProgress(percent);
     }
 

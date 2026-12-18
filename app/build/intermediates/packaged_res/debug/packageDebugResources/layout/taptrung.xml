@@ -2,9 +2,10 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FDFAF3"
+    android:background="@color/bg_app"
     android:fillViewport="true">
 
     <LinearLayout
@@ -48,7 +49,7 @@
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="20dp"
             app:cardElevation="3dp"
-            app:strokeColor="#EFEAE2"
+            app:strokeColor="@color/yellow_pastel_warm"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -113,11 +114,11 @@
                         android:minWidth="106dp"
                         android:text="Bắt đầu"
                         android:textAllCaps="false"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/pink_pastel_dark"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         app:cornerRadius="12dp"
-                        app:strokeColor="#666666"
+                        app:strokeColor="@color/pink_pastel_dark"
                         app:strokeWidth="1.2dp" />
 
                     <ImageButton
@@ -163,7 +164,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="2.5dp"
                             android:layout_marginTop="6dp"
-                            android:background="#E58B7B" />
+                            android:background="@color/pink_pastel_dark" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -189,7 +190,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="2.5dp"
                             android:layout_marginTop="6dp"
-                            android:background="#E58B7B"
+                            android:background="@color/pink_pastel_dark"
                             android:visibility="invisible" />
                     </LinearLayout>
 
@@ -221,13 +222,13 @@
                         android:layout_height="1dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginBottom="14dp"
-                        android:background="#EEEEEE" />
+                        android:background="@color/yellow_pastel_warm" />
 
                     <CheckBox
                         android:id="@+id/cb_auto_transition"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:buttonTint="#1E88E5"
+                        android:buttonTint="@color/pink_pastel_dark"
                         android:paddingStart="6dp"
                         android:text="Tự động chuyển chế độ"
                         android:textColor="@color/text_primary"
@@ -238,7 +239,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:buttonTint="#1E88E5"
+                        android:buttonTint="@color/pink_pastel_dark"
                         android:paddingStart="6dp"
                         android:text="Ẩn số phiên Pomodoro"
                         android:textColor="@color/text_primary"
@@ -248,7 +249,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginVertical="14dp"
-                        android:background="#EEEEEE" />
+                        android:background="@color/yellow_pastel_warm" />
 
                     <!-- Nhập thời gian Pomodoro và Nghỉ ngắn (đã bỏ Nghỉ dài) -->
                     <LinearLayout
@@ -285,6 +286,7 @@
                                 android:paddingHorizontal="14dp"
                                 android:text="25"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="15sp" />
                         </LinearLayout>
 
@@ -316,6 +318,7 @@
                                 android:paddingHorizontal="14dp"
                                 android:text="5"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -371,8 +374,8 @@
                             android:layout_weight="1"
                             android:max="100"
                             android:progress="80"
-                            android:progressTint="#888888"
-                            android:thumbTint="#757575" />
+                            android:progressTint="@color/pink_pastel_dark"
+                            android:thumbTint="@color/pink_pastel_dark" />
                     </LinearLayout>
 
                     <!-- Nút Lưu -->
@@ -380,10 +383,10 @@
                         android:id="@+id/btn_save_settings"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
-                        android:backgroundTint="#E8998D"
+                        android:backgroundTint="@color/pink_pastel_dark"
                         android:text="Lưu"
                         android:textAllCaps="false"
-                        android:textColor="@color/white"
+                        android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         app:cornerRadius="12dp" />

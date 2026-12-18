@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_app">#FFFDF9</color>
-    <color name="pink_pastel_dark">#F4A8C4</color>
-    <color name="pink_pastel_light">#FADADD</color>
-    <color name="pink_pastel_main">#F8C8DC</color>
+    <color name="bg_app">#F6F2FB</color>
+    <color name="figma_accent_purple">#8B6FE8</color>
+    <color name="figma_accent_purple_light">#D8CCF8</color>
+    <color name="figma_bg_lavender">#F6F2FB</color>
+    <color name="figma_card_soft">#EFE9F7</color>
+    <color name="figma_surface_white">#FFFFFF</color>
+    <color name="pink_pastel_dark">#E87A90</color>
+    <color name="pink_pastel_light">#FADCE2</color>
     <color name="priority_high_bg">#FADADD</color>
-    <color name="priority_high_text">#D32F2F</color>
-    <color name="priority_low_bg">#E3F2FD</color>
-    <color name="priority_low_text">#1976D2</color>
-    <color name="priority_medium_bg">#FCE4B8</color>
-    <color name="priority_medium_text">#E65100</color>
-    <color name="text_primary">#333333</color>
-    <color name="text_secondary">#757575</color>
+    <color name="priority_high_text">#D94862</color>
+    <color name="priority_low_bg">#E8E0F7</color>
+    <color name="priority_low_text">#684A9B</color>
+    <color name="priority_medium_bg">#FFF0CC</color>
+    <color name="priority_medium_text">#9A6700</color>
+    <color name="text_primary">#1E1B2E</color>
+    <color name="text_secondary">#6A647A</color>
     <color name="white">#FFFFFF</color>
-    <color name="yellow_pastel_bg">#FDFAF3</color>
-    <color name="yellow_pastel_light">#FFF5D6</color>
-    <color name="yellow_pastel_warm">#FCE4B8</color>
-    <string name="app_name">studyNest</string>
+    <color name="yellow_pastel_bg">#FDFBF5</color>
+    <color name="yellow_pastel_light">#FFF6D6</color>
+    <color name="yellow_pastel_warm">#F3EAD2</color>
+    <string name="app_name">StudyNest</string>
     <string name="gcm_defaultSenderId" translatable="false">866781474553</string>
     <string name="google_api_key" translatable="false">AIzaSyD8DfLbUmuvNzlLnR88HY58RSC5fdOWhMM</string>
     <string name="google_app_id" translatable="false">1:866781474553:android:9810829f19d63089b73c28</string>

@@ -25,11 +25,14 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.studynest.LoginActivity;
 import com.example.studynest.MainActivity;
 import com.example.studynest.R;
 import com.example.studynest.ThongBaoActivity;
+import com.example.studynest.util.AuthValidator;
+import com.example.studynest.util.AvatarStore;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -53,19 +56,14 @@ public class SettingsFragment extends Fragment {
 
     private boolean isDarkMode = false;
     private boolean isNotificationEnabled = true;
-    private static Bitmap selectedAvatarBitmap = null;
-
     private final ActivityResultLauncher<String> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null && isAdded()) {
                     try {
-                        Bitmap bitmap = decodeSampledBitmap(uri, 512, 512);
+                        // Lưu ra file theo tài khoản → tắt app vẫn còn, đổi tài khoản không bị lẫn
+                        Bitmap bitmap = AvatarStore.luuTuUri(requireContext(), getUidHienTai(), uri);
                         if (bitmap != null && ivAvatar != null) {
-                            selectedAvatarBitmap = bitmap;
-                            ivAvatar.setImageTintList(null);
-                            ivAvatar.setPadding(0, 0, 0, 0);
-                            ivAvatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                            ivAvatar.setImageBitmap(bitmap);
+                            hienAnhDaiDien(bitmap);
                             Toast.makeText(requireContext(), "Đã đổi ảnh đại diện!", Toast.LENGTH_SHORT).show();
                         }
                     } catch (Exception e) {
@@ -74,32 +72,27 @@ public class SettingsFragment extends Fragment {
                 }
             });
 
-    @Nullable
-    private Bitmap decodeSampledBitmap(android.net.Uri uri, int reqWidth, int reqHeight) throws Exception {
-        BitmapFactory.Options bounds = new BitmapFactory.Options();
-        bounds.inJustDecodeBounds = true;
-        try (InputStream inBounds = requireContext().getContentResolver().openInputStream(uri)) {
-            if (inBounds == null) {
-                return null;
-            }
-            BitmapFactory.decodeStream(inBounds, null, bounds);
-        }
-        int inSampleSize = 1;
-        if (bounds.outHeight > reqHeight || bounds.outWidth > reqWidth) {
-            int halfH = bounds.outHeight / 2;
-            int halfW = bounds.outWidth / 2;
-            while ((halfH / inSampleSize) >= reqHeight && (halfW / inSampleSize) >= reqWidth) {
-                inSampleSize *= 2;
-            }
-        }
-        BitmapFactory.Options opts = new BitmapFactory.Options();
-        opts.inSampleSize = inSampleSize;
-        try (InputStream inDecode = requireContext().getContentResolver().openInputStream(uri)) {
-            if (inDecode == null) {
-                return null;
-            }
-            return BitmapFactory.decodeStream(inDecode, null, opts);
-        }
+    /** Xin quyền thông báo khi người dùng bật công tắc Thông báo (Android 13+). */
+    private final ActivityResultLauncher<String> notiPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (!isAdded()) return;
+                if (!granted) {
+                    Toast.makeText(requireContext(),
+                            "Bạn chưa cấp quyền thông báo. Hãy bật trong Cài đặt hệ thống > Ứng dụng > StudyNest > Thông báo.",
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+
+    private static String getUidHienTai() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        return user != null ? user.getUid() : "guest";
+    }
+
+    private void hienAnhDaiDien(Bitmap bitmap) {
+        ivAvatar.setImageTintList(null);
+        ivAvatar.setPadding(0, 0, 0, 0);
+        ivAvatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        ivAvatar.setImageBitmap(bitmap);
     }
 
     @Nullable
@@ -157,11 +150,9 @@ public class SettingsFragment extends Fragment {
         tvUserName.setText(name);
         tvUserEmail.setText(email);
 
-        if (selectedAvatarBitmap != null) {
-            ivAvatar.setImageTintList(null);
-            ivAvatar.setPadding(0, 0, 0, 0);
-            ivAvatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            ivAvatar.setImageBitmap(selectedAvatarBitmap);
+        Bitmap savedAvatar = AvatarStore.doc(requireContext(), getUidHienTai());
+        if (savedAvatar != null) {
+            hienAnhDaiDien(savedAvatar);
         }
 
         SharedPreferences prefs = requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE);
@@ -188,17 +179,21 @@ public class SettingsFragment extends Fragment {
         cardAccountInfo.setOnClickListener(editProfileListener);
 
         swDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked == isDarkMode) return;
             isDarkMode = isChecked;
-            if (isAdded()) {
-                requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
-                        .edit().putBoolean("is_dark_mode", isDarkMode).apply();
-                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
-                        isDarkMode ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-                                : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-                );
-                applyThemeColors(rootView, isDarkMode);
-            }
+
+            if (!isAdded()) return;
+
+            requireContext().getSharedPreferences(
+                            "app_settings", Context.MODE_PRIVATE
+                    ).edit()
+                    .putBoolean("is_dark_mode", isDarkMode)
+                    .apply();
+
+            AppCompatDelegate.setDefaultNightMode(
+                    isDarkMode
+                            ? AppCompatDelegate.MODE_NIGHT_YES
+                            : AppCompatDelegate.MODE_NIGHT_NO
+            );
         });
 
         if (swNotification != null) {
@@ -208,6 +203,14 @@ public class SettingsFragment extends Fragment {
                 if (isAdded()) {
                     requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
                             .edit().putBoolean("is_notification_enabled", isNotificationEnabled).apply();
+                    if (isNotificationEnabled
+                            && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
+                            && androidx.core.content.ContextCompat.checkSelfPermission(requireContext(),
+                            android.Manifest.permission.POST_NOTIFICATIONS)
+                            != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        notiPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+                    }
+                    // Bật: đặt lại lịch nhắc; Tắt: hủy toàn bộ lịch nhắc
                     ThongBaoActivity.dongBoLichNhacTuDatabase(requireContext());
                     Toast.makeText(requireContext(),
                             isNotificationEnabled ? "Đã bật thông báo" : "Đã tắt thông báo",
@@ -223,6 +226,7 @@ public class SettingsFragment extends Fragment {
                 }
             });
         }
+
 
         View.OnClickListener aboutListener = v -> showAboutDialog();
         itemSettingsAbout.setOnClickListener(aboutListener);
@@ -251,6 +255,10 @@ public class SettingsFragment extends Fragment {
                 .setTitle("Đăng xuất")
                 .setMessage("Bạn có chắc chắn muốn đăng xuất không?")
                 .setPositiveButton("Đăng xuất", (dialog, which) -> {
+                    // Hủy lịch nhắc của tài khoản cũ để không bắn thông báo cho người khác
+                    if (isAdded()) {
+                        ThongBaoActivity.huyTatCaLichNhac(requireContext());
+                    }
                     try {
                         FirebaseAuth.getInstance().signOut();
                     } catch (Exception ignored) {}
@@ -272,8 +280,15 @@ public class SettingsFragment extends Fragment {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_edit_profile, null);
         TextView tvLoginHint = dialogView.findViewById(R.id.tv_dialog_login_hint);
         EditText edtName = dialogView.findViewById(R.id.edt_dialog_name);
+        EditText edtCurrentPassword = dialogView.findViewById(R.id.edt_dialog_current_password);
         EditText edtPassword = dialogView.findViewById(R.id.edt_dialog_password);
         EditText edtConfirmPassword = dialogView.findViewById(R.id.edt_dialog_confirm_password);
+        com.google.android.material.textfield.TextInputLayout tilCurrent =
+                dialogView.findViewById(R.id.til_dialog_current_password);
+        com.google.android.material.textfield.TextInputLayout tilPassword =
+                dialogView.findViewById(R.id.til_dialog_password);
+        com.google.android.material.textfield.TextInputLayout tilConfirm =
+                dialogView.findViewById(R.id.til_dialog_confirm_password);
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         String currentEmail = user != null && user.getEmail() != null ? user.getEmail() : "";
@@ -285,50 +300,104 @@ public class SettingsFragment extends Fragment {
             tvLoginHint.setText("Tài khoản đăng nhập: " + currentEmail);
         }
 
-        new AlertDialog.Builder(requireContext())
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
                 .setView(dialogView)
-                .setPositiveButton("Lưu", (dialog, which) -> {
-                    if (!isAdded()) return;
-                    String newName = edtName.getText().toString().trim();
-                    String newPassword = edtPassword.getText().toString();
-                    String confirmPassword = edtConfirmPassword.getText().toString();
-
-                    String uid = user != null ? user.getUid() : "guest";
-
-                    if (!newName.isEmpty()) {
-                        tvUserName.setText(newName);
-                        SharedPreferences prefs = requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE);
-                        prefs.edit().putString("user_name_" + uid, newName).apply();
-                    }
-
-                    if (!newPassword.isEmpty()) {
-                        if (newPassword.length() < 6) {
-                            Toast.makeText(requireContext(), "Mật khẩu phải có ít nhất 6 ký tự!", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        if (!newPassword.equals(confirmPassword)) {
-                            Toast.makeText(requireContext(), "Mật khẩu xác nhận không khớp!", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        if (user != null) {
-                            user.updatePassword(newPassword)
-                                    .addOnCompleteListener(task -> {
-                                        if (isAdded()) {
-                                            if (task.isSuccessful()) {
-                                                Toast.makeText(requireContext(), "Đã đổi mật khẩu thành công!", Toast.LENGTH_SHORT).show();
-                                            } else {
-                                                String err = task.getException() != null ? task.getException().getMessage() : "Không thể đổi mật khẩu!";
-                                                Toast.makeText(requireContext(), err, Toast.LENGTH_LONG).show();
-                                            }
-                                        }
-                                    });
-                        }
-                    }
-
-                    Toast.makeText(requireContext(), "Đã cập nhật thông tin!", Toast.LENGTH_SHORT).show();
-                })
+                .setPositiveButton("Lưu", null) // gắn xử lý sau để dialog KHÔNG tự đóng khi nhập sai
                 .setNegativeButton("Hủy", null)
-                .show();
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (!isAdded()) return;
+            tilCurrent.setError(null);
+            tilPassword.setError(null);
+            tilConfirm.setError(null);
+
+            String newName = edtName.getText().toString().trim();
+            String currentPassword = edtCurrentPassword.getText().toString();
+            String newPassword = edtPassword.getText().toString();
+            String confirmPassword = edtConfirmPassword.getText().toString();
+            boolean doiMatKhau = !newPassword.isEmpty() || !confirmPassword.isEmpty();
+
+            // 1. KIỂM TRA TẤT CẢ trước, chưa lưu gì cả
+            if (newName.isEmpty()) {
+                edtName.setError("Tên hiển thị không được để trống.");
+                edtName.requestFocus();
+                return;
+            }
+            if (doiMatKhau) {
+                if (currentPassword.isEmpty()) {
+                    tilCurrent.setError("Nhập mật khẩu hiện tại để xác nhận.");
+                    edtCurrentPassword.requestFocus();
+                    return;
+                }
+                // Dùng CHUNG quy tắc với Đăng ký / Đăng nhập (AuthValidator)
+                String pwError = AuthValidator.validatePassword(newPassword);
+                if (pwError != null) {
+                    tilPassword.setError(pwError);
+                    edtPassword.requestFocus();
+                    return;
+                }
+                String confirmError = AuthValidator.validateConfirmPassword(newPassword, confirmPassword);
+                if (confirmError != null) {
+                    tilConfirm.setError(confirmError);
+                    edtConfirmPassword.requestFocus();
+                    return;
+                }
+                if (newPassword.equals(currentPassword)) {
+                    tilPassword.setError("Mật khẩu mới phải khác mật khẩu hiện tại.");
+                    edtPassword.requestFocus();
+                    return;
+                }
+            }
+
+            // 2. Hợp lệ hết → mới lưu tên
+            String uid = getUidHienTai();
+            tvUserName.setText(newName);
+            requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+                    .edit().putString("user_name_" + uid, newName).apply();
+
+            if (!doiMatKhau || user == null) {
+                Toast.makeText(requireContext(), "Đã cập nhật thông tin!", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+                return;
+            }
+
+            // 3. Đổi mật khẩu: xác thực lại bằng mật khẩu hiện tại rồi mới đổi (Firebase yêu cầu)
+            View btnSave = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            btnSave.setEnabled(false);
+            com.google.firebase.auth.AuthCredential credential =
+                    com.google.firebase.auth.EmailAuthProvider.getCredential(currentEmail, currentPassword);
+            user.reauthenticate(credential)
+                    .continueWithTask(t -> {
+                        if (!t.isSuccessful()) {
+                            throw t.getException() != null ? t.getException() : new Exception("reauth");
+                        }
+                        return user.updatePassword(newPassword);
+                    })
+                    .addOnCompleteListener(task -> {
+                        if (!isAdded()) return;
+                        btnSave.setEnabled(true);
+                        if (task.isSuccessful()) {
+                            // Chỉ báo thành công SAU KHI Firebase xác nhận
+                            Toast.makeText(requireContext(), "Đã cập nhật tên và đổi mật khẩu thành công!", Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
+                        } else {
+                            Exception e = task.getException();
+                            if (e instanceof com.google.firebase.auth.FirebaseAuthInvalidCredentialsException) {
+                                tilCurrent.setError("Mật khẩu hiện tại không đúng.");
+                                edtCurrentPassword.requestFocus();
+                            } else if (e instanceof com.google.firebase.FirebaseNetworkException) {
+                                Toast.makeText(requireContext(), "Không có kết nối mạng. Vui lòng thử lại.", Toast.LENGTH_LONG).show();
+                            } else if (e instanceof com.google.firebase.FirebaseTooManyRequestsException) {
+                                Toast.makeText(requireContext(), "Thử quá nhiều lần. Vui lòng đợi một lúc.", Toast.LENGTH_LONG).show();
+                            } else {
+                                Toast.makeText(requireContext(), "Không thể đổi mật khẩu. Vui lòng thử lại.", Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    });
+        }));
+
+        dialog.show();
     }
 
     private void applyThemeColors(View rootView, boolean isDarkMode) {
@@ -348,7 +417,7 @@ public class SettingsFragment extends Fragment {
         ImageView ivArrowAccount = rootView.findViewById(R.id.iv_arrow_account);
         ImageView ivArrowAbout = rootView.findViewById(R.id.iv_arrow_about);
         View divider1 = rootView.findViewById(R.id.divider1);
-        View divider2 = rootView.findViewById(R.id.divider2);
+        View dividerAbout = rootView.findViewById(R.id.divider_about);
         View divider3 = rootView.findViewById(R.id.divider3);
 
         int bgColor = isDarkMode ? Color.parseColor("#121212") : Color.parseColor("#FDFAF3");
@@ -368,6 +437,7 @@ public class SettingsFragment extends Fragment {
         if (tvNotificationTitle != null) tvNotificationTitle.setTextColor(textPrimaryColor);
         if (tvAboutTitle != null) tvAboutTitle.setTextColor(textPrimaryColor);
 
+
         if (ivDarkModeIcon != null) {
             ivDarkModeIcon.setImageTintList(ColorStateList.valueOf(
                     isDarkMode ? Color.parseColor("#FFD54F") : Color.parseColor("#090510")
@@ -385,7 +455,7 @@ public class SettingsFragment extends Fragment {
         }
 
         if (divider1 != null) divider1.setBackgroundColor(dividerColor);
-        if (divider2 != null) divider2.setBackgroundColor(dividerColor);
+        if (dividerAbout != null) dividerAbout.setBackgroundColor(dividerColor);
         if (divider3 != null) divider3.setBackgroundColor(dividerColor);
     }
 }
