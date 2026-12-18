@@ -190,12 +190,24 @@ public class StudyNestDbHelper extends SQLiteOpenHelper {
         values.put(COL_TASK_PRIORITY, priority);
         values.put(COL_TASK_CATEGORY, category);
         int rows = db.update(TABLE_TASKS, values, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
+        if (rows > 0) {
+            try {
+                db.delete("dismissed_notifications", "task_id = ?", new String[]{String.valueOf(taskId)});
+                db.delete("notifications", "task_id = ?", new String[]{String.valueOf(taskId)});
+            } catch (Exception ignored) {}
+        }
         return rows > 0;
     }
 
     public boolean deleteTask(long taskId) {
         SQLiteDatabase db = getWritableDatabase();
         int rows = db.delete(TABLE_TASKS, COL_TASK_ID + " = ?", new String[]{String.valueOf(taskId)});
+        if (rows > 0) {
+            try {
+                db.delete("dismissed_notifications", "task_id = ?", new String[]{String.valueOf(taskId)});
+                db.delete("notifications", "task_id = ?", new String[]{String.valueOf(taskId)});
+            } catch (Exception ignored) {}
+        }
         return rows > 0;
     }
 

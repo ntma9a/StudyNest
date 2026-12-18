@@ -25,14 +25,18 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.studynest.LoginActivity;
 import com.example.studynest.MainActivity;
 import com.example.studynest.R;
 import com.example.studynest.ThongBaoActivity;
+import com.example.studynest.util.AuthValidator;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import android.util.Base64;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 
 /**
@@ -66,7 +70,16 @@ public class SettingsFragment extends Fragment {
                             ivAvatar.setPadding(0, 0, 0, 0);
                             ivAvatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
                             ivAvatar.setImageBitmap(bitmap);
-                            Toast.makeText(requireContext(), "Đã đổi ảnh đại diện!", Toast.LENGTH_SHORT).show();
+
+                            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+                            String uid = user != null ? user.getUid() : "guest";
+                            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                            bitmap.compress(Bitmap.CompressFormat.JPEG, 85, baos);
+                            String encoded = Base64.encodeToString(baos.toByteArray(), Base64.DEFAULT);
+                            requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+                                    .edit().putString("avatar_base64_" + uid, encoded).apply();
+
+                            Toast.makeText(requireContext(), "Đã lưu ảnh đại diện!", Toast.LENGTH_SHORT).show();
                         }
                     } catch (Exception e) {
                         Toast.makeText(requireContext(), "Không thể tải ảnh từ máy!", Toast.LENGTH_SHORT).show();
@@ -135,9 +148,10 @@ public class SettingsFragment extends Fragment {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         String name = "Người dùng";
         String email = "chuadangnhap@gmail.com";
+        String uid = "guest";
 
         if (user != null) {
-            String uid = user.getUid();
+            uid = user.getUid();
             SharedPreferences prefs = requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE);
             String savedName = prefs.getString("user_name_" + uid, null);
 
@@ -156,6 +170,20 @@ public class SettingsFragment extends Fragment {
 
         tvUserName.setText(name);
         tvUserEmail.setText(email);
+
+        if (selectedAvatarBitmap == null) {
+            SharedPreferences prefs = requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE);
+            String savedBase64 = prefs.getString("avatar_base64_" + uid, null);
+            if (savedBase64 != null) {
+                try {
+                    byte[] decodedBytes = Base64.decode(savedBase64, Base64.DEFAULT);
+                    Bitmap decodedBmp = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);
+                    if (decodedBmp != null) {
+                        selectedAvatarBitmap = decodedBmp;
+                    }
+                } catch (Exception ignored) {}
+            }
+        }
 
         if (selectedAvatarBitmap != null) {
             ivAvatar.setImageTintList(null);
@@ -188,17 +216,21 @@ public class SettingsFragment extends Fragment {
         cardAccountInfo.setOnClickListener(editProfileListener);
 
         swDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked == isDarkMode) return;
             isDarkMode = isChecked;
-            if (isAdded()) {
-                requireContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
-                        .edit().putBoolean("is_dark_mode", isDarkMode).apply();
-                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
-                        isDarkMode ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-                                : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-                );
-                applyThemeColors(rootView, isDarkMode);
-            }
+
+            if (!isAdded()) return;
+
+            requireContext().getSharedPreferences(
+                            "app_settings", Context.MODE_PRIVATE
+                    ).edit()
+                    .putBoolean("is_dark_mode", isDarkMode)
+                    .apply();
+
+            AppCompatDelegate.setDefaultNightMode(
+                    isDarkMode
+                            ? AppCompatDelegate.MODE_NIGHT_YES
+                            : AppCompatDelegate.MODE_NIGHT_NO
+            );
         });
 
         if (swNotification != null) {
@@ -222,6 +254,23 @@ public class SettingsFragment extends Fragment {
                     swNotification.toggle();
                 }
             });
+        }
+
+        // Công tắc "Thông báo email"
+        SwitchCompat swEmailNotification = rootView.findViewById(R.id.sw_email_notification);
+        View itemEmailNotification = rootView.findViewById(R.id.item_settings_email_notification);
+        if (swEmailNotification != null) {
+            swEmailNotification.setChecked(ThongBaoActivity.isThongBaoEmailDangBat(requireContext()));
+            swEmailNotification.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                if (!isAdded()) return;
+                ThongBaoActivity.setThongBaoEmail(requireContext(), isChecked);
+                Toast.makeText(requireContext(),
+                        isChecked ? "Đã bật gửi thông báo qua email" : "Đã tắt gửi thông báo qua email",
+                        Toast.LENGTH_SHORT).show();
+            });
+            if (itemEmailNotification != null) {
+                itemEmailNotification.setOnClickListener(v -> swEmailNotification.toggle());
+            }
         }
 
         View.OnClickListener aboutListener = v -> showAboutDialog();
@@ -302,12 +351,14 @@ public class SettingsFragment extends Fragment {
                     }
 
                     if (!newPassword.isEmpty()) {
-                        if (newPassword.length() < 6) {
-                            Toast.makeText(requireContext(), "Mật khẩu phải có ít nhất 6 ký tự!", Toast.LENGTH_SHORT).show();
+                        String passwordError = AuthValidator.validatePassword(newPassword);
+                        if (passwordError != null) {
+                            Toast.makeText(requireContext(), passwordError, Toast.LENGTH_LONG).show();
                             return;
                         }
-                        if (!newPassword.equals(confirmPassword)) {
-                            Toast.makeText(requireContext(), "Mật khẩu xác nhận không khớp!", Toast.LENGTH_SHORT).show();
+                        String confirmError = AuthValidator.validateConfirmPassword(newPassword, confirmPassword);
+                        if (confirmError != null) {
+                            Toast.makeText(requireContext(), confirmError, Toast.LENGTH_LONG).show();
                             return;
                         }
                         if (user != null) {
@@ -367,6 +418,10 @@ public class SettingsFragment extends Fragment {
         if (tvDarkModeTitle != null) tvDarkModeTitle.setTextColor(textPrimaryColor);
         if (tvNotificationTitle != null) tvNotificationTitle.setTextColor(textPrimaryColor);
         if (tvAboutTitle != null) tvAboutTitle.setTextColor(textPrimaryColor);
+        TextView tvEmailNotiTitle = rootView.findViewById(R.id.tv_email_notification_title);
+        if (tvEmailNotiTitle != null) tvEmailNotiTitle.setTextColor(textPrimaryColor);
+        View dividerEmail = rootView.findViewById(R.id.divider_email);
+        if (dividerEmail != null) dividerEmail.setBackgroundColor(dividerColor);
 
         if (ivDarkModeIcon != null) {
             ivDarkModeIcon.setImageTintList(ColorStateList.valueOf(

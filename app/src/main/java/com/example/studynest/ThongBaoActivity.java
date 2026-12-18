@@ -10,6 +10,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -24,6 +25,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -33,8 +35,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.example.studynest.data.StudyNestDbHelper;
+import com.example.studynest.util.EmailSender;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -53,6 +57,14 @@ public class ThongBaoActivity extends AppCompatActivity {
 
     private static final String PREF_SETTINGS = "app_settings";
     private static final String KEY_NOTI_ENABLED = "is_notification_enabled";
+
+    // ===== Thông báo về tin nhắn email =====
+    private static final String CHANNEL_EMAIL_ID = "studynest_email_channel";
+    private static final String KEY_EMAIL_NOTI_ENABLED = "is_email_notification_enabled";
+    /** task_id = -2 đánh dấu đây là thông báo email (task_id = -1 là thông báo TKB). */
+    public static final int EMAIL_TASK_ID = -2;
+    /** Tiền tố user_id dùng khi người dùng chưa đăng nhập (vd: quên mật khẩu). */
+    private static final String EMAIL_KEY_PREFIX = "email:";
 
     private ImageButton btnBackNoti;
     private ImageButton btnClearNoti;
@@ -88,6 +100,7 @@ public class ThongBaoActivity extends AppCompatActivity {
         btnClearNoti = findViewById(R.id.btn_clear_noti);
         llNotificationList = findViewById(R.id.ll_notification_list);
 
+        apDungMauGiaoDien();
         dongBoLichNhacTuDatabase(this);
         taiDanhSachTuSQLite();
         hienThiDanhSachThongBao();
@@ -97,6 +110,7 @@ public class ThongBaoActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        apDungMauGiaoDien();
         dongBoLichNhacTuDatabase(this);
         taiDanhSachTuSQLite();
         hienThiDanhSachThongBao();
@@ -137,13 +151,73 @@ public class ThongBaoActivity extends AppCompatActivity {
         danhSachThongBao.addAll(layDanhSachThongBaoDB(this, getCurrentUserId()));
     }
 
+    // ================= ĐỒNG BỘ CHẾ ĐỘ TỐI / SÁNG =================
+    // Đọc đúng công tắc "Chế độ tối" trong Cài đặt (app_settings / is_dark_mode)
+    // rồi tô màu cho toàn màn hình, để không bị lẫn màu sáng/tối.
+
+    private boolean isDarkMode() {
+        return getSharedPreferences(PREF_SETTINGS, Context.MODE_PRIVATE)
+                .getBoolean("is_dark_mode", false);
+    }
+
+    private int mauNen()       { return Color.parseColor(isDarkMode() ? "#12111A" : "#FDFBF5"); }
+    private int mauThe()       { return Color.parseColor(isDarkMode() ? "#1C1A29" : "#FFFFFF"); }
+    private int mauChuChinh()  { return Color.parseColor(isDarkMode() ? "#F4F2FA" : "#1E1B2E"); }
+    private int mauChuPhu()    { return Color.parseColor(isDarkMode() ? "#B2AEC4" : "#6A647A"); }
+    private int mauDuongKe()   { return Color.parseColor(isDarkMode() ? "#352C52" : "#F3EAD2"); }
+    private int mauNenIcon()   { return Color.parseColor(isDarkMode() ? "#2E244D" : "#FADCE2"); }
+    private int mauNutXoa()    { return Color.parseColor(isDarkMode() ? "#26203B" : "#FFF6D6"); }
+
+    private void apDungMauGiaoDien() {
+        View root = findViewById(R.id.layout_root_noti);
+        if (root != null) root.setBackgroundColor(mauNen());
+        getWindow().getDecorView().setBackgroundColor(mauNen());
+
+        TextView tvHeader = findViewById(R.id.tv_noti_header);
+        if (tvHeader != null) tvHeader.setTextColor(mauChuChinh());
+
+        ImageButton back = findViewById(R.id.btn_back_noti);
+        if (back != null) back.setImageTintList(ColorStateList.valueOf(mauChuChinh()));
+
+        ImageButton clear = findViewById(R.id.btn_clear_noti);
+        if (clear != null) {
+            clear.setBackgroundTintList(ColorStateList.valueOf(mauNutXoa()));
+            clear.setImageTintList(ColorStateList.valueOf(mauChuChinh()));
+        }
+
+        // Icon thanh trạng thái: chữ tối trên nền sáng, chữ sáng trên nền tối
+        new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(!isDarkMode());
+    }
+
+    private void toMauItem(View itemView) {
+        View itemRoot = itemView.findViewById(R.id.layout_item_noti);
+        if (itemRoot == null) itemRoot = itemView;
+        itemRoot.setBackgroundColor(mauThe());
+
+        TextView tvTitle = itemView.findViewById(R.id.tv_noti_title);
+        TextView tvBody = itemView.findViewById(R.id.tv_noti_body);
+        TextView tvTime = itemView.findViewById(R.id.tv_noti_time);
+        ImageView ivIcon = itemView.findViewById(R.id.iv_noti_icon);
+        View divider = itemView.findViewById(R.id.view_noti_divider);
+
+        if (tvTitle != null) tvTitle.setTextColor(mauChuChinh());
+        if (tvBody != null) tvBody.setTextColor(mauChuPhu());
+        if (tvTime != null) tvTime.setTextColor(mauChuPhu());
+        if (divider != null) divider.setBackgroundColor(mauDuongKe());
+        if (ivIcon != null) {
+            ivIcon.setBackgroundTintList(ColorStateList.valueOf(mauNenIcon()));
+            ivIcon.setImageTintList(ColorStateList.valueOf(mauChuChinh()));
+        }
+    }
+
     private void hienThiDanhSachThongBao() {
         llNotificationList.removeAllViews();
 
         if (danhSachThongBao.isEmpty()) {
             TextView tvEmpty = new TextView(this);
             tvEmpty.setText("Chưa có thông báo nào");
-            tvEmpty.setTextColor(Color.GRAY);
+            tvEmpty.setTextColor(mauChuPhu());
             tvEmpty.setTextSize(14f);
             tvEmpty.setGravity(Gravity.CENTER);
             int pad = (int) (32 * getResources().getDisplayMetrics().density);
@@ -165,10 +239,20 @@ public class ThongBaoActivity extends AppCompatActivity {
             tvTitle.setText(item.title);
             tvBody.setText(item.body);
             tvTime.setText(item.time);
+            toMauItem(itemView);
 
-            itemView.setOnClickListener(v ->
-                    banThongBaoHeThong(ThongBaoActivity.this, item.title, item.body)
-            );
+            if (item.taskId == EMAIL_TASK_ID) {
+                ImageView ivIcon = itemView.findViewById(R.id.iv_noti_icon);
+                if (ivIcon != null) {
+                    ivIcon.setImageResource(R.drawable.ic_email);
+                    ivIcon.setContentDescription("Thông báo email");
+                }
+                itemView.setOnClickListener(v -> moHopThuEmail(ThongBaoActivity.this));
+            } else {
+                itemView.setOnClickListener(v ->
+                        banThongBaoHeThong(ThongBaoActivity.this, item.title, item.body)
+                );
+            }
 
             itemView.setOnLongClickListener(v -> {
                 new AlertDialog.Builder(ThongBaoActivity.this)
@@ -250,14 +334,18 @@ public class ThongBaoActivity extends AppCompatActivity {
                     String timeStr = (dueTime != null && !dueTime.trim().isEmpty())
                             ? dueTime.trim()
                             : formatGioPhut(deadlineMillis);
-                    luuThongBaoTaskNeuChuaCo(
+                    String overdueBody = "Ghi chú/công việc \"" + title + "\" (" + dueDate + ") đã quá hạn nhưng chưa hoàn thành.";
+                    boolean moi = luuThongBaoTaskNeuChuaCo(
                             db,
                             uid,
                             taskId,
                             "Công việc quá hạn",
-                            "Ghi chú/công việc \"" + title + "\" (" + dueDate + ") đã quá hạn nhưng chưa hoàn thành.",
+                            overdueBody,
                             timeStr
                     );
+                    if (moi) {
+                        guiEmailNeuDangBat(context, "Công việc quá hạn", overdueBody, null);
+                    }
                 } else {
                     datLichNhacGhiChu(context, uid, taskId, title, deadlineMillis, false, false);
                 }
@@ -288,14 +376,18 @@ public class ThongBaoActivity extends AppCompatActivity {
         long now = System.currentTimeMillis();
         if (deadlineMillis <= now) {
             huyLichNhacGhiChu(context, taskId);
-            luuThongBaoTaskNeuChuaCo(
+            String overdueBody = "Ghi chú/công việc \"" + taskTitle + "\" đã quá hạn nhưng chưa hoàn thành.";
+            boolean moi = luuThongBaoTaskNeuChuaCo(
                     db,
                     userId,
                     taskId,
                     "Công việc quá hạn",
-                    "Ghi chú/công việc \"" + taskTitle + "\" đã quá hạn nhưng chưa hoàn thành.",
+                    overdueBody,
                     formatGioPhut(now)
             );
+            if (moi) {
+                guiEmailNeuDangBat(context, "Công việc quá hạn", overdueBody, null);
+            }
             return;
         }
 
@@ -369,10 +461,11 @@ public class ThongBaoActivity extends AppCompatActivity {
         return exists;
     }
 
-    private static void luuThongBaoTaskNeuChuaCo(SQLiteDatabase db, String userId, int taskId,
-                                                 String title, String body, String time) {
+    /** @return true nếu vừa thêm thông báo mới (chưa có trước đó). */
+    private static boolean luuThongBaoTaskNeuChuaCo(SQLiteDatabase db, String userId, int taskId,
+                                                    String title, String body, String time) {
         if (taskId <= 0 || daTonTaiThongBaoChoTask(db, taskId)) {
-            return;
+            return false;
         }
         ContentValues values = new ContentValues();
         values.put("user_id", (userId == null || userId.trim().isEmpty()) ? "guest" : userId.trim());
@@ -380,7 +473,7 @@ public class ThongBaoActivity extends AppCompatActivity {
         values.put("body", body);
         values.put("time", time);
         values.put("task_id", taskId);
-        db.insert(TABLE_NOTIFICATIONS, null, values);
+        return db.insert(TABLE_NOTIFICATIONS, null, values) != -1;
     }
 
     private static boolean isTaskChuaHoanThanh(SQLiteDatabase db, int taskId) {
@@ -410,8 +503,8 @@ public class ThongBaoActivity extends AppCompatActivity {
 
         Cursor cursor = db.rawQuery(
                 "SELECT id, title, body, time, task_id FROM " + TABLE_NOTIFICATIONS
-                        + " WHERE user_id = ? ORDER BY id DESC",
-                new String[]{userId}
+                        + " WHERE user_id = ? OR user_id = ? ORDER BY id DESC",
+                new String[]{userId, getEmailKeyHienTai()}
         );
         while (cursor.moveToNext()) {
             list.add(new ThongBaoItem(
@@ -437,7 +530,8 @@ public class ThongBaoActivity extends AppCompatActivity {
         StudyNestDbHelper helper = new StudyNestDbHelper(context);
         SQLiteDatabase db = helper.getWritableDatabase();
         taoBangNotificationsNeuChuaCo(db);
-        db.delete(TABLE_NOTIFICATIONS, "user_id = ?", new String[]{userId});
+        db.delete(TABLE_NOTIFICATIONS, "user_id = ? OR user_id = ?",
+                new String[]{userId, getEmailKeyHienTai()});
     }
 
     private static long parseTaskDeadlineMillis(String dueDate, String dueTime) {
@@ -632,6 +726,157 @@ public class ThongBaoActivity extends AppCompatActivity {
         }
     }
 
+    // =====================================================================
+    //  THÔNG BÁO VỀ TIN NHẮN EMAIL
+    //  Gọi ThongBaoActivity.themThongBaoEmail(...) ở bất kỳ chỗ nào app vừa
+    //  gửi một email cho người dùng (quên mật khẩu, xác thực tài khoản...).
+    // =====================================================================
+
+    public static boolean isThongBaoEmailDangBat(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREF_SETTINGS, Context.MODE_PRIVATE);
+        return prefs.getBoolean(KEY_EMAIL_NOTI_ENABLED, true);
+    }
+
+    /** Gửi nội dung thông báo tới email của người dùng nếu đang bật "Gửi thông báo qua email". */
+    public static void guiEmailNeuDangBat(Context context, String title, String body, Runnable onDone) {
+        if (context == null || !isThongBaoEmailDangBat(context)) {
+            if (onDone != null) onDone.run();
+            return;
+        }
+        EmailSender.guiThongBaoQuaEmail(EmailSender.layEmailNguoiDung(), title, body, onDone);
+    }
+
+    public static void setThongBaoEmail(Context context, boolean enabled) {
+        context.getSharedPreferences(PREF_SETTINGS, Context.MODE_PRIVATE)
+                .edit().putBoolean(KEY_EMAIL_NOTI_ENABLED, enabled).apply();
+    }
+
+    /**
+     * Lưu một thông báo email vào danh sách Thông báo và hiện thông báo hệ thống.
+     *
+     * @param emailNhan địa chỉ email vừa nhận thư (dùng để gắn thông báo đúng người
+     *                  khi người dùng chưa đăng nhập, ví dụ lúc quên mật khẩu)
+     */
+    public static void themThongBaoEmail(Context context, String emailNhan, String title, String body) {
+        if (context == null || !isThongBaoEmailDangBat(context)) return;
+        Context appContext = context.getApplicationContext();
+
+        String owner = xacDinhChuThongBaoEmail(emailNhan);
+
+        try {
+            StudyNestDbHelper helper = new StudyNestDbHelper(appContext);
+            SQLiteDatabase db = helper.getWritableDatabase();
+            taoBangNotificationsNeuChuaCo(db);
+            ContentValues values = new ContentValues();
+            values.put("user_id", owner);
+            values.put("title", title);
+            values.put("body", body);
+            values.put("time", formatGioPhut(System.currentTimeMillis()));
+            values.put("task_id", EMAIL_TASK_ID);
+            db.insert(TABLE_NOTIFICATIONS, null, values);
+        } catch (Exception ignored) {
+        }
+
+        banThongBaoEmailHeThong(appContext, title, body);
+    }
+
+    /** Đã đăng nhập đúng email đó → lưu theo uid; chưa đăng nhập → lưu theo "email:<địa chỉ>". */
+    private static String xacDinhChuThongBaoEmail(String emailNhan) {
+        String email = emailNhan == null ? "" : emailNhan.trim().toLowerCase(Locale.ROOT);
+        try {
+            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+            if (user != null && user.getEmail() != null
+                    && (email.isEmpty() || user.getEmail().trim().equalsIgnoreCase(email))) {
+                return user.getUid();
+            }
+        } catch (Exception ignored) {
+        }
+        return email.isEmpty() ? "guest" : EMAIL_KEY_PREFIX + email;
+    }
+
+    private static String getEmailKeyHienTai() {
+        try {
+            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+            if (user != null && user.getEmail() != null && !user.getEmail().trim().isEmpty()) {
+                return EMAIL_KEY_PREFIX + user.getEmail().trim().toLowerCase(Locale.ROOT);
+            }
+        } catch (Exception ignored) {
+        }
+        return EMAIL_KEY_PREFIX; // không khớp với dòng nào
+    }
+
+    private static void banThongBaoEmailHeThong(Context context, String title, String body) {
+        if (!isThongBaoDangBat(context)) return;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        taoKenhThongBaoEmail(context);
+
+        Intent openNotiIntent = new Intent(context, ThongBaoActivity.class);
+        openNotiIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent contentPendingIntent = PendingIntent.getActivity(
+                context, 3, openNotiIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_EMAIL_ID)
+                .setSmallIcon(R.drawable.ic_email)
+                .setColor(Color.parseColor("#F48FB1"))
+                .setSubText("StudyNest • Email")
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_EMAIL)
+                .setContentIntent(contentPendingIntent)
+                .setAutoCancel(true);
+
+        Intent mailIntent = taoIntentMoHopThu();
+        if (mailIntent.resolveActivity(context.getPackageManager()) != null) {
+            PendingIntent mailPendingIntent = PendingIntent.getActivity(
+                    context, 4, mailIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            builder.addAction(R.drawable.ic_email, "Mở hộp thư", mailPendingIntent);
+        }
+
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) {
+            manager.notify((int) (System.currentTimeMillis() & 0xfffffff), builder.build());
+        }
+    }
+
+    private static Intent taoIntentMoHopThu() {
+        Intent intent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_EMAIL);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return intent;
+    }
+
+    private static void moHopThuEmail(Context context) {
+        try {
+            context.startActivity(taoIntentMoHopThu());
+        } catch (Exception e) {
+            Toast.makeText(context, "Không tìm thấy ứng dụng email trên máy!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void taoKenhThongBaoEmail(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_EMAIL_ID,
+                    "Email StudyNest",
+                    NotificationManager.IMPORTANCE_HIGH
+            );
+            channel.setDescription("Thông báo khi StudyNest gửi email cho bạn");
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.createNotificationChannel(channel);
+            }
+        }
+    }
+
     private static void taoKenhThongBao(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
@@ -691,7 +936,7 @@ public class ThongBaoActivity extends AppCompatActivity {
                 String finalTitle = title != null ? title : "Đến hạn ghi chú";
                 String finalBody = body != null ? body : "Bạn có công việc đã đến hạn hoàn thành!";
 
-                luuThongBaoTaskNeuChuaCo(
+                boolean moi = luuThongBaoTaskNeuChuaCo(
                         db,
                         userId,
                         taskId,
@@ -703,6 +948,9 @@ public class ThongBaoActivity extends AppCompatActivity {
                 if (isThongBaoDangBat(context)) {
                     banThongBaoHeThong(context, finalTitle, finalBody);
                 }
+                if (moi) {
+                    guiEmailTuReceiver(context, finalTitle, finalBody);
+                }
                 return;
             }
 
@@ -712,6 +960,13 @@ public class ThongBaoActivity extends AppCompatActivity {
             if (isThongBaoDangBat(context)) {
                 banThongBaoHeThong(context, title, body);
             }
+            guiEmailTuReceiver(context, title, body);
+        }
+
+        /** Giữ receiver sống tới khi gửi email xong (mạng chạy ở luồng nền). */
+        private void guiEmailTuReceiver(Context context, String title, String body) {
+            final PendingResult pending = goAsync();
+            guiEmailNeuDangBat(context, title, body, pending::finish);
         }
     }
 }

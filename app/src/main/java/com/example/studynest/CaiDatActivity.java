@@ -138,10 +138,15 @@ public class CaiDatActivity extends AppCompatActivity {
         cardAccountInfo.setOnClickListener(editProfileListener);
 
         swDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked == isDarkMode) return;
             isDarkMode = isChecked;
             getSharedPreferences("app_settings", Context.MODE_PRIVATE)
                     .edit().putBoolean("is_dark_mode", isDarkMode).apply();
-            applyThemeColors(isDarkMode);
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                    isDarkMode ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                            : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+            );
+            recreate();
         });
 
         if (swNotification != null) {

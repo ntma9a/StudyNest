@@ -52,6 +52,14 @@
         android:textSize="13sp"
         android:textStyle="bold" />
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:text="Quy tắc: Tối thiểu 6 ký tự, gồm chữ cái, chữ số và ký tự đặc biệt (không khoảng trắng)."
+        android:textColor="#D32F2F"
+        android:textSize="11sp" />
+
     <EditText
         android:id="@+id/edt_dialog_password"
         android:layout_width="match_parent"
