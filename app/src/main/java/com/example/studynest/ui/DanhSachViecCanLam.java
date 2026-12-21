@@ -28,6 +28,7 @@ import androidx.fragment.app.Fragment;
 import com.example.studynest.MainActivity;
 import com.example.studynest.R;
 import com.example.studynest.ThongBaoActivity;
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.data.StudyNestDbHelper;
 import com.example.studynest.model.TaskItem;
 import com.google.android.material.button.MaterialButton;
@@ -68,6 +69,11 @@ public class DanhSachViecCanLam extends Fragment {
 
     private String boLocHienTai = BO_LOC_TAT_CA;
     private String tuKhoaTimKiem = "";
+    private final FirebaseCloudSync.SyncListener suKienDongBoCloud = () -> {
+        if (isAdded() && coSoDuLieu != null) {
+            taiLaiDanhSach();
+        }
+    };
 
     @Nullable
     @Override
@@ -93,11 +99,23 @@ public class DanhSachViecCanLam extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        FirebaseCloudSync.addListener(suKienDongBoCloud);
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         if (coSoDuLieu != null) {
             taiLaiDanhSach();
         }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        FirebaseCloudSync.removeListener(suKienDongBoCloud);
     }
 
     private void anhXaGiaoDien(@NonNull View goc) {
@@ -291,15 +309,28 @@ public class DanhSachViecCanLam extends Fragment {
     }
 
     private void hienThiNhanMucDo(TextView nhanMucDo, String mucDo) {
+        int mauNen;
         if (TaskItem.PRIORITY_HIGH.equals(mucDo)) {
             nhanMucDo.setText("Quan trọng");
-            nhanMucDo.setTextColor(Color.parseColor("#D32F2F"));
-            nhanMucDo.setBackgroundColor(Color.parseColor("#FADADD"));
+            nhanMucDo.setTextColor(Color.parseColor("#B84E68"));
+            mauNen = Color.parseColor("#FCE3EA");
         } else {
             nhanMucDo.setText("Bình thường");
-            nhanMucDo.setTextColor(Color.parseColor("#2E7D32"));
-            nhanMucDo.setBackgroundColor(Color.parseColor("#C8E6C9"));
+            nhanMucDo.setTextColor(Color.parseColor("#477A58"));
+            mauNen = Color.parseColor("#E2F1E5");
         }
+
+        android.graphics.drawable.GradientDrawable nenNhan =
+                new android.graphics.drawable.GradientDrawable();
+        nenNhan.setColor(mauNen);
+        nenNhan.setCornerRadius(getResources().getDisplayMetrics().density * 30f);
+        nhanMucDo.setBackground(nenNhan);
+        nhanMucDo.setPadding(
+                Math.round(10 * getResources().getDisplayMetrics().density),
+                Math.round(6 * getResources().getDisplayMetrics().density),
+                Math.round(10 * getResources().getDisplayMetrics().density),
+                Math.round(6 * getResources().getDisplayMetrics().density)
+        );
     }
 
     private void moMenuCongViec(TaskItem congViec) {
@@ -371,20 +402,23 @@ public class DanhSachViecCanLam extends Fragment {
             oNhapThang.setText(String.format(Locale.US, "%02d", hienTai.get(Calendar.MONTH) + 1));
         }
 
+        TextView tieuDeDialog = giaoDien.findViewById(R.id.tv_task_dialog_title);
+        tieuDeDialog.setText(laSua ? "Sửa công việc" : "Thêm công việc");
+        Button nutHuyDialog = giaoDien.findViewById(R.id.btn_task_dialog_cancel);
+        Button nutXacNhanDialog = giaoDien.findViewById(R.id.btn_task_dialog_confirm);
+        nutXacNhanDialog.setText(laSua ? "Lưu" : "OK");
+
         AlertDialog hopThoai = new AlertDialog.Builder(requireContext())
-                .setTitle(laSua ? "Sửa công việc" : "Thêm công việc")
                 .setView(giaoDien)
-                .setNegativeButton("Hủy", null)
-                .setPositiveButton(laSua ? "Lưu" : "OK", null)
                 .create();
+
+        nutHuyDialog.setOnClickListener(v -> hopThoai.dismiss());
 
         if (hopThoai.getWindow() != null) {
             hopThoai.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         }
 
-        hopThoai.setOnShowListener(d -> {
-            Button nutXacNhan = hopThoai.getButton(AlertDialog.BUTTON_POSITIVE);
-            nutXacNhan.setOnClickListener(v -> {
+        nutXacNhanDialog.setOnClickListener(v -> {
                 if (!isAdded()) {
                     hopThoai.dismiss();
                     return;
@@ -453,9 +487,11 @@ public class DanhSachViecCanLam extends Fragment {
                 hopThoai.dismiss();
                 taiLaiDanhSach();
             });
-        });
 
         hopThoai.show();
+        if (hopThoai.getWindow() != null) {
+            hopThoai.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
     }
 
     private void dienNgayThangTuDb(String ngayDb, EditText oNgay, EditText oThang) {

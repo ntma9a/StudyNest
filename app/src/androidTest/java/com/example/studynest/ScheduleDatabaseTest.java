@@ -163,4 +163,30 @@ public class ScheduleDatabaseTest {
         List<ScheduleItem> afterReopen = dbHelper.getSchedulesForDateRange(seedUser, "2000-01-01", "2100-01-01");
         assertEquals(0, afterReopen.size());
     }
+
+    @Test
+    public void cloudMergeSchedules_restoresOnNewDevice_andPreservesOfflineUnsynced() {
+        // Thêm 1 buổi học cục bộ chưa đồng bộ (synced = 0)
+        List<ScheduleItem> offlineBatch = new ArrayList<>();
+        offlineBatch.add(new ScheduleItem(
+                0, "offline-sch-1", TEST_USER, "Môn học offline", Calendar.WEDNESDAY,
+                "08:00", "09:30", 2, "", "2026-12-23", "#BBDEFB"
+        ));
+        dbHelper.insertSchedulesBatch(TEST_USER, offlineBatch);
+        assertEquals(1, dbHelper.getUnsyncedSchedules(TEST_USER).size());
+
+        // Máy khác đồng bộ 1 buổi học từ Cloud -> phải giữ cả offline-sch-1 và thêm cloud-sch-1
+        List<ScheduleItem> cloudList = new ArrayList<>();
+        cloudList.add(new ScheduleItem(
+                0, "cloud-sch-1", TEST_USER, "Lập trình Mobile", Calendar.THURSDAY,
+                "13:30", "15:30", 2, "P.401", "2026-12-24", "#C8E6C9"
+        ));
+        assertTrue(dbHelper.mergeRemoteSchedules(TEST_USER, cloudList));
+
+        List<ScheduleItem> merged = dbHelper.getSchedulesForDateRange(TEST_USER, "2026-12-20", "2026-12-28");
+        assertEquals(2, merged.size());
+        for (ScheduleItem item : merged) {
+            createdIds.add(item.getId());
+        }
+    }
 }

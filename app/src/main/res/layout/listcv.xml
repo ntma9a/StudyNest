@@ -6,7 +6,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_app"
-    android:padding="16dp">
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="14dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,15 +21,15 @@
         <!-- Thanh tiêu đề -->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="14dp">
+            android:layout_height="50dp"
+            android:layout_marginBottom="16dp">
 
             <ImageButton
                 android:id="@+id/btn_back_tasks"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
                 android:layout_centerVertical="true"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_task_icon_button"
                 android:contentDescription="Quay lại"
                 android:padding="12dp"
                 android:src="@drawable/quaylai"
@@ -39,16 +42,16 @@
                 android:layout_centerInParent="true"
                 android:text="Danh sách việc cần làm"
                 android:textColor="@color/text_primary"
-                android:textSize="19sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <ImageButton
                 android:id="@+id/btn_search_task"
                 android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_height="46dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="@drawable/bg_circle_yellow"
+                android:background="@drawable/bg_circle_pink"
                 android:contentDescription="Tìm kiếm"
                 android:padding="12dp"
                 android:src="@android:drawable/ic_menu_search"
@@ -59,12 +62,12 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp">
+            android:layout_marginBottom="16dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_filter_all"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="44dp"
                 android:layout_marginEnd="8dp"
                 android:backgroundTint="@color/pink_pastel_dark"
                 android:text="Tất cả"
@@ -76,7 +79,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_filter_study"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="44dp"
                 android:layout_marginEnd="8dp"
                 android:backgroundTint="@color/yellow_pastel_light"
                 android:text="Học tập"
@@ -87,7 +90,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_filter_other"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="44dp"
                 android:backgroundTint="@color/yellow_pastel_light"
                 android:text="Khác"
                 android:textAllCaps="false"
@@ -101,7 +104,7 @@
             android:layout_width="match_parent"
             android:layout_height="46dp"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_input_pastel"
+            android:background="@drawable/bg_task_search"
             android:hint="Tìm kiếm công việc..."
             android:imeOptions="actionSearch"
             android:inputType="text"
@@ -116,14 +119,19 @@
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white">
+            android:background="@android:color/transparent"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:id="@+id/ll_task_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingHorizontal="12dp">
+                android:background="@android:color/transparent"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:paddingTop="0dp"
+                android:paddingBottom="8dp">
 
                 <!-- Item 1 -->
                 <LinearLayout
@@ -134,7 +142,7 @@
 
                     <CheckBox
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_height="44dp"
                         android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
@@ -161,7 +169,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@color/priority_high_bg"
+                        android:background="@drawable/bg_priority_high_pill"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
                         android:text="Cao"
@@ -173,7 +181,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/yellow_pastel_warm" />
+                    android:background="#00FFFFFF" />
 
                 <!-- Item 2 -->
                 <LinearLayout
@@ -184,7 +192,7 @@
 
                     <CheckBox
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_height="44dp"
                         android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
@@ -211,7 +219,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@color/priority_medium_bg"
+                        android:background="@drawable/bg_priority_medium_pill"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
                         android:text="Trung bình"
@@ -223,7 +231,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/yellow_pastel_warm" />
+                    android:background="#00FFFFFF" />
 
                 <!-- Item 3 -->
                 <LinearLayout
@@ -234,7 +242,7 @@
 
                     <CheckBox
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_height="44dp"
                         android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
@@ -261,7 +269,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@color/priority_low_bg"
+                        android:background="@drawable/bg_priority_low_pill"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
                         android:text="Thấp"
@@ -273,7 +281,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/yellow_pastel_warm" />
+                    android:background="#00FFFFFF" />
 
                 <!-- Item 4 -->
                 <LinearLayout
@@ -284,7 +292,7 @@
 
                     <CheckBox
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_height="44dp"
                         android:buttonTint="@color/pink_pastel_dark" />
 
                     <LinearLayout
@@ -311,7 +319,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@color/priority_medium_bg"
+                        android:background="@drawable/bg_priority_medium_pill"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
                         android:text="Trung bình"

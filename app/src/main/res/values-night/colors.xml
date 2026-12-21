@@ -1,24 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tông màu chủ đạo StudyNest cho Dark Mode -->
-    <color name="pink_pastel_dark">#9F7AEA</color>
-    <color name="pink_pastel_main">#7C5CFA</color>
-    <color name="pink_pastel_light">#2E244D</color>
-    <color name="yellow_pastel_light">#26203B</color>
-    <color name="yellow_pastel_warm">#352C52</color>
-    <color name="yellow_pastel_bg">#12111A</color>
+    <!-- StudyNest Dark: charcoal surfaces with restrained rose accents -->
+    <color name="bg_app">#201B23</color>
+    <color name="figma_accent_purple">#E58BA8</color>
+    <color name="figma_accent_purple_light">#563B4B</color>
 
-    <!-- Màu nền và chữ cho Dark Mode -->
-    <color name="bg_app">#12111A</color>
-    <color name="white">#1C1A29</color>
-    <color name="text_primary">#F4F2FA</color>
-    <color name="text_secondary">#B2AEC4</color>
+    <color name="text_primary">#FFF7F8</color>
+    <color name="text_secondary">#C2B5BC</color>
+    <color name="white">#302833</color>
 
-    <!-- Màu nhãn ưu tiên cho Dark Mode -->
-    <color name="priority_high_bg">#4A1C2E</color>
-    <color name="priority_high_text">#FF9EBB</color>
-    <color name="priority_medium_bg">#473314</color>
-    <color name="priority_medium_text">#FFD17A</color>
-    <color name="priority_low_bg">#2A2047</color>
-    <color name="priority_low_text">#C4B5FD</color>
+    <color name="yellow_pastel_light">#3A2E39</color>
+    <color name="yellow_pastel_warm">#4A3745</color>
+    <color name="pink_pastel_dark">#E58BA8</color>
+    <color name="pink_pastel_light">#50313E</color>
+
+    <color name="priority_high_bg">#4A2635</color>
+    <color name="priority_high_text">#FFB2C8</color>
+    <color name="priority_medium_bg">#44351F</color>
+    <color name="priority_medium_text">#F3D18A</color>
+    <color name="priority_low_bg">#382F49</color>
+    <color name="priority_low_text">#D0BDF2</color>
+
+    <color name="surface_blush">#563347</color>
+
+    <!-- Widget colors intentionally preserved -->
+    <color name="widget_pink">#FF80AB</color>
+    <color name="schedule_empty_bg">#493344</color>
+    <color name="schedule_empty_text">#F1DDE8</color>
+    <color name="schedule_day_divider">#85647A</color>
+    <color name="schedule_card_stroke">#85647A</color>
+    <color name="schedule_subject_blue">#477FAE</color>
+    <color name="schedule_subject_green">#4F9468</color>
+    <color name="schedule_subject_orange">#B77935</color>
+    <color name="schedule_subject_pink">#B95783</color>
+    <color name="schedule_subject_purple">#8663B5</color>
+    <color name="schedule_subject_yellow">#B69A35</color>
+    <color name="schedule_subject_text">#FFF9FC</color>
+    <color name="schedule_subject_time">#F0E4EB</color>
 </resources>

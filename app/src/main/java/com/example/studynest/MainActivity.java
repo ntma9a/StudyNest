@@ -11,11 +11,13 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.ui.DanhSachViecCanLam;
 import com.example.studynest.ui.HomeFragment;
 import com.example.studynest.ui.SettingsFragment;
 import com.example.studynest.ui.ThoiKhoaBieu;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 /**
  * Activity chính chứa vùng hiển thị Fragment và thanh điều hướng dưới cùng (Bottom Navigation).
@@ -37,6 +39,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView navSchedule;
     private TextView navStats;
     private TextView navSettings;
+    private View navHomeItem;
+    private View navScheduleItem;
+    private View navStatsItem;
+    private View navSettingsItem;
     private OnBackPressedCallback backToHomeCallback;
 
     @Override
@@ -44,7 +50,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         // Chặn truy cập Trang chủ nếu chưa đăng nhập Firebase
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) {
             Intent intent = new Intent(this, LoginActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -52,8 +59,22 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        FirebaseCloudSync.startRealtimeSync(this, currentUser.getUid());
+
         setContentView(R.layout.activity_main);
         bindBottomNav();
+
+        // Xin quyền thông báo ngay khi vào app (Android 13+), nếu người dùng đang bật thông báo
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
+                && ThongBaoActivity.isThongBaoDangBat(this)
+                && androidx.core.content.ContextCompat.checkSelfPermission(this,
+                android.Manifest.permission.POST_NOTIFICATIONS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            androidx.core.app.ActivityCompat.requestPermissions(this,
+                    new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 103);
+        }
+        // Đồng bộ lại lịch nhắc mỗi lần mở app
+        ThongBaoActivity.dongBoLichNhacTuDatabase(this);
 
         backToHomeCallback = new OnBackPressedCallback(false) {
             @Override
@@ -78,6 +99,31 @@ public class MainActivity extends AppCompatActivity {
         outState.putInt(STATE_SELECTED_TAB, currentTab);
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (isFinishing()) {
+            FirebaseCloudSync.stopRealtimeSync();
+        }
+    }
+
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+
+        if (intent != null) {
+            int requestedTab = intent.getIntExtra(
+                    EXTRA_OPEN_TAB,
+                    TAB_HOME
+            );
+
+            openTab(requestedTab);
+        }
+    }
+
+
     private void bindBottomNav() {
         bottomNavContainer = findViewById(R.id.bottom_nav_container);
         navHome = findViewById(R.id.nav_home);
@@ -85,10 +131,15 @@ public class MainActivity extends AppCompatActivity {
         navStats = findViewById(R.id.nav_stats);
         navSettings = findViewById(R.id.nav_settings);
 
-        if (navHome != null) navHome.setOnClickListener(v -> openTab(TAB_HOME));
-        if (navSchedule != null) navSchedule.setOnClickListener(v -> openTab(TAB_SCHEDULE));
-        if (navStats != null) navStats.setOnClickListener(v -> openTab(TAB_TASKS));
-        if (navSettings != null) navSettings.setOnClickListener(v -> openTab(TAB_SETTINGS));
+        navHomeItem = findViewById(R.id.nav_home_item);
+        navScheduleItem = findViewById(R.id.nav_schedule_item);
+        navStatsItem = findViewById(R.id.nav_stats_item);
+        navSettingsItem = findViewById(R.id.nav_settings_item);
+
+        if (navHomeItem != null) navHomeItem.setOnClickListener(v -> openTab(TAB_HOME));
+        if (navScheduleItem != null) navScheduleItem.setOnClickListener(v -> openTab(TAB_SCHEDULE));
+        if (navStatsItem != null) navStatsItem.setOnClickListener(v -> openTab(TAB_TASKS));
+        if (navSettingsItem != null) navSettingsItem.setOnClickListener(v -> openTab(TAB_SETTINGS));
     }
 
     /**
@@ -146,5 +197,11 @@ public class MainActivity extends AppCompatActivity {
         if (navSchedule != null) navSchedule.setSelected(selectedTab == TAB_SCHEDULE);
         if (navStats != null) navStats.setSelected(selectedTab == TAB_TASKS);
         if (navSettings != null) navSettings.setSelected(selectedTab == TAB_SETTINGS);
+
+        if (navHomeItem != null) navHomeItem.setSelected(isHome);
+        if (navScheduleItem != null) navScheduleItem.setSelected(selectedTab == TAB_SCHEDULE);
+        if (navStatsItem != null) navStatsItem.setSelected(selectedTab == TAB_TASKS);
+        if (navSettingsItem != null) navSettingsItem.setSelected(selectedTab == TAB_SETTINGS);
     }
+
 }

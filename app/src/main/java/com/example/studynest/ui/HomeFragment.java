@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -18,9 +19,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.studynest.FocusTimerActivity;
 import com.example.studynest.MainActivity;
-import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.R;
+import com.example.studynest.ThongBaoActivity;
 import com.example.studynest.adapter.TodayTaskAdapter;
+import com.example.studynest.data.FirebaseCloudSync;
 import com.example.studynest.data.StudyNestDbHelper;
 import com.example.studynest.model.ScheduleItem;
 import com.example.studynest.model.TaskItem;
@@ -49,6 +51,11 @@ public class HomeFragment extends Fragment {
     private TextView tvEmptyTasks;
     private TextView tvScheduleHeader;
     private TextView tvTodayScheduleList;
+    private final FirebaseCloudSync.SyncListener cloudSyncListener = () -> {
+        if (isAdded() && dbHelper != null) {
+            refreshDashboard();
+        }
+    };
 
     @Nullable
     @Override
@@ -65,11 +72,20 @@ public class HomeFragment extends Fragment {
         bindUserInfo();
 
         tvUserName = view.findViewById(R.id.tv_user_name);
+
+        ImageView homeBird = view.findViewById(R.id.iv_home_bird);
+        boolean isDarkMode = (getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        if (homeBird != null && isDarkMode) {
+            homeBird.setImageResource(R.drawable.studynest_bird_mascot_dark);
+        }
+
         ImageButton btnFocusClock = view.findViewById(R.id.btn_focus_clock);
         ImageButton btnNotification = view.findViewById(R.id.btn_notification);
         tvWeeklyProgress = view.findViewById(R.id.tv_weekly_progress);
         progressWeekly = view.findViewById(R.id.progress_weekly);
-        TextView tvSeeAllTasks = view.findViewById(R.id.tv_see_all_tasks);
+        CardView cardTodayTasks = view.findViewById(R.id.card_today_tasks);
         rvTodayTasks = view.findViewById(R.id.rv_today_tasks);
         tvEmptyTasks = view.findViewById(R.id.tv_empty_tasks);
         CardView cardTodaySchedule = view.findViewById(R.id.card_today_schedule);
@@ -85,11 +101,18 @@ public class HomeFragment extends Fragment {
         btnNotification.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), ThongBaoActivity.class)));
 
-        tvSeeAllTasks.setOnClickListener(v -> navigateToTab(MainActivity.TAB_TASKS));
+        cardTodayTasks.setOnClickListener(v -> navigateToTab(MainActivity.TAB_TASKS));
+        rvTodayTasks.setOnClickListener(v -> navigateToTab(MainActivity.TAB_TASKS));
         cardTodaySchedule.setOnClickListener(v -> navigateToTab(MainActivity.TAB_SCHEDULE));
 
         dbHelper.seedSampleDataIfEmpty(currentUserId);
         refreshDashboard();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        FirebaseCloudSync.addListener(cloudSyncListener);
     }
 
     @Override
@@ -99,6 +122,12 @@ public class HomeFragment extends Fragment {
             setupUserHeader();
             refreshDashboard();
         }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        FirebaseCloudSync.removeListener(cloudSyncListener);
     }
 
     private void bindUserInfo() {
@@ -132,7 +161,7 @@ public class HomeFragment extends Fragment {
             }
         }
         if (tvUserName != null) {
-            tvUserName.setText(display + " 👋");
+            tvUserName.setText(display);
         }
     }
 

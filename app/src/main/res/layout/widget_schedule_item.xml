@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="7dp"
+    android:layout_marginBottom="7dp"
+    android:background="@drawable/widget_schedule_item_bg">
+
+    <TextView
+        android:id="@+id/schedule_item_time"
+        android:layout_width="88dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_schedule_time_bg"
+        android:gravity="center"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="7dp"
+        android:text="10:00 - 12:00"
+        android:textColor="#A72D5D"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/schedule_item_subject"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:text="Tên môn học"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#37313D"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- Giữ ID để tương thích với Provider hiện tại; không hiển thị phòng học trên widget. -->
+    <TextView
+        android:id="@+id/schedule_item_room"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+</LinearLayout>

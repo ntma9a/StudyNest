@@ -45,7 +45,7 @@ public class TodayTaskAdapter extends RecyclerView.Adapter<TodayTaskAdapter.Task
     @NonNull
     @Override
     public TaskViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_task, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_today_task, parent, false);
         return new TaskViewHolder(view);
     }
 
@@ -92,19 +92,30 @@ public class TodayTaskAdapter extends RecyclerView.Adapter<TodayTaskAdapter.Task
     }
 
     private static void bindPriorityBadge(Context context, TextView badge, String priority) {
+        int bgColor;
+        int textColor;
         if (TaskItem.PRIORITY_HIGH.equals(priority)) {
             badge.setText("Quan trọng");
-            badge.setBackgroundColor(ContextCompat.getColor(context, R.color.priority_high_bg));
-            badge.setTextColor(ContextCompat.getColor(context, R.color.priority_high_text));
+            bgColor = ContextCompat.getColor(context, R.color.priority_high_bg);
+            textColor = ContextCompat.getColor(context, R.color.priority_high_text);
         } else if (TaskItem.PRIORITY_LOW.equals(priority)) {
             badge.setText("Thấp");
-            badge.setBackgroundColor(ContextCompat.getColor(context, R.color.priority_low_bg));
-            badge.setTextColor(ContextCompat.getColor(context, R.color.priority_low_text));
+            bgColor = ContextCompat.getColor(context, R.color.priority_low_bg);
+            textColor = ContextCompat.getColor(context, R.color.priority_low_text);
         } else {
             badge.setText("Trung bình");
-            badge.setBackgroundColor(ContextCompat.getColor(context, R.color.priority_medium_bg));
-            badge.setTextColor(ContextCompat.getColor(context, R.color.priority_medium_text));
+            bgColor = ContextCompat.getColor(context, R.color.priority_medium_bg);
+            textColor = ContextCompat.getColor(context, R.color.priority_medium_text);
         }
+
+        android.graphics.drawable.GradientDrawable pill =
+                new android.graphics.drawable.GradientDrawable();
+        pill.setColor(bgColor);
+        pill.setCornerRadius(
+                30f * context.getResources().getDisplayMetrics().density
+        );
+        badge.setBackground(pill);
+        badge.setTextColor(textColor);
     }
 
     static class TaskViewHolder extends RecyclerView.ViewHolder {

@@ -22,6 +22,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.example.studynest.data.FirebaseCloudSync;
+import com.example.studynest.widget.StudyNestWidgetProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -138,10 +140,15 @@ public class CaiDatActivity extends AppCompatActivity {
         cardAccountInfo.setOnClickListener(editProfileListener);
 
         swDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked == isDarkMode) return;
             isDarkMode = isChecked;
             getSharedPreferences("app_settings", Context.MODE_PRIVATE)
                     .edit().putBoolean("is_dark_mode", isDarkMode).apply();
-            applyThemeColors(isDarkMode);
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                    isDarkMode ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                            : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+            );
+            recreate();
         });
 
         if (swNotification != null) {
@@ -190,9 +197,14 @@ public class CaiDatActivity extends AppCompatActivity {
                 .setTitle("Đăng xuất")
                 .setMessage("Bạn có chắc chắn muốn đăng xuất không?")
                 .setPositiveButton("Đăng xuất", (dialog, which) -> {
+                    FirebaseCloudSync.stopRealtimeSync();
+                    ThongBaoActivity.huyTatCaLichNhac(CaiDatActivity.this);
                     try {
                         FirebaseAuth.getInstance().signOut();
                     } catch (Exception ignored) {}
+
+                    StudyNestWidgetProvider.updateAllWidgets(CaiDatActivity.this);
+
                     Intent intent = new Intent(CaiDatActivity.this, LoginActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
@@ -277,18 +289,50 @@ public class CaiDatActivity extends AppCompatActivity {
         ImageView ivArrowAccount = findViewById(R.id.iv_arrow_account);
         ImageView ivArrowAbout = findViewById(R.id.iv_arrow_about);
         View divider1 = findViewById(R.id.divider1);
-        View divider2 = findViewById(R.id.divider2);
+        View dividerAbout = findViewById(R.id.divider_about);
         View divider3 = findViewById(R.id.divider3);
 
-        int bgColor = isDarkMode ? Color.parseColor("#121212") : Color.parseColor("#FDFAF3");
-        int cardBgColor = isDarkMode ? Color.parseColor("#1E1E1E") : Color.parseColor("#FFFFFF");
-        int textPrimaryColor = isDarkMode ? Color.parseColor("#FFFFFF") : Color.parseColor("#1C1B1F");
-        int textSecondaryColor = isDarkMode ? Color.parseColor("#B0B0B0") : Color.parseColor("#757575");
-        int dividerColor = isDarkMode ? Color.parseColor("#2C2C2C") : Color.parseColor("#E0D8D8");
+        int bgColor = isDarkMode ? Color.parseColor("#171519") : Color.parseColor("#FFF9F6");
+        int cardBgColor = isDarkMode ? Color.parseColor("#242127") : Color.parseColor("#FFFFFF");
+        int textPrimaryColor = isDarkMode ? Color.parseColor("#FFF7F8") : Color.parseColor("#252329");
+        int textSecondaryColor = isDarkMode ? Color.parseColor("#C2B5BC") : Color.parseColor("#746B72");
+        int dividerColor = isDarkMode ? Color.parseColor("#40343D") : Color.parseColor("#F2DCE3");
 
         if (layoutRoot != null) layoutRoot.setBackgroundColor(bgColor);
-        if (cardAccountInfoView != null) cardAccountInfoView.setBackgroundColor(cardBgColor);
-        if (cardSettingsList != null) cardSettingsList.setBackgroundColor(cardBgColor);
+        if (cardAccountInfoView != null) {
+            android.graphics.drawable.GradientDrawable accountBg =
+                    new android.graphics.drawable.GradientDrawable();
+            accountBg.setColor(cardBgColor);
+            accountBg.setCornerRadius(getResources().getDisplayMetrics().density * 22f);
+            accountBg.setStroke(
+                    Math.round(getResources().getDisplayMetrics().density),
+                    isDarkMode ? Color.parseColor("#40343D") : Color.parseColor("#F3E1E8")
+            );
+            cardAccountInfoView.setBackground(accountBg);
+        }
+        if (cardSettingsList != null) {
+            android.graphics.drawable.GradientDrawable settingsBg =
+                    new android.graphics.drawable.GradientDrawable();
+            settingsBg.setColor(cardBgColor);
+            settingsBg.setCornerRadius(getResources().getDisplayMetrics().density * 22f);
+            settingsBg.setStroke(
+                    Math.round(getResources().getDisplayMetrics().density),
+                    isDarkMode ? Color.parseColor("#40343D") : Color.parseColor("#F3E1E8")
+            );
+            cardSettingsList.setBackground(settingsBg);
+        }
+
+        ImageView avatarView = findViewById(R.id.iv_avatar);
+        if (avatarView != null) {
+            android.graphics.drawable.GradientDrawable avatarBg =
+                    new android.graphics.drawable.GradientDrawable();
+            avatarBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            avatarBg.setColor(isDarkMode
+                    ? Color.parseColor("#50313E")
+                    : Color.parseColor("#F8D7E2"));
+            avatarView.setBackground(avatarBg);
+            avatarView.setClipToOutline(true);
+        }
 
         if (tvSettingsTitle != null) tvSettingsTitle.setTextColor(textPrimaryColor);
         if (tvUserNameView != null) tvUserNameView.setTextColor(textPrimaryColor);
@@ -314,7 +358,7 @@ public class CaiDatActivity extends AppCompatActivity {
         }
 
         if (divider1 != null) divider1.setBackgroundColor(dividerColor);
-        if (divider2 != null) divider2.setBackgroundColor(dividerColor);
+        if (dividerAbout != null) dividerAbout.setBackgroundColor(dividerColor);
         if (divider3 != null) divider3.setBackgroundColor(dividerColor);
     }
 }

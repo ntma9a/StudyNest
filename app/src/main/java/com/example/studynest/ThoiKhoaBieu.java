@@ -295,7 +295,11 @@ public class ThoiKhoaBieu extends AppCompatActivity {
             if (tvSubjectTime != null) tvSubjectTime.setText(subjectTime);
 
             if (layoutSingleSubject != null && bgColorHex != null) {
-                layoutSingleSubject.setBackgroundColor(Color.parseColor(bgColorHex));
+                android.graphics.drawable.GradientDrawable subjectBg =
+                        new android.graphics.drawable.GradientDrawable();
+                subjectBg.setColor(Color.parseColor(bgColorHex));
+                subjectBg.setCornerRadius(getResources().getDisplayMetrics().density * 16f);
+                layoutSingleSubject.setBackground(subjectBg);
             }
             if (viewColorIndicator != null && indicatorColorHex != null) {
                 viewColorIndicator.setBackgroundColor(Color.parseColor(indicatorColorHex));

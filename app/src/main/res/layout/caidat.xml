@@ -6,14 +6,17 @@
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/yellow_pastel_bg"
+    android:background="@color/bg_app"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="18dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:layout_marginBottom="14dp">
+        android:layout_marginBottom="16dp">
 
         <ImageButton
             android:id="@+id/btn_back_settings"
@@ -42,7 +45,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="14dp"
-        android:background="@color/white"
+        android:background="@drawable/bg_settings_panel"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center_vertical"
@@ -53,8 +56,10 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@drawable/bg_circle_pink"
+            android:clipToOutline="true"
             android:contentDescription="Ảnh đại diện"
-            android:padding="10dp"
+            android:padding="0dp"
+            android:scaleType="centerCrop"
             android:src="@drawable/ngoinha"
             app:tint="@color/text_primary" />
 
@@ -96,9 +101,9 @@
         android:id="@+id/card_settings_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@drawable/bg_settings_panel"
         android:orientation="vertical"
-        android:paddingHorizontal="14dp">
+        android:paddingHorizontal="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -138,7 +143,7 @@
             android:id="@+id/divider1"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/yellow_pastel_warm" />
+            android:background="#F3E3E8" />
 
         <!-- Giữ nguyên như giao diện app đang dùng theo lưu ý -->
         <LinearLayout
@@ -176,10 +181,10 @@
         </LinearLayout>
 
         <View
-            android:id="@+id/divider2"
+            android:id="@+id/divider_about"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/yellow_pastel_warm" />
+            android:background="#F3E3E8" />
 
         <LinearLayout
             android:id="@+id/item_settings_about"
@@ -219,7 +224,7 @@
             android:id="@+id/divider3"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/yellow_pastel_warm" />
+            android:background="#F3E3E8" />
 
         <LinearLayout
             android:id="@+id/btn_logout"

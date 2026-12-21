@@ -1,16 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/white">
+    android:background="@drawable/bg_dialog_panel"
+    android:orientation="vertical"
+    android:paddingTop="18dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/tv_task_dialog_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="14dp"
+        android:text="Thêm công việc"
+        android:textColor="@color/text_primary"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="false"
+        android:background="@android:color/transparent">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
-        android:paddingTop="12dp"
+        android:paddingTop="4dp"
         android:paddingBottom="8dp">
 
         <!-- Nhập việc cần làm -->
@@ -203,7 +225,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:background="@color/priority_high_bg"
+                android:background="@drawable/bg_priority_high_pill"
                 android:buttonTint="@color/priority_high_text"
                 android:paddingVertical="8dp"
                 android:paddingEnd="8dp"
@@ -217,7 +239,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@color/priority_medium_bg"
+                android:background="@drawable/bg_priority_medium_pill"
                 android:buttonTint="@color/priority_medium_text"
                 android:checked="true"
                 android:paddingVertical="8dp"
@@ -269,3 +291,38 @@
         </RadioGroup>
     </LinearLayout>
 </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_task_dialog_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:text="Hủy"
+            android:textAllCaps="false"
+            android:textColor="@color/text_secondary"
+            app:backgroundTint="@color/yellow_pastel_light"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/pink_pastel_light"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_task_dialog_confirm"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:minWidth="76dp"
+            android:text="OK"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/pink_pastel_dark"
+            app:cornerRadius="14dp" />
+    </LinearLayout>
+</LinearLayout>

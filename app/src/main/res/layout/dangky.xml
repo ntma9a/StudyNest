@@ -21,7 +21,7 @@
             android:layout_marginTop="32dp"
             app:cardBackgroundColor="@color/pink_pastel_light"
             app:cardCornerRadius="24dp"
-            app:cardElevation="0dp">
+            app:cardElevation="1dp">
 
             <ImageView
                 android:id="@+id/imgLogo"
@@ -59,7 +59,7 @@
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="22dp"
-            app:cardElevation="2dp"
+            app:cardElevation="1dp"
             app:strokeWidth="1dp">
 
             <LinearLayout

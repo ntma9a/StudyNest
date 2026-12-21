@@ -12,6 +12,7 @@ public class TaskItem {
     public static final String CATEGORY_OTHER = "OTHER";
 
     private long id;
+    private String remoteId;
     private String userId;
     private String title;
     private String dueDate; // yyyy-MM-dd
@@ -21,12 +22,18 @@ public class TaskItem {
     private boolean done;
 
     public TaskItem(long id, String userId, String title, String dueDate, String dueTime, String priority, boolean done) {
-        this(id, userId, title, dueDate, dueTime, priority, CATEGORY_STUDY, done);
+        this(id, "", userId, title, dueDate, dueTime, priority, CATEGORY_STUDY, done);
     }
 
     public TaskItem(long id, String userId, String title, String dueDate, String dueTime,
                     String priority, String category, boolean done) {
+        this(id, "", userId, title, dueDate, dueTime, priority, category, done);
+    }
+
+    public TaskItem(long id, String remoteId, String userId, String title, String dueDate, String dueTime,
+                    String priority, String category, boolean done) {
         this.id = id;
+        this.remoteId = remoteId == null ? "" : remoteId;
         this.userId = userId;
         this.title = title;
         this.dueDate = dueDate;
@@ -38,6 +45,14 @@ public class TaskItem {
 
     public long getId() {
         return id;
+    }
+
+    public String getRemoteId() {
+        return remoteId;
+    }
+
+    public void setRemoteId(String remoteId) {
+        this.remoteId = remoteId == null ? "" : remoteId;
     }
 
     public String getUserId() {

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">StudyNest</string>
+
+    <string name="widget_task_description">Danh sách việc cần làm</string>
+    <string name="widget_schedule_description">Thời khóa biểu</string>
+    <string name="widget_task_label">Danh sách việc cần làm</string>
+    <string name="widget_schedule_label">Thời khóa biểu</string>
+
 </resources>

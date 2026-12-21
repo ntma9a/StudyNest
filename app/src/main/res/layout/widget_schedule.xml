@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/schedule_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:background="@drawable/widget_header_bg">
+
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/lich"
+            android:tint="#FFFFFF"
+            android:contentDescription="Thời khóa biểu"
+            android:layout_marginEnd="9dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Thời khóa biểu"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/schedule_widget_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Thứ Hai, 21/12/2026"
+                android:textColor="#FFF5F8"
+                android:textSize="11sp"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/schedule_widget_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lịch: 0"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/widget_schedule_count_bg"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="7dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/schedule_widget_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="10dp" />
+
+    <TextView
+        android:id="@+id/schedule_widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Hôm nay bạn không có lịch học.\nChúc bạn một ngày tốt lành!"
+        android:textSize="13sp"
+        android:textColor="#D8D2D8"
+        android:visibility="gone" />
+</LinearLayout>
