@@ -21,11 +21,13 @@ public class OnboardingActivity extends AppCompatActivity {
     private MaterialButton buttonNext;
     private TextView buttonSkip;
 
-    private final int PAGE_COUNT = 4;
-    private final TextView[] dots = new TextView[PAGE_COUNT];
+    private int pageCount;
+    private TextView[] dots;
 
     private static final String PREF_NAME = "StudyNestPreferences";
     private static final String KEY_ONBOARDING_COMPLETED = "onboarding_completed";
+    private static final String KEY_ONBOARDING_VERSION = "onboarding_version";
+    private static final int CURRENT_ONBOARDING_VERSION = 3;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +40,8 @@ public class OnboardingActivity extends AppCompatActivity {
         buttonSkip = findViewById(R.id.buttonSkip);
 
         OnboardingAdapter adapter = new OnboardingAdapter();
+        pageCount = adapter.getItemCount();
+        dots = new TextView[pageCount];
         viewPager.setAdapter(adapter);
 
         setupIndicators();
@@ -55,7 +59,7 @@ public class OnboardingActivity extends AppCompatActivity {
         buttonNext.setOnClickListener(v -> {
             int currentPosition = viewPager.getCurrentItem();
 
-            if (currentPosition < PAGE_COUNT - 1) {
+            if (currentPosition < pageCount - 1) {
                 viewPager.setCurrentItem(currentPosition + 1, true);
             } else {
                 finishOnboarding();
@@ -70,7 +74,7 @@ public class OnboardingActivity extends AppCompatActivity {
     private void setupIndicators() {
         indicators.removeAllViews();
 
-        for (int i = 0; i < PAGE_COUNT; i++) {
+        for (int i = 0; i < pageCount; i++) {
             TextView dot = new TextView(this);
             dot.setText("●");
             dot.setTextSize(12);
@@ -89,7 +93,7 @@ public class OnboardingActivity extends AppCompatActivity {
     }
 
     private void setCurrentIndicator(int position) {
-        for (int i = 0; i < PAGE_COUNT; i++) {
+        for (int i = 0; i < pageCount; i++) {
             if (i == position) {
                 dots[i].setTextColor(
                         getColor(R.color.figma_accent_purple));
@@ -101,7 +105,7 @@ public class OnboardingActivity extends AppCompatActivity {
     }
 
     private void updateButtons(int position) {
-        if (position == PAGE_COUNT - 1) {
+        if (position == pageCount - 1) {
             buttonNext.setText("Khám phá StudyNest");
             buttonSkip.setVisibility(View.GONE);
         } else if (position == 0) {
@@ -119,6 +123,7 @@ public class OnboardingActivity extends AppCompatActivity {
 
         preferences.edit()
                 .putBoolean(KEY_ONBOARDING_COMPLETED, true)
+                .putInt(KEY_ONBOARDING_VERSION, CURRENT_ONBOARDING_VERSION)
                 .apply();
 
         Intent intent = new Intent(

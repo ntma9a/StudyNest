@@ -18,7 +18,8 @@ public class OnboardingAdapter
             "Chào mừng đến với StudyNest",
             "Tổng quan học tập",
             "Thời khóa biểu",
-            "Danh sách việc cần làm"
+            "Danh sách việc cần làm",
+            "Widget StudyNest"
     };
 
     // Mỗi trang có một ảnh riêng.
@@ -27,7 +28,8 @@ public class OnboardingAdapter
             R.drawable.onboarding_welcome,
             R.drawable.onboarding_home,
             R.drawable.onboarding_schedule,
-            R.drawable.onboarding_tasks
+            R.drawable.onboarding_tasks,
+            R.drawable.onboarding_widgets
     };
 
     private final String[] descriptions = {
@@ -41,7 +43,13 @@ public class OnboardingAdapter
                     + "theo dõi môn học, thời gian và địa điểm học tập.",
 
             "Tạo nhiệm vụ, thiết lập thời hạn, "
-                    + "sắp xếp mức độ ưu tiên và đánh dấu hoàn thành."
+                    + "sắp xếp mức độ ưu tiên và đánh dấu hoàn thành.",
+
+            "Đưa danh sách việc cần làm và thời khóa biểu ra màn hình chính. "
+                    + "Nhấn giữ khoảng trống trên màn hình chính, chọn Widget, "
+                    + "tìm StudyNest, sau đó nhấn giữ hoặc kéo widget mong muốn "
+                    + "ra màn hình chính. Bạn có thể di chuyển hoặc thay đổi "
+                    + "kích thước widget sau khi thêm."
     };
 
     @NonNull

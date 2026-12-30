@@ -79,31 +79,29 @@ public class LoginActivity extends AppCompatActivity {
         SharedPreferences preferences =
                 getSharedPreferences("StudyNestPreferences", MODE_PRIVATE);
 
-        boolean onboardingCompleted =
-                preferences.getBoolean("onboarding_completed", false);
+        // Tăng phiên bản mỗi khi nội dung onboarding có thay đổi đáng kể.
+        // Người dùng đã xem phiên bản cũ sẽ được xem bộ giới thiệu mới một lần.
+        final int CURRENT_ONBOARDING_VERSION = 3;
+        int completedOnboardingVersion =
+                preferences.getInt("onboarding_version", 0);
 
-// Người dùng đã đăng nhập từ trước: không hiển thị lại onboarding
-        if (currentUser != null) {
-
-            preferences.edit()
-                    .putBoolean("onboarding_completed", true)
-                    .apply();
-
-            StudyNestWidgetProvider.updateAllWidgets(this);
-            navigateToHome();
-            return;
-        }
-
-// Lần đầu mở ứng dụng: hiển thị onboarding
-        if (!onboardingCompleted) {
-
+        // Kiểm tra onboarding TRƯỚC trạng thái đăng nhập Firebase.
+        // Điều này bảo đảm cả người dùng đã đăng nhập từ trước cũng thấy
+        // trang giới thiệu mới sau khi cập nhật ứng dụng.
+        if (completedOnboardingVersion < CURRENT_ONBOARDING_VERSION) {
             Intent intent = new Intent(
                     LoginActivity.this,
                     OnboardingActivity.class
             );
-
             startActivity(intent);
             finish();
+            return;
+        }
+
+        // Sau khi hoàn thành onboarding mới xử lý phiên đăng nhập hiện tại.
+        if (currentUser != null) {
+            StudyNestWidgetProvider.updateAllWidgets(this);
+            navigateToHome();
             return;
         }
 

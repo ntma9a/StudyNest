@@ -66,7 +66,7 @@
             android:name=".ThongBaoActivity$ThongBaoReceiver"
             android:exported="false" />
 
-        <!-- StudyNest Home Screen Widget -->
+        <!-- Widget danh sách -->
         <receiver
             android:name=".widget.StudyNestWidgetProvider"
             android:label="@string/widget_task_label"
@@ -88,11 +88,11 @@
         </receiver>
 
 
-        <!-- StudyNest: Widget thời khóa biểu hôm nay -->
+        <!-- Widget tkb -->
         <receiver
             android:name=".widget.ScheduleWidgetProvider"
             android:label="@string/widget_schedule_label"
-            android:exported="false">
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

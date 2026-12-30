@@ -6,9 +6,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -51,6 +53,18 @@ public class HomeFragment extends Fragment {
     private TextView tvEmptyTasks;
     private TextView tvScheduleHeader;
     private TextView tvTodayScheduleList;
+    private FrameLayout homeTabsContainer;
+    private View homeTabSlider;
+    private LinearLayout tabTodayTasks;
+    private LinearLayout tabTodaySchedule;
+    private TextView tvTabTodayTasks;
+    private TextView tvTabTodaySchedule;
+    private ImageView ivTabTasksIcon;
+    private ImageView ivTabScheduleIcon;
+    private TextView tvTodaySeeAll;
+    private LinearLayout panelTodayTasks;
+    private LinearLayout panelTodaySchedule;
+    private boolean showingTasksTab = true;
     private final FirebaseCloudSync.SyncListener cloudSyncListener = () -> {
         if (isAdded() && dbHelper != null) {
             refreshDashboard();
@@ -85,12 +99,21 @@ public class HomeFragment extends Fragment {
         ImageButton btnNotification = view.findViewById(R.id.btn_notification);
         tvWeeklyProgress = view.findViewById(R.id.tv_weekly_progress);
         progressWeekly = view.findViewById(R.id.progress_weekly);
-        CardView cardTodayTasks = view.findViewById(R.id.card_today_tasks);
         rvTodayTasks = view.findViewById(R.id.rv_today_tasks);
         tvEmptyTasks = view.findViewById(R.id.tv_empty_tasks);
-        CardView cardTodaySchedule = view.findViewById(R.id.card_today_schedule);
         tvScheduleHeader = view.findViewById(R.id.tv_schedule_header);
         tvTodayScheduleList = view.findViewById(R.id.tv_today_schedule_list);
+        homeTabsContainer = view.findViewById(R.id.home_tabs_container);
+        homeTabSlider = view.findViewById(R.id.home_tab_slider);
+        tabTodayTasks = view.findViewById(R.id.tab_today_tasks);
+        tabTodaySchedule = view.findViewById(R.id.tab_today_schedule);
+        tvTabTodayTasks = view.findViewById(R.id.tv_tab_today_tasks);
+        tvTabTodaySchedule = view.findViewById(R.id.tv_tab_today_schedule);
+        ivTabTasksIcon = view.findViewById(R.id.iv_tab_tasks_icon);
+        ivTabScheduleIcon = view.findViewById(R.id.iv_tab_schedule_icon);
+        tvTodaySeeAll = view.findViewById(R.id.tv_today_see_all);
+        panelTodayTasks = view.findViewById(R.id.panel_today_tasks);
+        panelTodaySchedule = view.findViewById(R.id.panel_today_schedule);
 
         setupUserHeader();
         setupRecyclerView();
@@ -101,9 +124,11 @@ public class HomeFragment extends Fragment {
         btnNotification.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), ThongBaoActivity.class)));
 
-        cardTodayTasks.setOnClickListener(v -> navigateToTab(MainActivity.TAB_TASKS));
-        rvTodayTasks.setOnClickListener(v -> navigateToTab(MainActivity.TAB_TASKS));
-        cardTodaySchedule.setOnClickListener(v -> navigateToTab(MainActivity.TAB_SCHEDULE));
+        tabTodayTasks.setOnClickListener(v -> showTodayTab(true));
+        tabTodaySchedule.setOnClickListener(v -> showTodayTab(false));
+        tvTodaySeeAll.setOnClickListener(v -> navigateToTab(
+                showingTasksTab ? MainActivity.TAB_TASKS : MainActivity.TAB_SCHEDULE));
+        showTodayTab(true);
 
         dbHelper.seedSampleDataIfEmpty(currentUserId);
         refreshDashboard();
@@ -180,6 +205,70 @@ public class HomeFragment extends Fragment {
         rvTodayTasks.setAdapter(taskAdapter);
     }
 
+    private void showTodayTab(boolean showTasks) {
+        boolean changed = showingTasksTab != showTasks;
+        showingTasksTab = showTasks;
+
+        // Move one shared pill between the two tabs instead of swapping two button backgrounds.
+        homeTabsContainer.post(() -> {
+            int innerWidth = homeTabsContainer.getWidth()
+                    - homeTabsContainer.getPaddingLeft()
+                    - homeTabsContainer.getPaddingRight();
+            int innerHeight = homeTabsContainer.getHeight()
+                    - homeTabsContainer.getPaddingTop()
+                    - homeTabsContainer.getPaddingBottom();
+            int halfWidth = innerWidth / 2;
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) homeTabSlider.getLayoutParams();
+            if (params.width != halfWidth || params.height != innerHeight) {
+                params.width = halfWidth;
+                params.height = innerHeight;
+                params.leftMargin = 0;
+                params.topMargin = 0;
+                homeTabSlider.setLayoutParams(params);
+            }
+            // FrameLayout lays children out inside its padded content bounds.
+            // Do not add the container padding a second time as child margins.
+            float targetX = showTasks ? 0f : halfWidth;
+            homeTabSlider.animate().cancel();
+            homeTabSlider.animate()
+                    .translationX(targetX)
+                    .setDuration(230)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                    .start();
+        });
+
+        View incoming = showTasks ? panelTodayTasks : panelTodaySchedule;
+        View outgoing = showTasks ? panelTodaySchedule : panelTodayTasks;
+        if (changed && outgoing.getVisibility() == View.VISIBLE) {
+            outgoing.animate().cancel();
+            outgoing.animate().alpha(0f).translationX(showTasks ? 18f : -18f)
+                    .setDuration(100).withEndAction(() -> {
+                        outgoing.setVisibility(View.GONE);
+                        incoming.setAlpha(0f);
+                        incoming.setTranslationX(showTasks ? -18f : 18f);
+                        incoming.setVisibility(View.VISIBLE);
+                        incoming.animate().alpha(1f).translationX(0f).setDuration(170).start();
+                    }).start();
+        } else {
+            outgoing.setVisibility(View.GONE);
+            incoming.setVisibility(View.VISIBLE);
+            incoming.setAlpha(1f);
+            incoming.setTranslationX(0f);
+        }
+
+        int selectedColor = android.graphics.Color.WHITE;
+        int unselectedColor = requireContext().getColor(R.color.text_secondary);
+        int accentColor = requireContext().getColor(R.color.figma_accent_purple);
+        tvTabTodayTasks.setTextColor(showTasks ? selectedColor : unselectedColor);
+        tvTabTodaySchedule.setTextColor(showTasks ? unselectedColor : selectedColor);
+        ivTabTasksIcon.setColorFilter(showTasks ? selectedColor : accentColor);
+        ivTabScheduleIcon.setColorFilter(showTasks ? accentColor : selectedColor);
+        tvTabTodayTasks.setTypeface(null, showTasks
+                ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        tvTabTodaySchedule.setTypeface(null, showTasks
+                ? android.graphics.Typeface.NORMAL : android.graphics.Typeface.BOLD);
+    }
+
     private void refreshDashboard() {
         updateWeeklyProgressBanner();
         loadTodayTasks();
@@ -188,19 +277,20 @@ public class HomeFragment extends Fragment {
 
     private void updateWeeklyProgressBanner() {
         int percent = dbHelper.getWeeklyCompletionPercent(currentUserId);
-        tvWeeklyProgress.setText("Hoàn thành " + percent + "% công việc tuần này!");
+        tvWeeklyProgress.setText("Hoàn thành " + percent + "%");
         progressWeekly.setProgress(percent);
     }
 
     private void loadTodayTasks() {
         List<TaskItem> todayTasks = dbHelper.getTodayTasks(currentUserId);
+        taskAdapter.submitList(todayTasks);
+        tvTabTodayTasks.setText("Việc cần làm (" + todayTasks.size() + ")");
         if (todayTasks.isEmpty()) {
             rvTodayTasks.setVisibility(View.GONE);
             tvEmptyTasks.setVisibility(View.VISIBLE);
         } else {
             rvTodayTasks.setVisibility(View.VISIBLE);
             tvEmptyTasks.setVisibility(View.GONE);
-            taskAdapter.submitList(todayTasks);
         }
     }
 
@@ -226,6 +316,7 @@ public class HomeFragment extends Fragment {
         }
 
         tvScheduleHeader.setText("Thời khóa biểu hôm nay (" + totalPeriods + " tiết học)");
+        tvTabTodaySchedule.setText("Lịch học (" + totalPeriods + ")");
         if (schedules.isEmpty()) {
             tvTodayScheduleList.setText("Hôm nay bạn không có lịch học nào.");
         } else {

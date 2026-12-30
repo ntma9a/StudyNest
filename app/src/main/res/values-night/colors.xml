@@ -23,6 +23,11 @@
 
     <color name="surface_blush">#563347</color>
 
+    <!-- Home overview card and tabs -->
+    <color name="home_overview_bg">#3B2B3A</color>
+    <color name="home_tab_track">#281F29</color>
+    <color name="home_tab_selected">#A94F76</color>
+
     <!-- Widget colors intentionally preserved -->
     <color name="widget_pink">#FF80AB</color>
     <color name="schedule_empty_bg">#493344</color>
@@ -37,4 +42,5 @@
     <color name="schedule_subject_yellow">#B69A35</color>
     <color name="schedule_subject_text">#FFF9FC</color>
     <color name="schedule_subject_time">#F0E4EB</color>
+    <color name="home_overview_stroke">#A9577D</color>
 </resources>

@@ -32,30 +32,7 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="57dp"
-                        android:layout_height="62dp"
-                        android:contentDescription="StudyNest"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/logo" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="StudyNest"
-                        android:textColor="@color/text_primary"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentStart="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -87,8 +64,11 @@
             <!-- Greeting with large StudyNest bird illustration on the right -->
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="111dp"
-                android:layout_marginBottom="17dp">
+                android:layout_height="126dp"
+                android:layout_marginBottom="17dp"
+                android:background="@drawable/bg_greeting_organic"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -96,6 +76,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:layout_toStartOf="@id/iv_home_bird"
+                    android:elevation="4dp"
                     android:orientation="vertical"
                     android:paddingLeft="5dp"
                     android:paddingEnd="2dp">
@@ -106,7 +87,7 @@
                         android:text="Xin chào,"
                         android:paddingLeft="10dp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="14sp" />
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_user_name"
@@ -121,190 +102,275 @@
                         android:textSize="23sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="Hôm nay học gì nào?"
-                        android:paddingLeft="10dp"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
                 </LinearLayout>
 
                 <ImageView
                     android:id="@+id/iv_home_bird"
-                    android:layout_width="179dp"
+                    android:layout_width="197dp"
                     android:layout_height="match_parent"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="0dp"
                     android:contentDescription="Linh vật chim StudyNest đang đọc sách"
+                    android:elevation="2dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/studynest_bird_mascot_dark" />
             </RelativeLayout>
 
-            <!-- Weekly progress: dark signature card -->
-            <androidx.cardview.widget.CardView
+            <!-- Weekly progress: notebook artwork with live progress overlay -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="25dp"
-                app:cardBackgroundColor="#252329"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp"
-                app:cardUseCompatPadding="false">
+                android:layout_height="126dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginBottom="18dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Thẻ sổ tay tiến độ tuần"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/home_progress_notebook_dark" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_progress_dark"
-                    android:orientation="vertical"
-                    android:padding="20dp">
+                    android:layout_height="66dp"
+                    android:layout_gravity="center_vertical"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="8dp">
 
-                    <TextView
-                        android:id="@+id/tv_weekly_progress"
-                        android:layout_width="match_parent"
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="0.265" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="Hoàn thành 0% công việc tuần này!"
-                        android:textColor="#FFFFFF"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:layout_weight="0.59"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical">
 
-                    <ProgressBar
-                        android:id="@+id/progress_weekly"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="9dp"
-                        android:layout_marginTop="17dp"
-                        android:max="100"
-                        android:progress="0"
-                        android:progressDrawable="@drawable/progress_bar_figma" />
+                        <TextView
+                            android:id="@+id/tv_weekly_progress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Hoàn thành 0%"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
 
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="công việc tuần này!"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
 
-            <!-- Today's tasks heading -->
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="11dp">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingLeft="5dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Hôm nay"
-                        android:textColor="@color/text_primary"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Những việc bạn cần ưu tiên"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="0.145" />
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tv_see_all_tasks"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_home_see_all"
-                    android:paddingStart="12dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="12dp"
-                    android:paddingBottom="8dp"
-                    android:text="Xem tất cả  ›"
-                    android:textColor="@color/pink_pastel_dark"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </RelativeLayout>
-
-            <!-- Today's task list; adapter and checkbox behavior unchanged -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/card_today_tasks"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="22dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="1dp"
-                app:cardUseCompatPadding="false">
-
-                <LinearLayout
+                <ProgressBar
+                    android:id="@+id/progress_weekly"
+                    style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingStart="14dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="5dp">
+                    android:layout_height="8dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginStart="34dp"
+                    android:layout_marginEnd="34dp"
+                    android:layout_marginBottom="23dp"
+                    android:indeterminate="false"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/progress_weekly_overlay_dark" />
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rv_today_tasks"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:nestedScrollingEnabled="false" />
+            </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/tv_empty_tasks"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:minHeight="104dp"
-                        android:padding="18dp"
-                        android:text="Hôm nay chưa có nhiệm vụ nào. Bấm + để thêm mới!"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp"
-                        android:visibility="gone" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Today's schedule; tapping still opens Schedule tab -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/card_today_schedule"
+                android:id="@+id/card_today_overview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/surface_blush"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="3dp"
                 app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_home_overview_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingStart="12dp"
+                    android:paddingTop="13dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="5dp">
 
-                    <TextView
-                        android:id="@+id/tv_schedule_header"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Thời khóa biểu hôm nay (0 tiết học)"
-                        android:textColor="@color/text_primary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                    <!-- Hai tab chuyển nội dung trong cùng một thẻ -->
+                                        <!-- Sliding tabs: one shared track with a single moving pink pill -->
+                    <FrameLayout
+                        android:id="@+id/home_tabs_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_home_tab_track"
+                        android:padding="3dp">
 
-                    <TextView
-                        android:id="@+id/tv_today_schedule_list"
+                        <View
+                            android:id="@+id/home_tab_slider"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_home_tab_slider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:id="@+id/tab_today_tasks"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@android:color/transparent"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+                                <ImageView
+                                    android:id="@+id/iv_tab_tasks_icon"
+                                    android:layout_width="17dp"
+                                    android:layout_height="17dp"
+                                    android:layout_marginEnd="6dp"
+                                    android:src="@drawable/danhsach"
+                                    app:tint="@android:color/white" />
+                                <TextView
+                                    android:id="@+id/tv_tab_today_tasks"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Việc cần làm (0)"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/tab_today_schedule"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@android:color/transparent"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+                                <ImageView
+                                    android:id="@+id/iv_tab_schedule_icon"
+                                    android:layout_width="17dp"
+                                    android:layout_height="17dp"
+                                    android:layout_marginEnd="6dp"
+                                    android:src="@drawable/lich"
+                                    app:tint="@color/text_secondary" />
+                                <TextView
+                                    android:id="@+id/tv_tab_today_schedule"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Lịch học (0)"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
+<LinearLayout
+                        android:id="@+id/panel_today_tasks"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="9dp"
-                        android:lineSpacingExtra="5dp"
-                        android:text="Hôm nay bạn không có lịch học nào."
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="7dp">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_today_tasks"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false" />
+
+                        <TextView
+                            android:id="@+id/tv_empty_tasks"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:minHeight="104dp"
+                            android:padding="18dp"
+                            android:text="Hôm nay chưa có nhiệm vụ nào."
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <!-- Nội dung thời khóa biểu -->
+                    <LinearLayout
+                        android:id="@+id/panel_today_schedule"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="5dp"
+                        android:paddingTop="17dp"
+                        android:paddingEnd="5dp"
+                        android:paddingBottom="7dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_schedule_header"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Thời khóa biểu hôm nay (0 tiết học)"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_today_schedule_list"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="9dp"
+                            android:lineSpacingExtra="5dp"
+                            android:text="Hôm nay bạn không có lịch học nào."
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/surface_blush" />
+
+                    <TextView
+                        android:id="@+id/tv_today_see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="2dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
+                        android:clickable="true"
+                        android:contentDescription="Xem tất cả"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="›"
+                        android:textColor="@color/figma_accent_purple"
+                        android:textSize="25sp"
+                        android:textStyle="normal" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
         </LinearLayout>
